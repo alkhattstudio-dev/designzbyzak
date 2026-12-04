@@ -190,44 +190,75 @@ export const forBrands: BrandSectionData[] = [
   },
 ];
 
-// ── Artworks ────────────────────────────────────────────────────────
-export type ArtItem = { title: string; meta?: string; src: string; ratio: string };
+// ── Artworks: collections, each containing pieces ───────────────────
+export type ArtworkPiece = {
+  title: string;
+  meta?: string;
+  description?: string;
+  src: string; // "" → placeholder
+  ratio: string;
+};
 
-export const artworks = {
-  awakening: {
+export type Collection = {
+  slug: string;
+  title: string;
+  intro: string;
+  cover: string; // "" → placeholder
+  featured?: boolean;
+  ctaLabel?: string;
+  ctaHref?: string;
+  pieces: ArtworkPiece[];
+};
+
+export const fallbackCollections: Collection[] = [
+  {
+    slug: "the-awakening",
     title: "The Awakening",
-    blurb:
+    intro:
       "An ongoing series exploring movement and light in the Arabic letterform — large-scale works where script becomes gesture.",
-    images: ["", "", ""],
+    cover: "",
+    featured: true,
+    pieces: [
+      { title: "Awakening I", src: "", ratio: "4/5" },
+      { title: "Awakening II", src: "", ratio: "4/5" },
+      { title: "Awakening III", src: "", ratio: "4/5" },
+    ],
   },
-  traditional: {
+  {
+    slug: "traditional-calligraphy",
     title: "Traditional calligraphy",
-    blurb: "Classical scripts, composed and rendered in the traditional manner.",
-    items: [
+    intro: "Classical scripts, composed and rendered in the traditional manner.",
+    cover: "",
+    pieces: [
       { title: "Thuluth composition", meta: "Ink on paper", src: "", ratio: "4/5" },
       { title: "Diwani panel", meta: "Ink & gold", src: "", ratio: "4/5" },
       { title: "Naskh study", meta: "Ink on paper", src: "", ratio: "4/5" },
-      { title: "Square Kufic", meta: "Ink on board", src: "", ratio: "4/5" },
-    ] as ArtItem[],
+    ],
   },
-  commissions: {
+  {
+    slug: "commissions",
     title: "Commissions",
-    blurb:
-      "Bespoke pieces for people and spaces — names, verses and dedications, rendered by hand. Enquire to commission your own.",
-    images: ["", ""],
+    intro:
+      "Bespoke pieces for people and spaces — names, verses and dedications, rendered by hand.",
+    cover: "",
+    ctaLabel: "Commission a piece",
+    ctaHref: "/contact",
+    pieces: [
+      { title: "Commission I", src: "", ratio: "4/5" },
+      { title: "Commission II", src: "", ratio: "4/5" },
+    ],
   },
-  studies: {
+  {
+    slug: "studies",
     title: "Studies",
-    blurb: "Experimental and typographic pieces — quieter work, left a little rough.",
-    items: [
+    intro: "Experimental and typographic pieces — quieter work, left a little rough.",
+    cover: "",
+    pieces: [
       { title: "Letter study I", src: "", ratio: "4/5" },
       { title: "Negative space", src: "", ratio: "4/5" },
-      { title: "Ligature test", src: "", ratio: "4/5" },
-      { title: "Rhythm study", src: "", ratio: "4/5" },
-      { title: "Ground & figure", src: "", ratio: "4/5" },
-    ] as ArtItem[],
+    ],
   },
-};
+];
 
 // ── About ───────────────────────────────────────────────────────────
 export const about = {

@@ -5,11 +5,12 @@ import { sanityClient, imageUrl } from "./sanity";
 import {
   Project,
   BrandSectionData,
-  ArtItem,
+  Collection,
+  ArtworkPiece,
   SiteSettings,
   projects as fallbackProjects,
   forBrands as fallbackForBrands,
-  artworks as fallbackArtworks,
+  fallbackCollections,
   about as fallbackAbout,
   fallbackSiteSettings,
 } from "./content";
@@ -106,42 +107,65 @@ export async function getForBrands(): Promise<BrandSectionData[]> {
   }, fallbackForBrands);
 }
 
-export async function getArtworks(): Promise<typeof fallbackArtworks> {
+const COLLECTION_FIELDS = `
+  "slug": slug.current, title, intro, featured, ctaLabel, ctaHref, cover
+`;
+
+function mapPiece(d: Raw): ArtworkPiece {
+  return {
+    title: d.title,
+    meta: d.meta ?? undefined,
+    description: d.description ?? undefined,
+    ratio: d.ratio ?? "4/5",
+    src: imageUrl(d.image, 1200),
+  };
+}
+
+// All collections (for the Artworks index). No pieces needed here.
+export async function getCollections(): Promise<Collection[]> {
   return safe(async () => {
     const data: Raw[] = await sanityClient.fetch(
-      `*[_type=="artwork"]|order(order asc){ section, title, meta, ratio, image }`
+      `*[_type=="collection"]|order(order asc){${COLLECTION_FIELDS}}`
     );
-    if (!data || !data.length) return fallbackArtworks;
-    const inSection = (s: string) => data.filter((d) => d.section === s);
-    const toItem = (d: Raw): ArtItem => ({
+    if (!data || !data.length) return fallbackCollections;
+    return data.map((d: Raw) => ({
+      slug: d.slug,
       title: d.title,
-      meta: d.meta ?? undefined,
-      ratio: d.ratio ?? "4/5",
-      src: imageUrl(d.image, 1000),
-    });
-    const awakening = inSection("awakening");
-    const traditional = inSection("traditional");
-    const commissions = inSection("commissions");
-    const studies = inSection("studies");
+      intro: d.intro ?? "",
+      featured: !!d.featured,
+      ctaLabel: d.ctaLabel ?? undefined,
+      ctaHref: d.ctaHref ?? undefined,
+      cover: imageUrl(d.cover, 1400),
+      pieces: [],
+    }));
+  }, fallbackCollections);
+}
+
+// A single collection plus its pieces (for the collection page).
+export async function getCollection(slug: string): Promise<Collection | null> {
+  const fb = fallbackCollections.find((c) => c.slug === slug) ?? null;
+  return safe(async () => {
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="collection" && slug.current==$slug][0]{
+        ${COLLECTION_FIELDS},
+        "pieces": *[_type=="artwork" && references(^._id)]|order(order asc){
+          title, meta, description, ratio, image
+        }
+      }`,
+      { slug }
+    );
+    if (!d) return fb;
     return {
-      awakening: {
-        ...fallbackArtworks.awakening,
-        images: awakening.length ? awakening.map((d) => imageUrl(d.image, 1400)) : fallbackArtworks.awakening.images,
-      },
-      traditional: {
-        ...fallbackArtworks.traditional,
-        items: traditional.length ? traditional.map(toItem) : fallbackArtworks.traditional.items,
-      },
-      commissions: {
-        ...fallbackArtworks.commissions,
-        images: commissions.length ? commissions.map((d) => imageUrl(d.image, 1000)) : fallbackArtworks.commissions.images,
-      },
-      studies: {
-        ...fallbackArtworks.studies,
-        items: studies.length ? studies.map(toItem) : fallbackArtworks.studies.items,
-      },
+      slug: d.slug,
+      title: d.title,
+      intro: d.intro ?? "",
+      featured: !!d.featured,
+      ctaLabel: d.ctaLabel ?? undefined,
+      ctaHref: d.ctaHref ?? undefined,
+      cover: imageUrl(d.cover, 1600),
+      pieces: (d.pieces ?? []).map(mapPiece),
     };
-  }, fallbackArtworks);
+  }, fb);
 }
 
 export async function getAbout(): Promise<typeof fallbackAbout> {

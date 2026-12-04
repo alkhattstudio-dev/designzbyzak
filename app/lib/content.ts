@@ -1,0 +1,260 @@
+// ── All site content, typed (single source) ────────────────────────
+// Mirrors the future Sanity schema so moving to a CMS later needs no layout
+// changes. Put real images in /public/images and reference like
+// "/images/yaprak-01.jpg". Leave "" to show a dashed placeholder.
+
+export type ImageBlock = { src: string; layout: "full" | "half"; caption?: string };
+export type ProjectKind = "self-initiated" | "client" | "collaboration";
+export type Discipline = "typography" | "pattern" | "brand" | "illustration";
+
+export type Project = {
+  slug: string;
+  title: string;
+  kind: ProjectKind;
+  year?: string;
+  client?: string;
+  discipline: Discipline;
+  cover: string;
+  summary: string;
+  description: string;
+  blocks: ImageBlock[];
+  featured?: boolean;
+  date: string; // ISO (YYYY-MM-DD); newest sorts first
+};
+
+// Human-readable label for the project kind (shown as a small tag).
+export const kindLabel: Record<ProjectKind, string> = {
+  "self-initiated": "Self-initiated",
+  client: "Client",
+  collaboration: "Collaboration",
+};
+
+export const projects: Project[] = [
+  {
+    slug: "yaprak",
+    title: "Yaprak",
+    kind: "self-initiated",
+    year: "2025",
+    discipline: "pattern",
+    cover: "",
+    summary: "A self-initiated surface-pattern system drawn from Ottoman motif.",
+    description:
+      "Yaprak (“leaf”) is a self-initiated exploration of surface pattern — taking the rhythm of classical illumination and rebuilding it as a modern, repeatable system for ceramics, textiles and print. The showcase piece for the studio.",
+    blocks: [
+      { src: "", layout: "full", caption: "The core repeat" },
+      { src: "", layout: "half" },
+      { src: "", layout: "half" },
+      { src: "", layout: "full", caption: "Applied to ceramic" },
+      { src: "", layout: "half" },
+      { src: "", layout: "half" },
+    ],
+    featured: true,
+    date: "2025-09-01",
+  },
+  {
+    slug: "mihrab-campaign",
+    title: "Mihrab",
+    kind: "client",
+    year: "2025",
+    client: "Mihrab",
+    discipline: "typography",
+    cover: "",
+    summary: "A campaign built around original Arabic lettering.",
+    description:
+      "A seasonal brand campaign led by hand-drawn Arabic lettering, with a restrained editorial system around it so the letterforms always lead across poster, social and large-format.",
+    blocks: [
+      { src: "", layout: "full", caption: "Key visual" },
+      { src: "", layout: "half" },
+      { src: "", layout: "half" },
+    ],
+    featured: true,
+    date: "2025-05-15",
+  },
+  {
+    slug: "noor-identity",
+    title: "Noor",
+    kind: "client",
+    year: "2024",
+    client: "Noor Studio",
+    discipline: "brand",
+    cover: "",
+    summary: "A calm, light-led bilingual identity for a wellbeing studio.",
+    description:
+      "Noor means light. The identity centres on a single luminous mark and a quiet palette, with a wordmark balancing Arabic and Latin with equal care.",
+    blocks: [
+      { src: "", layout: "half" },
+      { src: "", layout: "half" },
+      { src: "", layout: "full", caption: "Bilingual lockup" },
+    ],
+    featured: true,
+    date: "2024-11-20",
+  },
+  {
+    slug: "divan-editorial",
+    title: "Divan",
+    kind: "collaboration",
+    year: "2024",
+    client: "with Atlas Press",
+    discipline: "typography",
+    cover: "",
+    summary: "A bilingual poetry anthology, set in collaboration with a small press.",
+    description:
+      "A poetry anthology running Arabic and English side by side. The grid gives each language its own voice while keeping the reading rhythm unified — a quiet study in bilingual typesetting.",
+    blocks: [
+      { src: "", layout: "full" },
+      { src: "", layout: "half" },
+      { src: "", layout: "half" },
+    ],
+    featured: false,
+    date: "2024-03-10",
+  },
+];
+
+export function featuredProjects() {
+  return projects.filter((p) => p.featured).sort((a, b) => b.date.localeCompare(a.date));
+}
+export function allProjects() {
+  return [...projects].sort((a, b) => b.date.localeCompare(a.date));
+}
+export function getProject(slug: string) {
+  return projects.find((p) => p.slug === slug);
+}
+export function adjacentProjects(slug: string) {
+  const list = allProjects();
+  const i = list.findIndex((p) => p.slug === slug);
+  if (i === -1) return { prev: undefined, next: undefined };
+  const prev = list[(i - 1 + list.length) % list.length];
+  const next = list[(i + 1) % list.length];
+  return { prev, next };
+}
+
+// ── For brands: six stacked sections, in this fixed order ───────────
+export type BrandSectionData = {
+  key: string;
+  title: string;
+  blurb: string;
+  images: string[];
+  ratio: string; // "4/5" or "16/9"
+  href: string;
+};
+
+export const forBrands: BrandSectionData[] = [
+  {
+    key: "interiors",
+    title: "Interiors & installations",
+    blurb:
+      "Large-scale calligraphy and pattern for walls, screens and spaces — artwork that turns a room into an experience.",
+    images: ["", ""],
+    ratio: "16/9",
+    href: "/artworks",
+  },
+  {
+    key: "collaborations",
+    title: "Collaborations & objects",
+    blurb: "Limited-run objects and product collaborations — lettering and motif on things people keep.",
+    images: [""],
+    ratio: "4/5",
+    href: "/portfolio",
+  },
+  {
+    key: "campaigns",
+    title: "Brand campaigns",
+    blurb:
+      "Campaign art direction led by original Arabic lettering — distinctive, ownable, built to scale.",
+    images: ["", ""],
+    ratio: "16/9",
+    href: "/portfolio/mihrab-campaign",
+  },
+  {
+    key: "live",
+    title: "Live experiences",
+    blurb:
+      "Live calligraphy, events and on-the-spot personalisation — a memorable, hand-made moment for guests.",
+    images: [""],
+    ratio: "4/5",
+    href: "/contact",
+  },
+  {
+    key: "surface",
+    title: "Surface pattern & illustration",
+    blurb:
+      "Repeatable pattern and illustration systems for textiles, packaging and print — motif with range.",
+    images: ["", ""],
+    ratio: "16/9",
+    href: "/portfolio/yaprak",
+  },
+  {
+    key: "identity",
+    title: "Brand identity",
+    blurb:
+      "Logos, wordmarks and full visual systems — bilingual by default, balancing Arabic and Latin with equal care.",
+    images: [""],
+    ratio: "4/5",
+    href: "/portfolio",
+  },
+];
+
+// ── Artworks ────────────────────────────────────────────────────────
+export type ArtItem = { title: string; meta?: string; src: string; ratio: string };
+
+export const artworks = {
+  awakening: {
+    title: "The Awakening",
+    blurb:
+      "An ongoing series exploring movement and light in the Arabic letterform — large-scale works where script becomes gesture.",
+    images: ["", "", ""],
+  },
+  traditional: {
+    title: "Traditional calligraphy",
+    blurb: "Classical scripts, composed and rendered in the traditional manner.",
+    items: [
+      { title: "Thuluth composition", meta: "Ink on paper", src: "", ratio: "4/5" },
+      { title: "Diwani panel", meta: "Ink & gold", src: "", ratio: "4/5" },
+      { title: "Naskh study", meta: "Ink on paper", src: "", ratio: "4/5" },
+      { title: "Square Kufic", meta: "Ink on board", src: "", ratio: "4/5" },
+    ] as ArtItem[],
+  },
+  commissions: {
+    title: "Commissions",
+    blurb:
+      "Bespoke pieces for people and spaces — names, verses and dedications, rendered by hand. Enquire to commission your own.",
+    images: ["", ""],
+  },
+  studies: {
+    title: "Studies",
+    blurb: "Experimental and typographic pieces — quieter work, left a little rough.",
+    items: [
+      { title: "Letter study I", src: "", ratio: "4/5" },
+      { title: "Negative space", src: "", ratio: "4/5" },
+      { title: "Ligature test", src: "", ratio: "4/5" },
+      { title: "Rhythm study", src: "", ratio: "4/5" },
+      { title: "Ground & figure", src: "", ratio: "4/5" },
+    ] as ArtItem[],
+  },
+};
+
+// ── About ───────────────────────────────────────────────────────────
+export const about = {
+  lead: "Calligrapher, artist and designer — working where heritage meets a contemporary eye.",
+  roles: ["Calligrapher", "Artist", "Designer"] as const,
+  roleBlurbs: {
+    Calligrapher: "Classical Arabic scripts in the traditional manner — Thuluth, Naskh, Diwani.",
+    Artist: "Original works where the letterform becomes gesture, light and movement.",
+    Designer: "Identity, campaigns, editorial and pattern — bilingual, considered, built to last.",
+  } as Record<string, string>,
+  approach:
+    "My approach is unhurried and craft-led: ask the right questions early, give each letter its right, and let each piece breathe. Heritage-rooted, but modern in feel.",
+  quotes: [
+    {
+      quote: "Watching him work was the highlight of the evening — the room went quiet.",
+      attribution: "Guest, private retreat",
+    },
+    {
+      quote: "He made something that felt both ancient and completely new.",
+      attribution: "Event host",
+    },
+  ],
+  // Optional CV button — set to true and add /public/designzbyzak-cv.pdf.
+  showCv: false,
+  cvHref: "/designzbyzak-cv.pdf",
+};

@@ -1,0 +1,22 @@
+// ── Single source of brand truth ───────────────────────────────────
+// Change the name, email or Instagram handle here — the whole site reads
+// from this one file. (Colours live in app/globals.css.)
+
+export const siteConfig = {
+  name: "designzbyzak",
+  email: "hello@designzbyzak.com", // placeholder — swap for the real address
+  instagram: "designzbyzak", // handle without the @
+  location: "United Kingdom",
+  url: "https://designzbyzak.vercel.app", // update to the real domain later
+  // Web3Forms access key for the contact form (free key at web3forms.com).
+  web3formsAccessKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+};
+
+// Primary navigation — used by Header and Footer.
+export const navLinks = [
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/for-brands", label: "For brands" },
+  { href: "/artworks", label: "Artworks" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];

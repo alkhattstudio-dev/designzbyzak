@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* ── Brand tokens (rebrandable) ──────────────────────────────────────
+   Become Tailwind utilities automatically: bg-paper, text-ink, text-gold,
+   bg-ink-dark, text-paper-dark, border-ink/… (hairlines), font-display,
+   font-sans, font-wordmark. */
+@theme inline {
+  --color-ink: #1C1B19;        /* primary text (light pages) */
+  --color-paper: #F8F6F0;      /* light page background — warm ivory */
+  --color-stone: #8C8375;      /* secondary text, hairlines */
+  --color-gold: #B0884E;       /* single accent — used sparingly */
+  --color-ink-dark: #141210;   /* dark page background (projects, artworks) */
+  --color-paper-dark: #EDE8DD; /* text on the dark pages */
+
+  --font-display: var(--font-cormorant);  /* Cormorant Garamond — headings */
+  --font-sans: var(--font-jost);          /* Jost — body */
+  --font-wordmark: var(--font-marcellus); /* Marcellus — logo only */
+}
+
+:root {
+  /* Hairline rule colour — a 12% ink tint. */
+  --hairline: color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+
+/* Page defaults: paper background, ink text, body typeface. */
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* `clip` (not `hidden`) stops sideways scroll without breaking sticky. */
+  overflow-x: clip;
+}
+
+/* Hairline rule helper (12% ink). */
+.hairline {
+  border-color: var(--hairline);
+}
+
+/* Subtle motion only — reduced-motion users get none of it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

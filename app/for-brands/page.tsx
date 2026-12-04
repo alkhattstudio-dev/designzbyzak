@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { forBrands } from "../lib/content";
+import { getForBrands } from "../lib/data";
 import SectionHeading from "../components/SectionHeading";
 import BrandSection from "../components/BrandSection";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "For brands",
@@ -10,7 +12,8 @@ export const metadata: Metadata = {
     "How I work with brands — interiors, collaborations, campaigns, live experiences, surface pattern and identity.",
 };
 
-export default function ForBrandsPage() {
+export default async function ForBrandsPage() {
+  const forBrands = await getForBrands();
   return (
     <>
       <section className="mx-auto max-w-[1280px] px-6 pb-16 pt-36 md:px-10 md:pb-20 md:pt-48">

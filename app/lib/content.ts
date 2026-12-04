@@ -110,23 +110,19 @@ export const projects: Project[] = [
   },
 ];
 
-export function featuredProjects() {
-  return projects.filter((p) => p.featured).sort((a, b) => b.date.localeCompare(a.date));
-}
-export function allProjects() {
-  return [...projects].sort((a, b) => b.date.localeCompare(a.date));
-}
-export function getProject(slug: string) {
-  return projects.find((p) => p.slug === slug);
-}
-export function adjacentProjects(slug: string) {
-  const list = allProjects();
-  const i = list.findIndex((p) => p.slug === slug);
-  if (i === -1) return { prev: undefined, next: undefined };
-  const prev = list[(i - 1 + list.length) % list.length];
-  const next = list[(i + 1) % list.length];
-  return { prev, next };
-}
+// Home hero / site-wide bits (from the "Site settings" document in Sanity).
+export type SiteSettings = {
+  heroImage: string; // "" → dashed placeholder
+  tagline: string;
+  statement: string;
+};
+
+export const fallbackSiteSettings: SiteSettings = {
+  heroImage: "",
+  tagline: "Arabic calligrapher, artist and designer.",
+  statement:
+    "A practice where heritage meets a contemporary eye — the discipline of the pen, carried into everything.",
+};
 
 // ── For brands: six stacked sections, in this fixed order ───────────
 export type BrandSectionData = {
@@ -236,7 +232,7 @@ export const artworks = {
 // ── About ───────────────────────────────────────────────────────────
 export const about = {
   lead: "Calligrapher, artist and designer — working where heritage meets a contemporary eye.",
-  roles: ["Calligrapher", "Artist", "Designer"] as const,
+  roles: ["Calligrapher", "Artist", "Designer"] as string[],
   roleBlurbs: {
     Calligrapher: "Classical Arabic scripts in the traditional manner — Thuluth, Naskh, Diwani.",
     Artist: "Original works where the letterform becomes gesture, light and movement.",

@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { about } from "../lib/content";
+import { getAbout } from "../lib/data";
 import SectionHeading from "../components/SectionHeading";
 import ImageSlot from "../components/ImageSlot";
 import Reveal from "../components/Reveal";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About",
   description: "Calligrapher, artist and designer — the story, the three roles, and the approach.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const about = await getAbout();
   return (
     <>
       {/* Portrait + lead */}

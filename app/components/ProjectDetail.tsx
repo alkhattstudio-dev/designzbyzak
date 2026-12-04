@@ -1,13 +1,21 @@
 import Link from "next/link";
-import { Project, adjacentProjects, kindLabel } from "../lib/content";
+import { Project, kindLabel } from "../lib/content";
 import ImageSlot from "./ImageSlot";
 import Reveal from "./Reveal";
 import Parallax from "./Parallax";
 
 // Warm-dark case study. Image blocks lay out in a 2-col grid: "full" spans
 // both columns (with a subtle Parallax), "half" takes one (halves pair up).
-export default function ProjectDetail({ project }: { project: Project }) {
-  const { prev, next } = adjacentProjects(project.slug);
+// prev/next are passed in by the page (computed from the live project list).
+export default function ProjectDetail({
+  project,
+  prev,
+  next,
+}: {
+  project: Project;
+  prev?: Project;
+  next?: Project;
+}) {
 
   const meta: { label: string; value?: string }[] = [
     { label: "Kind", value: kindLabel[project.kind] },

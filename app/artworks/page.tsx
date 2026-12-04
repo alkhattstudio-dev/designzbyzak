@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { artworks } from "../lib/content";
+import { getArtworks } from "../lib/data";
 import SectionHeading from "../components/SectionHeading";
 import ImageSlot from "../components/ImageSlot";
 import ArtworkGallery from "../components/ArtworkGallery";
 import StudiesStrip from "../components/StudiesStrip";
 import Reveal from "../components/Reveal";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Artworks",
@@ -13,7 +15,8 @@ export const metadata: Metadata = {
     "Original Arabic calligraphy and artwork — The Awakening series, traditional pieces, commissions and studies.",
 };
 
-export default function ArtworksPage() {
+export default async function ArtworksPage() {
+  const artworks = await getArtworks();
   return (
     <div className="min-h-screen bg-ink-dark text-paper-dark">
       {/* Featured series — The Awakening */}

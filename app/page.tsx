@@ -1,24 +1,36 @@
 import Link from "next/link";
-import { featuredProjects, kindLabel } from "./lib/content";
+import Image from "next/image";
+import { getFeaturedProjects, getSiteSettings } from "./lib/data";
+import { kindLabel } from "./lib/content";
 import ImageSlot from "./components/ImageSlot";
 import Parallax from "./components/Parallax";
 import Reveal from "./components/Reveal";
 
-export default function Home() {
-  const selected = featuredProjects().slice(0, 4);
+// Read live content from Sanity on each request.
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const settings = await getSiteSettings();
+  const selected = (await getFeaturedProjects()).slice(0, 4);
 
   return (
     <>
       {/* Immersive full-viewport hero */}
       <section className="relative flex h-screen min-h-[620px] items-end overflow-hidden bg-ink-dark text-paper-dark">
-        {/* Parallax background — drop a strong pattern/typography mockup here */}
+        {/* Parallax background — the Site settings "Home hero image" drops in here. */}
         <Parallax className="absolute inset-0">
-          <div className="flex h-[115%] w-full items-center justify-center border-b border-dashed border-paper-dark/15">
-            <span className="flex items-center gap-2 text-paper-dark/40">
-              <span className="h-2 w-2 rotate-45 bg-gold" />
-              <span className="text-xs uppercase tracking-widest">Hero image</span>
-            </span>
-          </div>
+          {settings.heroImage ? (
+            <div className="relative h-[115%] w-full">
+              <Image src={settings.heroImage} alt="" fill priority sizes="100vw" className="object-cover" />
+            </div>
+          ) : (
+            <div className="flex h-[115%] w-full items-center justify-center border-b border-dashed border-paper-dark/15">
+              <span className="flex items-center gap-2 text-paper-dark/40">
+                <span className="h-2 w-2 rotate-45 bg-gold" />
+                <span className="text-xs uppercase tracking-widest">Hero image</span>
+              </span>
+            </div>
+          )}
         </Parallax>
 
         {/* Legibility veil */}
@@ -26,7 +38,7 @@ export default function Home() {
 
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pb-16 md:px-10 md:pb-24">
           <h1 className="max-w-3xl font-display text-5xl font-medium leading-[1.03] md:text-6xl">
-            Arabic calligrapher, artist and designer.
+            {settings.tagline}
           </h1>
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <Link
@@ -94,8 +106,7 @@ export default function Home() {
       <section className="mx-auto max-w-[1280px] px-6 pb-24 md:px-10 md:pb-32">
         <Reveal>
           <p className="max-w-3xl font-display text-2xl italic leading-snug text-ink md:text-3xl">
-            A practice where heritage meets a contemporary eye — the discipline of the pen, carried
-            into everything.
+            {settings.statement}
           </p>
         </Reveal>
       </section>

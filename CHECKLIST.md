@@ -21,6 +21,7 @@ Open items to come back to. Tick off as we go.
 - [ ] Optional: a lighter second contact route for personal art/calligraphy commissions.
 
 ## Done
+- [x] About page copy updated — now editable from Sanity (the "About page" document).
 - [x] Site built (Next.js + Tailwind + Framer Motion + Lenis) and live on Vercel.
 - [x] Sanity CMS wired (Studio at designzbyzak.sanity.studio; site reads live with placeholder fallback).
 - [x] Artworks restructured into collections → pieces with descriptions.

@@ -261,27 +261,22 @@ export const fallbackCollections: Collection[] = [
 ];
 
 // ── About ───────────────────────────────────────────────────────────
+// Editable in Sanity (the "About page" document). The founder paragraph is
+// split around the inline link so "Al Khatt Studio" stays a working link.
 export const about = {
-  lead: "Calligrapher, artist and designer — working where heritage meets a contemporary eye.",
-  roles: ["Calligrapher", "Artist", "Designer"] as string[],
-  roleBlurbs: {
-    Calligrapher: "Classical Arabic scripts in the traditional manner — Thuluth, Naskh, Diwani.",
-    Artist: "Original works where the letterform becomes gesture, light and movement.",
-    Designer: "Identity, campaigns, editorial and pattern — bilingual, considered, built to last.",
-  } as Record<string, string>,
-  approach:
-    "My approach is unhurried and craft-led: ask the right questions early, give each letter its right, and let each piece breathe. Heritage-rooted, but modern in feel.",
-  quotes: [
-    {
-      quote: "Watching him work was the highlight of the evening — the room went quiet.",
-      attribution: "Guest, private retreat",
-    },
-    {
-      quote: "He made something that felt both ancient and completely new.",
-      attribution: "Event host",
-    },
-  ],
-  // Optional CV button — set to true and add /public/designzbyzak-cv.pdf.
-  showCv: false,
-  cvHref: "/designzbyzak-cv.pdf",
+  tagline: "Pattern, lettering and calligraphy, rooted in Islamic art.",
+  studioIntro: `designzbyzak is a design studio creating luxury surface pattern, typography and Arabic calligraphy for interiors, textiles and the brands that shape how people live and gift.
+
+Every piece is built on the foundations of the classical Islamic arts: the proportions of the written letter, the ornament of tezhip illumination and the order of geometric pattern. The studio works from these foundations rather than from trends, translating them into contemporary design for interiors, textiles and packaging.
+
+From interiors to packaging and campaigns, the studio offers pattern, lettering and calligraphy shaped to each brand and each surface.`,
+  founderHeading: "Meet Zakariyya",
+  founderTextBefore:
+    "designzbyzak was founded by Zakariyya, an Arabic calligrapher, artist and designer based in the UK, whose practice brings years of study in classical Arabic calligraphy into contemporary design. He is also the founder of ",
+  linkLabel: "Al Khatt Studio",
+  linkUrl: "https://alkhattstudio.com",
+  founderTextAfter: ", devoted to teaching and preserving the traditional Islamic arts.",
+  workHeading: "Craft, heritage and lasting design.",
+  workText:
+    "designzbyzak partners with brands that value craft, heritage and lasting design, through commissions, collaborations and licensing.",
 };

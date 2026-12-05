@@ -170,17 +170,23 @@ export async function getCollection(slug: string): Promise<Collection | null> {
 
 export async function getAbout(): Promise<typeof fallbackAbout> {
   return safe(async () => {
-    const d: Raw = await sanityClient.fetch(`*[_type=="about"][0]{ lead, approach, roles, quotes }`);
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="about"][0]{
+        tagline, studioIntro, founderHeading, founderTextBefore,
+        linkLabel, linkUrl, founderTextAfter, workHeading, workText
+      }`
+    );
     if (!d) return fallbackAbout;
     return {
-      ...fallbackAbout,
-      lead: d.lead ?? fallbackAbout.lead,
-      approach: d.approach ?? fallbackAbout.approach,
-      roles: d.roles && d.roles.length ? d.roles : fallbackAbout.roles,
-      quotes:
-        d.quotes && d.quotes.length
-          ? d.quotes.map((q: Raw) => ({ quote: q.quote, attribution: q.attribution }))
-          : fallbackAbout.quotes,
+      tagline: d.tagline ?? fallbackAbout.tagline,
+      studioIntro: d.studioIntro ?? fallbackAbout.studioIntro,
+      founderHeading: d.founderHeading ?? fallbackAbout.founderHeading,
+      founderTextBefore: d.founderTextBefore ?? fallbackAbout.founderTextBefore,
+      linkLabel: d.linkLabel ?? fallbackAbout.linkLabel,
+      linkUrl: d.linkUrl ?? fallbackAbout.linkUrl,
+      founderTextAfter: d.founderTextAfter ?? fallbackAbout.founderTextAfter,
+      workHeading: d.workHeading ?? fallbackAbout.workHeading,
+      workText: d.workText ?? fallbackAbout.workText,
     };
   }, fallbackAbout);
 }

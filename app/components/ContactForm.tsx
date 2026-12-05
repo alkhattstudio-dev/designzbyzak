@@ -1,31 +1,82 @@
 "use client";
 
 import { useState } from "react";
-import { siteConfig } from "../lib/siteConfig";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-// Enquiry form posting to Web3Forms (no backend). Paste your access key into
-// siteConfig.web3formsAccessKey to activate it.
+const LIVE_CALLIGRAPHY = "Live calligraphy & personalisation (in-store / launches / events)";
+
+// Exact option strings — must match the Notion database options.
+const TYPE_OPTIONS = [
+  LIVE_CALLIGRAPHY,
+  "Logo & brand identity",
+  "Packaging design",
+  "Surface pattern design (textiles / scarves / interiors / wallpaper)",
+  "Product design (new products or product artwork)",
+  "Campaign & seasonal artwork (Ramadan / Eid / launches)",
+  "Brand collaboration / limited edition",
+  "Artwork licensing",
+  "Other",
+];
+
+const BUDGET_OPTIONS = ["Under £1k", "£1k – £2.5k", "£2.5k-£5k", "£5k+", "Not set yet"];
+
 export default function ContactForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
+  const [brand, setBrand] = useState("");
+  const [project, setProject] = useState("");
+  const [typeOfWork, setTypeOfWork] = useState<string[]>([]);
+  const [deadline, setDeadline] = useState("");
+  const [budget, setBudget] = useState("");
+  const [eventLocation, setEventLocation] = useState("");
+
   const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState("");
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const showEventLocation = typeOfWork.includes(LIVE_CALLIGRAPHY);
+
+  function toggleType(option: string) {
+    setTypeOfWork((prev) =>
+      prev.includes(option) ? prev.filter((o) => o !== option) : [...prev, option]
+    );
+  }
+
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setStatus("sending");
-    const formData = new FormData(e.currentTarget);
-    formData.append("access_key", siteConfig.web3formsAccessKey);
-    formData.append("from_name", siteConfig.name);
+    setError("");
 
+    // Inline validation of required fields.
+    if (!name.trim() || !email.trim() || !website.trim() || !brand.trim() || typeOfWork.length === 0 || !deadline || !budget) {
+      setError("Please fill in all required fields (marked *).");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    setStatus("sending");
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          website,
+          brand,
+          project,
+          typeOfWork,
+          deadline,
+          budget,
+          eventLocation: showEventLocation ? eventLocation : "",
+        }),
       });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.ok) {
         setStatus("success");
-        e.currentTarget.reset();
       } else {
         setStatus("error");
       }
@@ -36,37 +87,97 @@ export default function ContactForm() {
 
   const field =
     "w-full border border-ink/20 bg-transparent px-4 py-3 text-ink placeholder:text-stone focus:border-ink focus:outline-none";
+  const label = "mb-2 block text-xs font-medium uppercase tracking-widest text-stone";
 
   if (status === "success") {
     return (
-      <div className="border border-ink/15 p-8 text-center">
-        <p className="font-display text-2xl text-ink">Thank you.</p>
-        <p className="mt-2 text-stone">Your enquiry is on its way — I&rsquo;ll be in touch soon.</p>
+      <div className="border border-ink/15 p-10 text-center">
+        <p className="font-display text-3xl text-ink">Thank you.</p>
+        <p className="mt-3 text-stone">I&rsquo;ll reply within 3 working days.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
-      {/* Honeypot spam trap (hidden from people) */}
-      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
-
-      <div>
-        <label htmlFor="topic" className="mb-2 block text-xs font-medium uppercase tracking-widest text-stone">
-          What&rsquo;s this about?
-        </label>
-        <select id="topic" name="topic" defaultValue="Brand project" className={field}>
-          <option>Brand project</option>
-          <option>Calligraphy commission</option>
-          <option>Something else</option>
-        </select>
+    <form onSubmit={onSubmit} className="space-y-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label className={label} htmlFor="name">Name *</label>
+          <input id="name" className={field} value={name} onChange={(e) => setName(e.target.value)} />
+        </div>
+        <div>
+          <label className={label} htmlFor="email">Email *</label>
+          <input id="email" type="email" className={field} value={email} onChange={(e) => setEmail(e.target.value)} />
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <input name="name" required placeholder="Your name" className={field} />
-        <input name="email" type="email" required placeholder="Your email" className={field} />
+        <div>
+          <label className={label} htmlFor="website">Website or Instagram *</label>
+          <input id="website" className={field} value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="@handle or https://" />
+        </div>
+        <div>
+          <label className={label} htmlFor="brand">Brand or company *</label>
+          <input id="brand" className={field} value={brand} onChange={(e) => setBrand(e.target.value)} />
+        </div>
       </div>
-      <textarea name="message" required rows={6} placeholder="Tell me a little about it" className={field} />
+
+      <div>
+        <label className={label} htmlFor="project">What&rsquo;s the product or project?</label>
+        <textarea id="project" rows={4} className={field} value={project} onChange={(e) => setProject(e.target.value)} />
+      </div>
+
+      {/* Type of work — multi-select */}
+      <div>
+        <span className={label}>Type of work *</span>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {TYPE_OPTIONS.map((option) => {
+            const checked = typeOfWork.includes(option);
+            return (
+              <label
+                key={option}
+                className={`flex cursor-pointer items-start gap-3 border p-3 text-sm transition ${
+                  checked ? "border-ink bg-ink/5" : "border-ink/20 hover:border-ink/40"
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  className="mt-1 accent-[color:var(--color-gold)]"
+                  checked={checked}
+                  onChange={() => toggleType(option)}
+                />
+                <span className="text-ink/80">{option}</span>
+              </label>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Event location — only for live calligraphy */}
+      {showEventLocation && (
+        <div>
+          <label className={label} htmlFor="eventLocation">Event location (for live calligraphy)</label>
+          <input id="eventLocation" className={field} value={eventLocation} onChange={(e) => setEventLocation(e.target.value)} />
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label className={label} htmlFor="deadline">Deadline *</label>
+          <input id="deadline" type="date" className={field} value={deadline} onChange={(e) => setDeadline(e.target.value)} />
+        </div>
+        <div>
+          <label className={label} htmlFor="budget">Budget range *</label>
+          <select id="budget" className={field} value={budget} onChange={(e) => setBudget(e.target.value)}>
+            <option value="" disabled>Select…</option>
+            {BUDGET_OPTIONS.map((b) => (
+              <option key={b} value={b}>{b}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {error && <p className="text-sm text-gold">{error}</p>}
 
       <button
         type="submit"
@@ -77,9 +188,7 @@ export default function ContactForm() {
       </button>
 
       {status === "error" && (
-        <p className="text-sm text-gold">
-          Something went wrong. Please email {siteConfig.email} directly.
-        </p>
+        <p className="text-sm text-gold">Something went wrong — please try again, or email me directly.</p>
       )}
     </form>
   );

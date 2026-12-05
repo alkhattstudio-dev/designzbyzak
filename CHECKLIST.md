@@ -1,0 +1,28 @@
+# designzbyzak — running checklist
+
+Open items to come back to. Tick off as we go.
+
+## To update
+- [ ] **Contact "thank you" message + layout** — the post-submit success state is currently a simple centred box ("Thank you. I'll reply within 3 working days."). Redesign it to feel more on-brand (fuller layout, warmer copy, maybe next steps / links back into the site).
+
+## Notifications
+- [ ] **Alert on new enquiry** — get notified (phone) when the form is submitted. Notion's own notifications don't fire for API-added rows. Options: email (Resend), push app (ntfy), Notion automation, or SMS/WhatsApp (Twilio). Decide method later.
+
+## Content to add (in Sanity Studio)
+- [ ] **Home hero image** (Site settings) — the big first slot.
+- [ ] **Projects** — real work with covers + full/half image blocks; tick Featured for the home page.
+- [ ] **Collections + Artworks** — The Awakening etc., each piece with image + description.
+- [ ] **About** — portrait photo, final lead/approach copy, real quotes.
+- [ ] **For-brands** — images for the six sections.
+
+## Decisions / later
+- [ ] Hero treatment — keep single still image, or switch to carousel / video loop.
+- [ ] Custom domain + real logo (replace the lowercase text wordmark).
+- [ ] Optional: a lighter second contact route for personal art/calligraphy commissions.
+
+## Done
+- [x] Site built (Next.js + Tailwind + Framer Motion + Lenis) and live on Vercel.
+- [x] Sanity CMS wired (Studio at designzbyzak.sanity.studio; site reads live with placeholder fallback).
+- [x] Artworks restructured into collections → pieces with descriptions.
+- [x] Branded contact form writing enquiries to the Notion "Inbound Enquiries" database.
+- [x] Production build switched to webpack (fixes the Turbopack font bug).

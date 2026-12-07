@@ -1,8 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import { getFeaturedProjects, getSiteSettings } from "./lib/data";
-import { siteConfig } from "./lib/siteConfig";
 import { kindLabel } from "./lib/content";
+import Hero from "./components/Hero";
 import ImageSlot from "./components/ImageSlot";
 import Parallax from "./components/Parallax";
 import Reveal from "./components/Reveal";
@@ -16,41 +15,8 @@ export default async function Home() {
 
   return (
     <>
-      {/* 1 — Hero (full-viewport image; nav sits light over it) */}
-      <section
-        id="hero"
-        className="relative flex h-screen min-h-[620px] items-end overflow-hidden bg-ink text-paper"
-      >
-        <Parallax className="absolute inset-0">
-          {settings.heroImage ? (
-            <div className="relative h-[115%] w-full">
-              <Image src={settings.heroImage} alt="" fill priority sizes="100vw" className="object-cover" />
-            </div>
-          ) : (
-            <div className="flex h-[115%] w-full items-center justify-center border-b border-dashed border-paper/20">
-              <span className="flex items-center gap-2 text-paper/40">
-                <span className="h-2 w-2 rotate-45 bg-gold" />
-                <span className="text-xs uppercase tracking-widest">Hero image</span>
-              </span>
-            </div>
-          )}
-        </Parallax>
-
-        {/* Legibility veil */}
-        <div className="absolute inset-0 bg-ink/45" />
-
-        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pb-16 md:px-10 md:pb-24">
-          <h1 className="font-display text-6xl leading-[0.95] tracking-wide md:text-8xl">
-            {siteConfig.wordmark}
-          </h1>
-          <p className="mt-5 max-w-xl text-lg font-light text-paper/80">{settings.tagline}</p>
-          <p className="mt-10 text-xs uppercase tracking-widest text-paper/50">Scroll ↓</p>
-        </div>
-
-        {/* Sentinel at the base of the hero — the Header watches this to flip
-            the nav from light to ink once you scroll past the hero. */}
-        <div id="hero-sentinel" aria-hidden="true" className="absolute bottom-0 left-0 h-px w-full" />
-      </section>
+      {/* 1 — Hero (image right, fades into ivory on the left) */}
+      <Hero />
 
       {/* 2 — Intro */}
       <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-10 md:py-28">

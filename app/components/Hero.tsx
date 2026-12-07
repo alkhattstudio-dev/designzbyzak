@@ -1,56 +1,54 @@
 import Image from "next/image";
 
-// Hero: image sits on the RIGHT and fills the section; its LEFT edge fades into the page
-// background colour (--color-paper, the plain no-pattern ivory), and the name + headline sit on
-// that faded left side.
-//   • Desktop: fade runs left→right (solid paper on the left, clear over the image on the right).
-//   • Mobile: fade runs top→bottom so the text up top stays legible over the image.
-// Put your piece at:  public/images/hero.jpg
+// ⚠️ SET THIS to the exact background colour of YOUR hero image, so the fade is seamless.
+// (This is what the image dissolves into — it is NOT the site's ivory.)
+const HERO_BG = "#FCFBF7"; // <-- change to your hero image's own background colour
+
+// The image fades to transparent (revealing HERO_BG) — left on desktop, top on mobile.
+const MASK_DESKTOP = "linear-gradient(to left, #000 0%, #000 38%, transparent 72%)"; // right→left
+const MASK_MOBILE = "linear-gradient(to top, #000 0%, #000 45%, transparent 82%)"; // bottom→top
+
 export default function Hero() {
   return (
-    <section className="relative min-h-[100svh] w-full overflow-hidden bg-[var(--color-paper)]">
-      {/* Image fills, anchored to the right so the piece reads on that side */}
-      <Image
-        src="/images/hero.jpg"
-        alt="Typography piece by DesignzbyZak"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-right"
-      />
+    <section
+      className="relative min-h-[100svh] w-full overflow-hidden"
+      style={{ backgroundColor: HERO_BG }}
+    >
+      {/* Image anchored BOTTOM-RIGHT: its bottom-right corner meets the screen's bottom-right.
+          It fades out toward the left (desktop) / top (mobile) via a mask. */}
+      <div className="hero-img absolute inset-0">
+        <Image
+          src="/images/hero.jpg"
+          alt="Typography piece by DesignzbyZak"
+          fill
+          priority
+          sizes="100vw"
+          style={{ objectFit: "cover", objectPosition: "right bottom" }}
+        />
+      </div>
 
-      {/* Fade to the background colour — mobile (top→bottom) */}
-      <div
-        className="absolute inset-0 md:hidden"
-        style={{
-          background:
-            "linear-gradient(to bottom, var(--color-paper) 0%, color-mix(in srgb, var(--color-paper) 65%, transparent) 38%, transparent 72%)",
-        }}
-      />
-      {/* Fade to the background colour — desktop (left→right) */}
-      <div
-        className="absolute inset-0 hidden md:block"
-        style={{
-          background:
-            "linear-gradient(to right, var(--color-paper) 0%, var(--color-paper) 30%, color-mix(in srgb, var(--color-paper) 70%, transparent) 46%, transparent 64%)",
-        }}
-      />
+      <style>{`
+        .hero-img { -webkit-mask-image: ${MASK_MOBILE}; mask-image: ${MASK_MOBILE}; }
+        @media (min-width: 768px) {
+          .hero-img { -webkit-mask-image: ${MASK_DESKTOP}; mask-image: ${MASK_DESKTOP}; }
+        }
+      `}</style>
 
-      {/* Text on the faded side: top on mobile, left-centre on desktop */}
+      {/* Name + headline on the faded side: top on mobile, left-centre on desktop */}
       <div className="relative z-10 flex min-h-[100svh] items-start px-6 pt-24 md:items-center md:px-16 md:pt-0 lg:px-20">
         <div className="max-w-md">
-          <p
-            className="mb-5 text-xs uppercase tracking-[0.2em] text-[var(--color-gold)]"
-            style={{ fontFamily: "var(--font-montserrat)" }}
+          <h1
+            className="text-5xl leading-[1.0] tracking-wide md:text-6xl lg:text-7xl"
+            style={{ fontFamily: "var(--font-cormorant)", fontWeight: 500, color: "var(--color-ink)" }}
           >
             DesignzbyZak
-          </p>
-          <h1
-            className="text-4xl leading-[1.1] text-[var(--color-ink)] md:text-5xl lg:text-6xl"
-            style={{ fontFamily: "var(--font-cormorant)", fontWeight: 500 }}
+          </h1>
+          <p
+            className="mt-5 max-w-sm text-lg"
+            style={{ fontFamily: "var(--font-montserrat)", fontWeight: 300, color: "var(--color-stone)" }}
           >
             Contemporary design rooted in Islamic art, for luxury brands.
-          </h1>
+          </p>
         </div>
       </div>
     </section>

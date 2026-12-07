@@ -9,7 +9,6 @@ export default function ImageSlot({
   alt = "",
   ratio = "4/5",
   label = "Image",
-  dark = false,
   sizes = "(max-width: 768px) 100vw, 50vw",
   className = "",
 }: {
@@ -17,7 +16,6 @@ export default function ImageSlot({
   alt?: string;
   ratio?: string;
   label?: string;
-  dark?: boolean;
   sizes?: string;
   className?: string;
 }) {
@@ -26,11 +24,7 @@ export default function ImageSlot({
       {src ? (
         <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
       ) : (
-        <div
-          className={`flex h-full w-full items-center justify-center gap-2 border border-dashed ${
-            dark ? "border-paper-dark/25 text-paper-dark/40" : "border-ink/20 text-stone"
-          }`}
-        >
+        <div className="flex h-full w-full items-center justify-center gap-2 border border-dashed border-ink/20 text-stone">
           <span className="h-2 w-2 rotate-45 bg-gold" />
           <span className="text-[11px] uppercase tracking-widest">{label}</span>
         </div>

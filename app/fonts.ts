@@ -1,27 +1,19 @@
-// Fonts in one place. Each is exposed as a CSS variable and wired onto <html>
-// in layout.tsx, so globals.css can map them to theme tokens.
-import { Marcellus, Cormorant_Garamond, Jost } from "next/font/google";
+// Fonts (matching the anaritasoares.com pairing). Each is exposed as a CSS
+// variable and wired onto <html> in layout.tsx.
+import { Cormorant, Montserrat } from "next/font/google";
 
-// Wordmark / logo only.
-export const marcellus = Marcellus({
-  variable: "--font-marcellus",
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-});
-
-// Display — headings, pull-quotes (italic included for the statement style).
-export const cormorant = Cormorant_Garamond({
+// Display — wordmark + all headings/headlines (italic included for statements).
+export const cormorant = Cormorant({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
-// Body — paragraphs, nav, buttons, labels.
-export const jost = Jost({
-  variable: "--font-jost",
+// Body — paragraphs, nav, labels, buttons, meta.
+export const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
   weight: ["300", "400", "500"],
   display: "swap",

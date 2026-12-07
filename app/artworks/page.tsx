@@ -17,9 +17,9 @@ export default async function ArtworksPage() {
   const collections = await getCollections();
 
   return (
-    <div className="min-h-screen bg-ink-dark text-paper-dark">
+    <>
       <section className="mx-auto max-w-[1280px] px-6 pb-12 pt-36 md:px-10 md:pb-16 md:pt-48">
-        <SectionHeading light eyebrow="Artworks" title="Collections">
+        <SectionHeading eyebrow="Artworks" title="Collections">
           Original calligraphy and artwork, grouped into series. Open a collection to see each piece.
         </SectionHeading>
       </section>
@@ -31,18 +31,18 @@ export default async function ArtworksPage() {
               <Link href={`/artworks/${c.slug}`} className="group block">
                 <div className="overflow-hidden">
                   <div className="transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-                    <ImageSlot src={c.cover} alt={c.title} ratio="4/5" label={c.title} dark />
+                    <ImageSlot src={c.cover} alt={c.title} ratio="4/5" label={c.title} />
                   </div>
                 </div>
-                <h3 className="mt-3 font-display text-xl text-paper-dark transition-colors group-hover:text-gold">
+                <h3 className="mt-3 font-display text-xl text-ink transition-colors group-hover:text-gold">
                   {c.title}
                 </h3>
-                {c.intro && <p className="mt-1 text-sm text-paper-dark/60">{c.intro}</p>}
+                {c.intro && <p className="mt-1 text-sm text-stone">{c.intro}</p>}
               </Link>
             </Reveal>
           ))}
         </div>
       </section>
-    </div>
+    </>
   );
 }

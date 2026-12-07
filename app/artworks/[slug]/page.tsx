@@ -29,17 +29,17 @@ export default async function CollectionPage({
   if (!collection) notFound();
 
   return (
-    <div className="min-h-screen bg-ink-dark text-paper-dark">
+    <>
       {/* Header */}
       <section className="mx-auto max-w-[1280px] px-6 pb-12 pt-36 md:px-10 md:pb-16 md:pt-48">
         <Link
           href="/artworks"
-          className="font-sans text-xs font-medium uppercase tracking-widest text-paper-dark/50 hover:text-gold"
+          className="font-sans text-xs font-medium uppercase tracking-widest text-stone hover:text-gold"
         >
           ← Artworks
         </Link>
         <div className="mt-8">
-          <SectionHeading light eyebrow="Collection" title={collection.title}>
+          <SectionHeading eyebrow="Collection" title={collection.title}>
             {collection.intro}
           </SectionHeading>
         </div>
@@ -53,23 +53,13 @@ export default async function CollectionPage({
             <Reveal key={i}>
               <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-14">
                 <div className={flip ? "md:order-2" : ""}>
-                  <ImageSlot
-                    src={piece.src}
-                    alt={piece.title}
-                    ratio={piece.ratio}
-                    label={piece.title}
-                    dark
-                  />
+                  <ImageSlot src={piece.src} alt={piece.title} ratio={piece.ratio} label={piece.title} />
                 </div>
                 <div className={flip ? "md:order-1" : ""}>
-                  <h2 className="font-display text-2xl text-paper-dark md:text-3xl">{piece.title}</h2>
-                  {piece.meta && (
-                    <p className="mt-1 text-sm text-paper-dark/50">{piece.meta}</p>
-                  )}
+                  <h2 className="font-display text-2xl text-ink md:text-3xl">{piece.title}</h2>
+                  {piece.meta && <p className="mt-1 text-sm text-stone">{piece.meta}</p>}
                   {piece.description && (
-                    <p className="mt-4 max-w-md leading-relaxed text-paper-dark/80">
-                      {piece.description}
-                    </p>
+                    <p className="mt-4 max-w-md leading-relaxed text-ink/80">{piece.description}</p>
                   )}
                 </div>
               </div>
@@ -83,12 +73,12 @@ export default async function CollectionPage({
         <section className="mx-auto max-w-[1280px] px-6 pb-28 md:px-10 md:pb-36">
           <Link
             href={collection.ctaHref}
-            className="inline-block bg-gold px-8 py-4 text-sm uppercase tracking-widest text-ink-dark transition hover:bg-paper-dark"
+            className="inline-block bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
           >
             {collection.ctaLabel}
           </Link>
         </section>
       )}
-    </div>
+    </>
   );
 }

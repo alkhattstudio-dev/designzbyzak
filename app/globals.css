@@ -1,20 +1,16 @@
 @import "tailwindcss";
 
 /* ── Brand tokens (rebrandable) ──────────────────────────────────────
-   Become Tailwind utilities automatically: bg-paper, text-ink, text-gold,
-   bg-ink-dark, text-paper-dark, border-ink/… (hairlines), font-display,
-   font-sans, font-wordmark. */
+   One calm, light ivory world on every page. Utilities: bg-paper, text-ink,
+   text-gold, text-stone, border-ink/… (hairlines), font-display, font-sans. */
 @theme inline {
-  --color-ink: #1C1B19;        /* primary text (light pages) */
-  --color-paper: #F8F6F0;      /* light page background — warm ivory */
-  --color-stone: #8C8375;      /* secondary text, hairlines */
-  --color-gold: #B0884E;       /* single accent — used sparingly */
-  --color-ink-dark: #141210;   /* dark page background (projects, artworks) */
-  --color-paper-dark: #EDE8DD; /* text on the dark pages */
+  --color-ink: #1C1B19;      /* primary text */
+  --color-paper: #FCFBF7;    /* warm ivory background */
+  --color-stone: #8C8375;    /* secondary text, hairlines */
+  --color-gold: #B0884E;     /* single accent — used sparingly */
 
-  --font-display: var(--font-cormorant);  /* Cormorant Garamond — headings */
-  --font-sans: var(--font-jost);          /* Jost — body */
-  --font-wordmark: var(--font-marcellus); /* Marcellus — logo only */
+  --font-display: var(--font-cormorant);   /* Cormorant — wordmark + headings */
+  --font-sans: var(--font-montserrat);     /* Montserrat — body */
 }
 
 :root {
@@ -22,7 +18,7 @@
   --hairline: color-mix(in srgb, var(--color-ink) 12%, transparent);
 }
 
-/* Page defaults: paper background, ink text, body typeface. */
+/* Page defaults: ivory background, ink text, body typeface. */
 body {
   background-color: var(--color-paper);
   color: var(--color-ink);
@@ -34,6 +30,25 @@ body {
 /* Hairline rule helper (12% ink). */
 .hairline {
   border-color: var(--hairline);
+}
+
+/* ── Site-wide background motif ──────────────────────────────────────
+   A very faint, fixed texture behind all content (placeholder — swap for a
+   real typography/pattern texture later). Content scrolls over it; kept low
+   enough to never hurt text contrast, and lighter on small screens. */
+.site-motif {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background-image: radial-gradient(var(--color-stone) 0.6px, transparent 0.6px);
+  background-size: 22px 22px;
+  opacity: 0.07;
+}
+@media (max-width: 768px) {
+  .site-motif {
+    opacity: 0.04;
+  }
 }
 
 /* Subtle motion only — reduced-motion users get none of it. */

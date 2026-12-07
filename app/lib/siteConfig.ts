@@ -4,6 +4,8 @@
 
 export const siteConfig = {
   name: "designzbyzak",
+  // The wordmark as it should appear (logo placeholder until a real mark).
+  wordmark: "DesignzbyZak",
   email: "hello@designzbyzak.com", // placeholder — swap for the real address
   instagram: "designzbyzak", // handle without the @
   location: "United Kingdom",

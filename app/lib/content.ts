@@ -119,9 +119,9 @@ export type SiteSettings = {
 
 export const fallbackSiteSettings: SiteSettings = {
   heroImage: "",
-  tagline: "Arabic calligrapher, artist and designer.",
+  tagline: "Contemporary design rooted in Islamic art, for luxury brands.",
   statement:
-    "A practice where heritage meets a contemporary eye — the discipline of the pen, carried into everything.",
+    "DesignzbyZak is a studio working where the classical Islamic arts meet a contemporary eye — surface pattern, typography and Arabic calligraphy for the brands that shape how people live and gift.",
 };
 
 // ── For brands: six stacked sections, in this fixed order ───────────

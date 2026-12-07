@@ -30,14 +30,14 @@ export default async function ForBrandsPage() {
       </div>
 
       {/* Enquiry CTA */}
-      <section className="bg-ink-dark px-6 py-24 text-paper-dark md:px-10 md:py-32">
-        <div className="mx-auto max-w-[1280px]">
-          <SectionHeading light eyebrow="Start a project" title="Have something in mind?">
+      <section className="mx-auto max-w-[1280px] px-6 pb-28 md:px-10 md:pb-36">
+        <div className="border-t border-ink/15 pt-12">
+          <SectionHeading eyebrow="Start a project" title="Have something in mind?">
             Tell me what you&rsquo;re planning and I&rsquo;ll come back with how I can help.
           </SectionHeading>
           <Link
             href="/contact"
-            className="mt-8 inline-block bg-gold px-8 py-4 text-sm uppercase tracking-widest text-ink-dark transition hover:bg-paper-dark"
+            className="mt-8 inline-block bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
           >
             Make an enquiry
           </Link>

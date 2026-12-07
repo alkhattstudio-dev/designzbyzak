@@ -6,8 +6,8 @@ export default function Footer() {
     <footer className="border-t border-ink/15 bg-paper px-6 py-16 md:px-10">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-12 md:flex-row md:justify-between">
         <div className="max-w-sm">
-          <Link href="/" className="font-wordmark text-2xl lowercase text-ink">
-            {siteConfig.name}
+          <Link href="/" className="font-display text-2xl tracking-wide text-ink">
+            {siteConfig.wordmark}
           </Link>
           <p className="mt-3 text-sm text-stone">Calligrapher, artist and designer.</p>
         </div>

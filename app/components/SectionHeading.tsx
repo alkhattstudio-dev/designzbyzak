@@ -1,18 +1,19 @@
 import { ReactNode } from "react";
 
 // Single source of truth for section headings so type sizes never drift.
-// eyebrow = small gold label; title = H2 (Fraunces 600, text-3xl md:text-4xl).
+// eyebrow = small gold label; title = H2 (Cormorant 500, text-3xl md:text-4xl).
+// (`light` is accepted for backward compatibility but no longer needed — the
+// whole site is light.)
 export default function SectionHeading({
   eyebrow,
   title,
   children,
-  light = false,
   className = "",
 }: {
   eyebrow?: string;
   title: ReactNode;
-  children?: ReactNode; // optional lead line under the title
-  light?: boolean; // true on dark backgrounds
+  children?: ReactNode;
+  light?: boolean;
   className?: string;
 }) {
   return (
@@ -22,18 +23,10 @@ export default function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2
-        className={`font-display text-3xl font-medium leading-[1.1] md:text-4xl ${
-          light ? "text-paper-dark" : "text-ink"
-        }`}
-      >
+      <h2 className="font-display text-3xl font-medium leading-[1.1] text-ink md:text-4xl">
         {title}
       </h2>
-      {children && (
-        <div className={`mt-4 max-w-xl text-lg ${light ? "text-paper-dark/70" : "text-stone"}`}>
-          {children}
-        </div>
-      )}
+      {children && <div className="mt-4 max-w-xl text-lg text-stone">{children}</div>}
     </div>
   );
 }

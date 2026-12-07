@@ -1,12 +1,12 @@
 import Image from "next/image";
 
-// ⚠️ SET THIS to the exact background colour of YOUR hero image, so the fade is seamless.
-// (This is what the image dissolves into — it is NOT the site's ivory.)
-const HERO_BG = "#FCFBF7"; // <-- change to your hero image's own background colour
+// The hero image has a BLACK background, so the section + fade are black and the
+// text is white. The image sits bottom-right and dissolves toward the left
+// (desktop) / top (mobile) into HERO_BG via a mask.
+const HERO_BG = "#000000"; // matches the image's own background
 
-// The image fades to transparent (revealing HERO_BG) — left on desktop, top on mobile.
 const MASK_DESKTOP = "linear-gradient(to left, #000 0%, #000 38%, transparent 72%)"; // right→left
-const MASK_MOBILE = "linear-gradient(to top, #000 0%, #000 45%, transparent 82%)"; // bottom→top
+const MASK_MOBILE = "linear-gradient(to bottom, #000 0%, #000 45%, transparent 82%)"; // top→bottom (text sits on black at the bottom)
 
 export default function Hero() {
   return (
@@ -14,8 +14,7 @@ export default function Hero() {
       className="relative min-h-[100svh] w-full overflow-hidden"
       style={{ backgroundColor: HERO_BG }}
     >
-      {/* Image anchored BOTTOM-RIGHT: its bottom-right corner meets the screen's bottom-right.
-          It fades out toward the left (desktop) / top (mobile) via a mask. */}
+      {/* Image anchored bottom-right; fades out toward the left/top via a mask. */}
       <div className="hero-img absolute inset-0">
         <Image
           src="/images/hero.jpg"
@@ -34,23 +33,27 @@ export default function Hero() {
         }
       `}</style>
 
-      {/* Name + headline on the faded side: top on mobile, left-centre on desktop */}
-      <div className="relative z-10 flex min-h-[100svh] items-start px-6 pt-24 md:items-center md:px-16 md:pt-0 lg:px-20">
+      {/* Name + headline — bottom-left, white on the black ground */}
+      <div className="relative z-10 flex min-h-[100svh] items-end px-6 pb-16 md:px-16 md:pb-24 lg:px-20">
         <div className="max-w-md">
           <h1
             className="text-5xl leading-[1.0] tracking-wide md:text-6xl lg:text-7xl"
-            style={{ fontFamily: "var(--font-cormorant)", fontWeight: 500, color: "var(--color-ink)" }}
+            style={{ fontFamily: "var(--font-cormorant)", fontWeight: 500, color: "#FFFFFF" }}
           >
             DesignzbyZak
           </h1>
           <p
             className="mt-5 max-w-sm text-lg"
-            style={{ fontFamily: "var(--font-montserrat)", fontWeight: 300, color: "var(--color-stone)" }}
+            style={{ fontFamily: "var(--font-montserrat)", fontWeight: 300, color: "rgba(255,255,255,0.75)" }}
           >
             Contemporary design rooted in Islamic art, for luxury brands.
           </p>
         </div>
       </div>
+
+      {/* Sentinel — the Header watches this to keep the nav light over the dark
+          hero, then flip it to ink once you scroll past. */}
+      <div id="hero-sentinel" aria-hidden="true" className="absolute bottom-0 left-0 h-px w-full" />
     </section>
   );
 }

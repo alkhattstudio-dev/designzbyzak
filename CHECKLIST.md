@@ -21,7 +21,8 @@ Open items to come back to. Tick off as we go.
 - [ ] Optional: a lighter second contact route for personal art/calligraphy commissions.
 
 ## Done
-- [x] Layout: Portfolio, Home "Selected work" and Artworks now use image-tile grids (hover zoom).
+- [x] Redesign: Cormorant + Montserrat, lighter ivory, all-light pages, DesignzbyZak wordmark, site-wide motif, adaptive nav, five-section home.
+- [x] Layout: Portfolio + Artworks are image-tile grids; Home "Selected work" is alternating blocks.
 - [x] Artworks simplified — images live inside each Collection's "Pieces" list (no separate docs).
 - [x] About page copy updated — now editable from Sanity (the "About page" document).
 - [x] Site built (Next.js + Tailwind + Framer Motion + Lenis) and live on Vercel.

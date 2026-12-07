@@ -148,9 +148,7 @@ export async function getCollection(slug: string): Promise<Collection | null> {
     const d: Raw = await sanityClient.fetch(
       `*[_type=="collection" && slug.current==$slug][0]{
         ${COLLECTION_FIELDS},
-        "pieces": *[_type=="artwork" && references(^._id)]|order(order asc){
-          title, meta, description, ratio, image
-        }
+        pieces[]{ title, meta, description, ratio, image }
       }`,
       { slug }
     );

@@ -1,17 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getFeaturedProjects, getSiteSettings } from "./lib/data";
-import { kindLabel } from "./lib/content";
-import ImageSlot from "./components/ImageSlot";
 import Parallax from "./components/Parallax";
 import Reveal from "./components/Reveal";
+import ProjectList from "./components/ProjectList";
 
 // Read live content from Sanity on each request.
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const settings = await getSiteSettings();
-  const selected = (await getFeaturedProjects()).slice(0, 4);
+  const selected = (await getFeaturedProjects()).slice(0, 6);
 
   return (
     <>
@@ -58,48 +57,18 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Selected Work — large alternating blocks, newest first */}
+      {/* Selected Work — tile grid */}
       <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-10 md:py-28">
-        <p className="mb-12 text-xs font-medium uppercase tracking-widest text-gold">Selected work</p>
-
-        <div className="space-y-20 md:space-y-28">
-          {selected.map((p, i) => {
-            const flip = i % 2 === 1;
-            return (
-              <Reveal key={p.slug}>
-                <Link href={`/portfolio/${p.slug}`} className="group block">
-                  <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-14">
-                    <div className={flip ? "md:order-2" : ""}>
-                      <Parallax>
-                        <ImageSlot
-                          src={p.cover}
-                          alt={p.title}
-                          ratio="16/9"
-                          label={p.title}
-                          className="transition-opacity duration-500 group-hover:opacity-90"
-                        />
-                      </Parallax>
-                    </div>
-                    <div className={flip ? "md:order-1" : ""}>
-                      <p className="flex items-center gap-3 text-sm text-stone">
-                        <span className="capitalize">{p.discipline}</span>
-                        <span className="h-1 w-1 rotate-45 bg-gold" />
-                        <span className="text-xs uppercase tracking-widest">{kindLabel[p.kind]}</span>
-                      </p>
-                      <h2 className="mt-2 font-display text-3xl font-medium leading-tight text-ink md:text-4xl">
-                        {p.title}
-                      </h2>
-                      <p className="mt-3 max-w-md text-stone">{p.summary}</p>
-                      <span className="mt-5 inline-block text-sm text-ink underline decoration-gold decoration-2 underline-offset-4">
-                        View project →
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </Reveal>
-            );
-          })}
+        <div className="mb-10 flex items-end justify-between gap-6">
+          <p className="text-xs font-medium uppercase tracking-widest text-gold">Selected work</p>
+          <Link
+            href="/portfolio"
+            className="text-sm text-ink underline decoration-gold decoration-2 underline-offset-4"
+          >
+            All work →
+          </Link>
         </div>
+        <ProjectList projects={selected} />
       </section>
 
       {/* One-line studio statement */}

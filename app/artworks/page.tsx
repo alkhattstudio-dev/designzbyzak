@@ -15,8 +15,6 @@ export const metadata: Metadata = {
 
 export default async function ArtworksPage() {
   const collections = await getCollections();
-  const featured = collections.filter((c) => c.featured);
-  const rest = collections.filter((c) => !c.featured);
 
   return (
     <div className="min-h-screen bg-ink-dark text-paper-dark">
@@ -26,57 +24,25 @@ export default async function ArtworksPage() {
         </SectionHeading>
       </section>
 
-      {/* Featured collections — large */}
-      {featured.length > 0 && (
-        <section className="mx-auto max-w-[1280px] space-y-16 px-6 pb-16 md:px-10 md:pb-20">
-          {featured.map((c) => (
-            <Reveal key={c.slug}>
+      <section className="mx-auto max-w-[1280px] px-6 pb-28 md:px-10 md:pb-36">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {collections.map((c, i) => (
+            <Reveal key={c.slug} delay={(i % 3) * 80}>
               <Link href={`/artworks/${c.slug}`} className="group block">
-                <ImageSlot
-                  src={c.cover}
-                  alt={c.title}
-                  ratio="16/9"
-                  label={c.title}
-                  dark
-                  sizes="100vw"
-                  className="transition-opacity duration-500 group-hover:opacity-90"
-                />
-                <div className="mt-5">
-                  <h2 className="font-display text-3xl font-medium md:text-4xl">{c.title}</h2>
-                  <p className="mt-2 max-w-2xl text-paper-dark/70">{c.intro}</p>
-                  <span className="mt-4 inline-block text-sm underline decoration-gold decoration-2 underline-offset-4">
-                    View collection →
-                  </span>
+                <div className="overflow-hidden">
+                  <div className="transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+                    <ImageSlot src={c.cover} alt={c.title} ratio="4/5" label={c.title} dark />
+                  </div>
                 </div>
+                <h3 className="mt-3 font-display text-xl text-paper-dark transition-colors group-hover:text-gold">
+                  {c.title}
+                </h3>
+                {c.intro && <p className="mt-1 text-sm text-paper-dark/60">{c.intro}</p>}
               </Link>
             </Reveal>
           ))}
-        </section>
-      )}
-
-      {/* The rest — grid */}
-      {rest.length > 0 && (
-        <section className="mx-auto max-w-[1280px] px-6 pb-28 md:px-10 md:pb-36">
-          <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {rest.map((c, i) => (
-              <Reveal key={c.slug} delay={(i % 3) * 80}>
-                <Link href={`/artworks/${c.slug}`} className="group block">
-                  <ImageSlot
-                    src={c.cover}
-                    alt={c.title}
-                    ratio="4/5"
-                    label={c.title}
-                    dark
-                    className="transition-opacity duration-500 group-hover:opacity-90"
-                  />
-                  <h3 className="mt-3 font-display text-xl text-paper-dark">{c.title}</h3>
-                  <p className="mt-1 text-sm text-paper-dark/60">{c.intro}</p>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
+        </div>
+      </section>
     </div>
   );
 }

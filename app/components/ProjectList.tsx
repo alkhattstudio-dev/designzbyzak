@@ -2,13 +2,13 @@ import { Project } from "../lib/content";
 import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
 
-// The portfolio index: large stacked entries (newest / lead first).
+// A responsive grid of project tiles.
 export default function ProjectList({ projects }: { projects: Project[] }) {
   return (
-    <div className="space-y-20 md:space-y-28">
+    <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {projects.map((p, i) => (
-        <Reveal key={p.slug}>
-          <ProjectCard project={p} index={i} />
+        <Reveal key={p.slug} delay={(i % 3) * 80}>
+          <ProjectCard project={p} />
         </Reveal>
       ))}
     </div>

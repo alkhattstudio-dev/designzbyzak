@@ -4,7 +4,7 @@
    Utilities: bg-paper, text-ink, text-stone, text-gold, border-ink/… */
 @theme inline {
   --color-ink: #1A1A1A;      /* near-black primary text */
-  --color-paper: #F3EDE1;    /* ivory background */
+  --color-paper: #F7F6F2;    /* near-white ivory, faint warm-grey undertone, no yellow */
   --color-stone: #8C8375;    /* secondary text, hairlines, labels */
   --color-gold: #B0884E;     /* accent, used sparingly */
 

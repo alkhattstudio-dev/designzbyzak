@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { getProjectBySlug, getAdjacent } from "../../lib/data";
 import ProjectDetail from "../../components/ProjectDetail";
 
-// Live Sanity content — render on each request so new/edited projects appear.
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
@@ -33,6 +32,6 @@ export default async function ProjectPage({
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
-  const { prev, next } = await getAdjacent(slug);
-  return <ProjectDetail project={project} prev={prev} next={next} />;
+  const { next } = await getAdjacent(slug);
+  return <ProjectDetail project={project} next={next} />;
 }

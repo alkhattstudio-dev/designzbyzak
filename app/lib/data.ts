@@ -27,38 +27,37 @@ async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
 }
 
 const PROJECT_FIELDS = `
-  "slug": slug.current, title, kind, discipline, year, client,
-  summary, description, featured, "date": date,
-  cover, blocks[]{image, layout, caption}
+  "slug": slug.current, title, category, accent, concept,
+  summary, story, order, featured,
+  cover, images[]{image, layout, caption}
 `;
 
 function mapProject(d: Raw): Project {
   return {
     slug: d.slug,
     title: d.title,
-    kind: d.kind,
-    discipline: d.discipline,
-    year: d.year ?? undefined,
-    client: d.client ?? undefined,
+    category: d.category,
+    accent: d.accent || "#B0884E",
+    concept: !!d.concept,
     summary: d.summary ?? "",
-    description: d.description ?? "",
+    story: d.story ?? "",
+    order: typeof d.order === "number" ? d.order : 999,
     featured: !!d.featured,
-    date: d.date ?? "",
-    cover: imageUrl(d.cover, 1200),
-    blocks: (d.blocks ?? []).map((b: Raw) => ({
-      src: imageUrl(b.image, b.layout === "full" ? 1600 : 900),
-      layout: b.layout === "half" ? "half" : "full",
+    cover: imageUrl(d.cover, 1400),
+    images: (d.images ?? []).map((b: Raw) => ({
+      src: imageUrl(b.image, b.layout === "full" ? 1800 : 1000),
+      layout: b.layout === "pair" ? "pair" : "full",
       caption: b.caption ?? undefined,
     })),
   };
 }
 
-const sortedFallback = [...fallbackProjects].sort((a, b) => b.date.localeCompare(a.date));
+const sortedFallback = [...fallbackProjects].sort((a, b) => a.order - b.order);
 
 export async function getAllProjects(): Promise<Project[]> {
   return safe(async () => {
     const data: Raw[] = await sanityClient.fetch(
-      `*[_type=="project"]|order(date desc){${PROJECT_FIELDS}}`
+      `*[_type=="project"]|order(order asc){${PROJECT_FIELDS}}`
     );
     return data && data.length ? data.map(mapProject) : sortedFallback;
   }, sortedFallback);

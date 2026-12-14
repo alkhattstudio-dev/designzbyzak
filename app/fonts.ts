@@ -1,17 +1,16 @@
-// Fonts (matching the anaritasoares.com pairing). Each is exposed as a CSS
-// variable and wired onto <html> in layout.tsx.
-import { Cormorant, Montserrat } from "next/font/google";
+// Editorial pairing: Cormorant Garamond (Light) for headlines, Montserrat for
+// body + labels. Loaded from Google Fonts (visually identical to the Typekit
+// kit, with no external kit dependency).
+import { Cormorant_Garamond, Montserrat } from "next/font/google";
 
-// Display — wordmark + all headings/headlines (italic included for statements).
-export const cormorant = Cormorant({
+export const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
-// Body — paragraphs, nav, labels, buttons, meta.
 export const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],

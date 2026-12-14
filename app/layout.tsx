@@ -9,25 +9,25 @@ import { siteConfig } from "./lib/siteConfig";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.wordmark} — Design rooted in Islamic art`,
-    template: `%s — ${siteConfig.wordmark}`,
+    default: `${siteConfig.wordmark} — Contemporary Islamic art`,
+    template: `%s · ${siteConfig.wordmark}`,
   },
   description:
-    "Contemporary design rooted in Islamic art, for luxury brands — surface pattern, typography and Arabic calligraphy.",
+    "Contemporary Islamic art: pattern and Arabic lettering for interiors, hospitality and brands.",
   openGraph: {
     type: "website",
     siteName: siteConfig.wordmark,
     url: siteConfig.url,
-    title: `${siteConfig.wordmark} — Design rooted in Islamic art`,
+    title: `${siteConfig.wordmark} — Contemporary Islamic art`,
     description:
-      "Contemporary design rooted in Islamic art, for luxury brands — surface pattern, typography and Arabic calligraphy.",
+      "Contemporary Islamic art: pattern and Arabic lettering for interiors, hospitality and brands.",
     images: ["/og.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.wordmark} — Design rooted in Islamic art`,
+    title: `${siteConfig.wordmark} — Contemporary Islamic art`,
     description:
-      "Contemporary design rooted in Islamic art, for luxury brands — surface pattern, typography and Arabic calligraphy.",
+      "Contemporary Islamic art: pattern and Arabic lettering for interiors, hospitality and brands.",
     images: ["/og.png"],
   },
 };
@@ -38,8 +38,6 @@ export default function RootLayout({
   return (
     <html lang="en" id="top" className={`${cormorant.variable} ${montserrat.variable}`}>
       <body className="antialiased">
-        {/* Faint site-wide background motif (placeholder). */}
-        <div className="site-motif" aria-hidden="true" />
         <SmoothScroll>
           <Header />
           <main>{children}</main>

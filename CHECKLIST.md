@@ -20,7 +20,16 @@ Open items to come back to. Tick off as we go.
 - [ ] Custom domain + real logo (replace the lowercase text wordmark).
 - [ ] Optional: a lighter second contact route for personal art/calligraphy commissions.
 
+## Phase 2 (editorial redesign — still to do)
+- [ ] Contact page: new fields (project type, budget range £600–1500 / 1500–3000 / 3000–6000 / 6000+, timeline) + Notion mapping.
+- [ ] Art page: rebuild to editorial (artworks grid + bespoke commissions).
+- [ ] Live calligraphy: real photos + looping video (placeholder page live now).
+- [ ] Studio page: move About into the new editorial style.
+- [ ] Full-width pattern bands / real calligraphy break image + hero video option.
+- [ ] Real images into NAFḤA and projects (via Sanity).
+
 ## Done
+- [x] Editorial redesign phase 1: ivory #F3EDE1 / ink #1A1A1A, Cormorant Garamond + Montserrat, numbered sections; Home + Work (filters) + NAFḤA project; new Sanity Project schema (category, accent, concept, story, images, order).
 - [x] Redesign: Cormorant + Montserrat, lighter ivory, all-light pages, DesignzbyZak wordmark, site-wide motif, adaptive nav, five-section home.
 - [x] Layout: Portfolio + Artworks are image-tile grids; Home "Selected work" is alternating blocks.
 - [x] Artworks simplified — images live inside each Collection's "Pieces" list (no separate docs).

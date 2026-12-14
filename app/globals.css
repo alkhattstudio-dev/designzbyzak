@@ -1,57 +1,37 @@
 @import "tailwindcss";
 
-/* ── Brand tokens (rebrandable) ──────────────────────────────────────
-   One calm, light ivory world on every page. Utilities: bg-paper, text-ink,
-   text-gold, text-stone, border-ink/… (hairlines), font-display, font-sans. */
+/* ── Brand tokens — calm editorial palette ───────────────────────────
+   Utilities: bg-paper, text-ink, text-stone, text-gold, border-ink/… */
 @theme inline {
-  --color-ink: #1C1B19;      /* primary text */
-  --color-paper: #FCFBF7;    /* warm ivory background */
-  --color-stone: #8C8375;    /* secondary text, hairlines */
-  --color-gold: #B0884E;     /* single accent — used sparingly */
+  --color-ink: #1A1A1A;      /* near-black primary text */
+  --color-paper: #F3EDE1;    /* ivory background */
+  --color-stone: #8C8375;    /* secondary text, hairlines, labels */
+  --color-gold: #B0884E;     /* accent, used sparingly */
 
-  --font-display: var(--font-cormorant);   /* Cormorant — wordmark + headings */
-  --font-sans: var(--font-montserrat);     /* Montserrat — body */
+  --font-display: var(--font-cormorant);   /* Cormorant Garamond — headlines */
+  --font-sans: var(--font-montserrat);     /* Montserrat — body + labels */
 }
 
 :root {
-  /* Hairline rule colour — a 12% ink tint. */
+  /* Thin editorial hairline — a 12% ink tint. */
   --hairline: color-mix(in srgb, var(--color-ink) 12%, transparent);
 }
 
-/* Page defaults: ivory background, ink text, body typeface. */
+/* Page defaults: ivory ground, near-black text, body typeface. */
 body {
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  /* `clip` (not `hidden`) stops sideways scroll without breaking sticky. */
-  overflow-x: clip;
+  font-weight: 300;
+  overflow-x: clip; /* `clip` stops sideways scroll without breaking sticky */
 }
 
-/* Hairline rule helper (12% ink). */
-.hairline {
+/* Thin 1px rule helper. */
+.rule {
   border-color: var(--hairline);
 }
 
-/* ── Site-wide background motif ──────────────────────────────────────
-   A very faint, fixed texture behind all content (placeholder — swap for a
-   real typography/pattern texture later). Content scrolls over it; kept low
-   enough to never hurt text contrast, and lighter on small screens. */
-.site-motif {
-  position: fixed;
-  inset: 0;
-  z-index: -10;
-  pointer-events: none;
-  background-image: radial-gradient(var(--color-stone) 0.6px, transparent 0.6px);
-  background-size: 22px 22px;
-  opacity: 0.07;
-}
-@media (max-width: 768px) {
-  .site-motif {
-    opacity: 0.04;
-  }
-}
-
-/* Subtle motion only — reduced-motion users get none of it. */
+/* Slow fade-ins on scroll respect reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

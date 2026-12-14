@@ -43,10 +43,10 @@ export default function Hero() {
             DesignzbyZak
           </h1>
           <p
-            className="mt-5 max-w-sm text-lg"
+            className="mt-5 max-w-md text-lg"
             style={{ fontFamily: "var(--font-montserrat)", fontWeight: 300, color: "rgba(255,255,255,0.75)" }}
           >
-            Contemporary design rooted in Islamic art, for luxury brands.
+            Contemporary Islamic art: pattern and Arabic lettering for interiors, hospitality and brands.
           </p>
         </div>
       </div>

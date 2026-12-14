@@ -3,110 +3,89 @@
 // changes. Put real images in /public/images and reference like
 // "/images/yaprak-01.jpg". Leave "" to show a dashed placeholder.
 
-export type ImageBlock = { src: string; layout: "full" | "half"; caption?: string };
-export type ProjectKind = "self-initiated" | "client" | "collaboration";
-export type Discipline = "typography" | "pattern" | "brand" | "illustration";
+// A single image in a project story — full-width, or paired side by side.
+export type ProjectImage = { src: string; layout: "full" | "pair"; caption?: string };
+
+// The four work categories (also the Work-page filters).
+export type ProjectCategory = "Pattern" | "Lettering & identity" | "Packaging" | "Art";
+export const PROJECT_CATEGORIES: ProjectCategory[] = [
+  "Pattern",
+  "Lettering & identity",
+  "Packaging",
+  "Art",
+];
 
 export type Project = {
   slug: string;
   title: string;
-  kind: ProjectKind;
-  year?: string;
-  client?: string;
-  discipline: Discipline;
+  category: ProjectCategory;
+  accent: string; // hex accent colour for this project's page
+  concept?: boolean; // true → show a "Concept" label
   cover: string;
-  summary: string;
-  description: string;
-  blocks: ImageBlock[];
-  featured?: boolean;
-  date: string; // ISO (YYYY-MM-DD); newest sorts first
-};
-
-// Human-readable label for the project kind (shown as a small tag).
-export const kindLabel: Record<ProjectKind, string> = {
-  "self-initiated": "Self-initiated",
-  client: "Client",
-  collaboration: "Collaboration",
+  summary: string; // one-line, for the Work grid
+  story: string; // one short paragraph on the project page
+  images: ProjectImage[]; // editorial mix of full + pairs
+  order: number; // manual order (lower = first)
+  featured?: boolean; // show on the home selected-work grid
 };
 
 export const projects: Project[] = [
   {
+    slug: "nafha",
+    title: "NAFḤA",
+    category: "Lettering & identity",
+    accent: "#9A6B3F", // smoked amber
+    concept: true,
+    cover: "",
+    summary: "Bilingual identity for a London house of pure perfume oils.",
+    story:
+      "A London house of pure perfume oils, blending oud, amber and musk the old way — in oil and without alcohol — for people who want the depth of Arabian perfumery without the noise. The identity is built on a hand-drawn Arabic نَفْحَة, the ḥā held at its centre like the curve of a breath, with a letter-born pattern that drifts and interlocks like a trail of scent.",
+    images: [
+      { src: "", layout: "full", caption: "Bilingual wordmark lockup" },
+      { src: "", layout: "pair" },
+      { src: "", layout: "pair" },
+      { src: "", layout: "full", caption: "Pattern from the letters" },
+      { src: "", layout: "pair" },
+      { src: "", layout: "pair" },
+      { src: "", layout: "full", caption: "Flacon label & gift box" },
+    ],
+    order: 1,
+    featured: true,
+  },
+  {
     slug: "yaprak",
     title: "Yaprak",
-    kind: "self-initiated",
-    year: "2025",
-    discipline: "pattern",
+    category: "Pattern",
+    accent: "#6B7A5A", // leaf green
     cover: "",
     summary: "A self-initiated surface-pattern system drawn from Ottoman motif.",
-    description:
-      "Yaprak (“leaf”) is a self-initiated exploration of surface pattern — taking the rhythm of classical illumination and rebuilding it as a modern, repeatable system for ceramics, textiles and print. The showcase piece for the studio.",
-    blocks: [
+    story:
+      "Yaprak (“leaf”) takes the rhythm of classical illumination and rebuilds it as a modern, repeatable system for ceramics, textiles and print — the showcase piece for the studio.",
+    images: [
       { src: "", layout: "full", caption: "The core repeat" },
-      { src: "", layout: "half" },
-      { src: "", layout: "half" },
+      { src: "", layout: "pair" },
+      { src: "", layout: "pair" },
       { src: "", layout: "full", caption: "Applied to ceramic" },
-      { src: "", layout: "half" },
-      { src: "", layout: "half" },
     ],
+    order: 2,
     featured: true,
-    date: "2025-09-01",
   },
   {
-    slug: "mihrab-campaign",
+    slug: "mihrab",
     title: "Mihrab",
-    kind: "client",
-    year: "2025",
-    client: "Mihrab",
-    discipline: "typography",
+    category: "Lettering & identity",
+    accent: "#7A4A3A", // terracotta
     cover: "",
     summary: "A campaign built around original Arabic lettering.",
-    description:
-      "A seasonal brand campaign led by hand-drawn Arabic lettering, with a restrained editorial system around it so the letterforms always lead across poster, social and large-format.",
-    blocks: [
+    story:
+      "A seasonal brand campaign led by hand-drawn Arabic lettering, with a restrained editorial system around it so the letterforms always lead — across poster, social and large-format.",
+    images: [
       { src: "", layout: "full", caption: "Key visual" },
-      { src: "", layout: "half" },
-      { src: "", layout: "half" },
+      { src: "", layout: "pair" },
+      { src: "", layout: "pair" },
     ],
+    order: 3,
     featured: true,
-    date: "2025-05-15",
-  },
-  {
-    slug: "noor-identity",
-    title: "Noor",
-    kind: "client",
-    year: "2024",
-    client: "Noor Studio",
-    discipline: "brand",
-    cover: "",
-    summary: "A calm, light-led bilingual identity for a wellbeing studio.",
-    description:
-      "Noor means light. The identity centres on a single luminous mark and a quiet palette, with a wordmark balancing Arabic and Latin with equal care.",
-    blocks: [
-      { src: "", layout: "half" },
-      { src: "", layout: "half" },
-      { src: "", layout: "full", caption: "Bilingual lockup" },
-    ],
-    featured: true,
-    date: "2024-11-20",
-  },
-  {
-    slug: "divan-editorial",
-    title: "Divan",
-    kind: "collaboration",
-    year: "2024",
-    client: "with Atlas Press",
-    discipline: "typography",
-    cover: "",
-    summary: "A bilingual poetry anthology, set in collaboration with a small press.",
-    description:
-      "A poetry anthology running Arabic and English side by side. The grid gives each language its own voice while keeping the reading rhythm unified — a quiet study in bilingual typesetting.",
-    blocks: [
-      { src: "", layout: "full" },
-      { src: "", layout: "half" },
-      { src: "", layout: "half" },
-    ],
-    featured: false,
-    date: "2024-03-10",
   },
 ];
 
@@ -119,9 +98,9 @@ export type SiteSettings = {
 
 export const fallbackSiteSettings: SiteSettings = {
   heroImage: "",
-  tagline: "Contemporary design rooted in Islamic art, for luxury brands.",
+  tagline: "Contemporary Islamic art: pattern and Arabic lettering for interiors, hospitality and brands.",
   statement:
-    "DesignzbyZak is a studio working where the classical Islamic arts meet a contemporary eye — surface pattern, typography and Arabic calligraphy for the brands that shape how people live and gift.",
+    "DesignzbyZak is a studio working where the classical Islamic arts meet a contemporary eye — surface pattern, Arabic lettering and live calligraphy for the brands and spaces that value craft.",
 };
 
 // ── For brands: six stacked sections, in this fixed order ───────────
@@ -150,7 +129,7 @@ export const forBrands: BrandSectionData[] = [
     blurb: "Limited-run objects and product collaborations — lettering and motif on things people keep.",
     images: [""],
     ratio: "4/5",
-    href: "/portfolio",
+    href: "/work",
   },
   {
     key: "campaigns",
@@ -159,7 +138,7 @@ export const forBrands: BrandSectionData[] = [
       "Campaign art direction led by original Arabic lettering — distinctive, ownable, built to scale.",
     images: ["", ""],
     ratio: "16/9",
-    href: "/portfolio/mihrab-campaign",
+    href: "/work/mihrab",
   },
   {
     key: "live",
@@ -177,7 +156,7 @@ export const forBrands: BrandSectionData[] = [
       "Repeatable pattern and illustration systems for textiles, packaging and print — motif with range.",
     images: ["", ""],
     ratio: "16/9",
-    href: "/portfolio/yaprak",
+    href: "/work/yaprak",
   },
   {
     key: "identity",
@@ -186,7 +165,7 @@ export const forBrands: BrandSectionData[] = [
       "Logos, wordmarks and full visual systems — bilingual by default, balancing Arabic and Latin with equal care.",
     images: [""],
     ratio: "4/5",
-    href: "/portfolio",
+    href: "/work",
   },
 ];
 

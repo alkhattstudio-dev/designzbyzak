@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getFeaturedProjects, getSiteSettings } from "./lib/data";
+import { getFeaturedProjects, getSiteSettings, getServices } from "./lib/data";
 import Hero from "./components/Hero";
 import ProjectCard from "./components/ProjectCard";
 import ImageSlot from "./components/ImageSlot";
@@ -7,26 +7,9 @@ import Reveal from "./components/Reveal";
 
 export const dynamic = "force-dynamic";
 
-const services = [
-  {
-    n: "01",
-    title: "Pattern",
-    blurb: "Surface pattern and motif systems for textiles, interiors and packaging.",
-  },
-  {
-    n: "02",
-    title: "Lettering & identity",
-    blurb: "Arabic lettering, wordmarks and full bilingual brand identities.",
-  },
-  {
-    n: "03",
-    title: "Live calligraphy",
-    blurb: "Live calligraphy and personalisation for launches, store events and weddings.",
-  },
-];
-
 export default async function Home() {
   const settings = await getSiteSettings();
+  const services = await getServices();
   const featured = (await getFeaturedProjects()).slice(0, 6);
 
   return (
@@ -39,12 +22,14 @@ export default async function Home() {
         <p className="text-xs uppercase tracking-widest text-stone">01 — What we do</p>
         <div className="mt-10 grid grid-cols-1 gap-y-10 md:grid-cols-3 md:gap-x-12">
           {services.map((s) => (
-            <Reveal key={s.n}>
-              <div className="border-t border-ink/15 pt-6">
-                <p className="text-xs tracking-widest text-stone">{s.n}</p>
-                <h2 className="mt-3 font-display text-3xl font-light text-ink">{s.title}</h2>
-                <p className="mt-3 text-stone">{s.blurb}</p>
-              </div>
+            <Reveal key={s.number}>
+              <Link href={s.link} className="group block border-t border-ink/15 pt-6">
+                <p className="text-xs tracking-widest text-stone">{s.number}</p>
+                <h2 className="mt-3 font-display text-3xl font-light text-ink group-hover:text-gold">
+                  {s.title}
+                </h2>
+                <p className="mt-3 text-stone">{s.description}</p>
+              </Link>
             </Reveal>
           ))}
         </div>

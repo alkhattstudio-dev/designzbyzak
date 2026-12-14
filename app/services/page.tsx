@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getForBrands } from "../lib/data";
+import { getServices } from "../lib/data";
 import BrandSection from "../components/BrandSection";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
-  const sections = await getForBrands();
+  const sections = await getServices();
   return (
     <>
       <section className="mx-auto max-w-[1280px] px-6 pb-16 pt-36 md:px-10 md:pb-20 md:pt-48">
@@ -27,8 +27,8 @@ export default async function ServicesPage() {
       </section>
 
       <div className="mx-auto max-w-[1280px] space-y-20 px-6 pb-24 md:space-y-28 md:px-10 md:pb-32">
-        {sections.map((data, i) => (
-          <BrandSection key={data.key} data={data} index={i} />
+        {sections.map((s, i) => (
+          <BrandSection key={s.number || i} service={s} index={i} />
         ))}
       </div>
 

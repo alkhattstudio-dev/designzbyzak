@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getLiveEvents } from "../lib/data";
+import { getLiveEvents, getLivePage } from "../lib/data";
 import ImageSlot from "../components/ImageSlot";
 import Reveal from "../components/Reveal";
 
@@ -12,92 +12,53 @@ export const metadata: Metadata = {
     "Live Arabic calligraphy and personalisation for brand launches, store events, corporate iftars and weddings.",
 };
 
-const eventTypes = ["Brand launches", "Store events", "Corporate iftars", "Weddings"];
-const steps = [
-  { n: "01", title: "Enquire", blurb: "Tell me the date, place and the feel you're after." },
-  { n: "02", title: "Plan", blurb: "We agree the setup, scripts and what guests take away." },
-  { n: "03", title: "On the day", blurb: "I write by hand, live, for your guests." },
-];
-
 export default async function LivePage() {
+  const page = await getLivePage();
   const events = await getLiveEvents();
-  const video = events.find((e) => e.video)?.video;
-  const gallery = events.flatMap((e) => e.images).filter(Boolean);
 
   return (
-    <section className="mx-auto max-w-[1280px] px-6 pb-28 pt-36 md:px-10 md:pb-36 md:pt-48">
-      <p className="text-xs uppercase tracking-widest text-stone">Live calligraphy</p>
-      <h1 className="mt-3 max-w-2xl font-display text-5xl font-light leading-[1.05] text-ink md:text-6xl">
-        A hand at the table, in the moment.
-      </h1>
-      <p className="mt-4 max-w-xl text-stone">
-        Names and messages written by hand, there and then — a memorable, made-to-order moment for
-        guests.
-      </p>
+    <>
+      {/* Hero image — full bleed */}
+      <section className="w-full">
+        <ImageSlot src={page.heroImage} alt="Live calligraphy" ratio="21/9" label="Live hero image" sizes="100vw" />
+      </section>
 
-      {/* Featured media: looping video if set, otherwise a placeholder */}
-      <div className="mt-12">
-        {video ? (
-          <video
-            src={video}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="aspect-[16/9] w-full object-cover"
-          />
-        ) : (
-          <ImageSlot src="" alt="" ratio="16/9" label="Live calligraphy clip" sizes="100vw" />
-        )}
-      </div>
-
-      {/* Photo gallery */}
-      {gallery.length > 0 && (
-        <div className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-3">
-          {gallery.map((src, i) => (
-            <Reveal key={i} delay={(i % 3) * 60}>
-              <ImageSlot src={src} alt="Live calligraphy" ratio="4/5" label="Event" />
-            </Reveal>
-          ))}
-        </div>
-      )}
-
-      {/* Event types */}
-      <div className="mt-16 border-t border-ink/15 pt-6">
-        <p className="text-xs uppercase tracking-widest text-stone">Event types</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          {eventTypes.map((e) => (
-            <span key={e} className="border border-ink/20 px-4 py-2 text-sm text-ink">
-              {e}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* How it works */}
-      <div className="mt-16 border-t border-ink/15 pt-6">
-        <p className="text-xs uppercase tracking-widest text-stone">How it works</p>
-        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {steps.map((s, i) => (
-            <Reveal key={s.n} delay={i * 80}>
-              <div>
-                <p className="text-xs tracking-widest text-stone">{s.n}</p>
-                <h3 className="mt-2 font-display text-2xl font-light text-ink">{s.title}</h3>
-                <p className="mt-2 text-stone">{s.blurb}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-16">
+      {/* Editable intro text */}
+      <section className="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+        <p className="text-xs uppercase tracking-widest text-stone">Live calligraphy</p>
+        <h1 className="mt-3 max-w-2xl font-display text-5xl font-light leading-[1.05] text-ink md:text-6xl">
+          {page.heading}
+        </h1>
+        <p className="mt-4 max-w-xl text-stone">{page.intro}</p>
         <Link
           href="/contact"
-          className="inline-block bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
+          className="mt-8 inline-block bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
         >
           Enquire for your event
         </Link>
-      </div>
-    </section>
+      </section>
+
+      {/* Events — as cards, each opening its own page */}
+      <section className="mx-auto max-w-[1280px] px-6 pb-28 md:px-10 md:pb-36">
+        <p className="border-t border-ink/15 pt-6 text-xs uppercase tracking-widest text-stone">Events</p>
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {events.map((e, i) => (
+            <Reveal key={e.slug} delay={(i % 3) * 80}>
+              <Link href={`/live/${e.slug}`} className="group block">
+                <div className="overflow-hidden">
+                  <div className="transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                    <ImageSlot src={e.cover} alt={e.title} ratio="4/5" label={e.title} />
+                  </div>
+                </div>
+                <h3 className="mt-3 font-display text-2xl font-light text-ink transition-colors group-hover:text-gold">
+                  {e.title}
+                </h3>
+                {e.description && <p className="mt-1 text-sm text-stone">{e.description}</p>}
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

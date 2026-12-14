@@ -103,69 +103,36 @@ export const fallbackSiteSettings: SiteSettings = {
     "DesignzbyZak is a studio working where the classical Islamic arts meet a contemporary eye — surface pattern, Arabic lettering and live calligraphy for the brands and spaces that value craft.",
 };
 
-// ── For brands: six stacked sections, in this fixed order ───────────
-export type BrandSectionData = {
-  key: string;
+// ── Services (homepage) — the three numbered service blocks ─────────
+export type Service = {
+  number: string;
   title: string;
-  blurb: string;
-  images: string[];
-  ratio: string; // "4/5" or "16/9"
-  href: string;
+  description: string;
+  image: string; // "" → placeholder
+  link: string;
 };
 
-export const forBrands: BrandSectionData[] = [
+export const fallbackServices: Service[] = [
   {
-    key: "interiors",
-    title: "Interiors & installations",
-    blurb:
-      "Large-scale calligraphy and pattern for walls, screens and spaces — artwork that turns a room into an experience.",
-    images: ["", ""],
-    ratio: "16/9",
-    href: "/artworks",
+    number: "01",
+    title: "Pattern",
+    description: "Surface pattern and motif systems for textiles, interiors and packaging.",
+    image: "",
+    link: "/work",
   },
   {
-    key: "collaborations",
-    title: "Collaborations & objects",
-    blurb: "Limited-run objects and product collaborations — lettering and motif on things people keep.",
-    images: [""],
-    ratio: "4/5",
-    href: "/work",
+    number: "02",
+    title: "Lettering & identity",
+    description: "Arabic lettering, wordmarks and full bilingual brand identities.",
+    image: "",
+    link: "/work",
   },
   {
-    key: "campaigns",
-    title: "Brand campaigns",
-    blurb:
-      "Campaign art direction led by original Arabic lettering — distinctive, ownable, built to scale.",
-    images: ["", ""],
-    ratio: "16/9",
-    href: "/work/mihrab",
-  },
-  {
-    key: "live",
-    title: "Live experiences",
-    blurb:
-      "Live calligraphy, events and on-the-spot personalisation — a memorable, hand-made moment for guests.",
-    images: [""],
-    ratio: "4/5",
-    href: "/contact",
-  },
-  {
-    key: "surface",
-    title: "Surface pattern & illustration",
-    blurb:
-      "Repeatable pattern and illustration systems for textiles, packaging and print — motif with range.",
-    images: ["", ""],
-    ratio: "16/9",
-    href: "/work/yaprak",
-  },
-  {
-    key: "identity",
-    title: "Brand identity",
-    blurb:
-      "Logos, wordmarks and full visual systems — bilingual by default, balancing Arabic and Latin with equal care.",
-    images: [""],
-    ratio: "4/5",
-    href: "/work",
+    number: "03",
+    title: "Live calligraphy",
+    description: "Live calligraphy and personalisation for launches, store events and weddings.",
+    image: "",
+    link: "/live",
   },
 ];
 
@@ -188,18 +155,42 @@ export const fallbackArtworks: Artwork[] = [
   { slug: "verse-commission", title: "Verse commission", src: "", description: "A verse for a home.", bespoke: true },
 ];
 
-// ── Live calligraphy events ─────────────────────────────────────────
+// ── Live calligraphy events (each opens as its own page) ────────────
 export type LiveEvent = {
+  slug: string;
   title: string;
-  images: string[];
+  cover: string; // card image
+  description?: string;
+  images: string[]; // gallery on the event page
   video?: string;
-  caption?: string;
 };
 
 export const fallbackLiveEvents: LiveEvent[] = [
-  { title: "Store launch", images: ["", ""], caption: "Live personalisation at a flagship opening." },
-  { title: "Corporate iftar", images: ["", ""], caption: "Names written for guests at a Ramadan dinner." },
+  {
+    slug: "store-launch",
+    title: "Store launch",
+    cover: "",
+    description: "Live personalisation at a flagship opening — names written for guests as they arrived.",
+    images: ["", ""],
+  },
+  {
+    slug: "corporate-iftar",
+    title: "Corporate iftar",
+    cover: "",
+    description: "Names and short duʿāʾ written by hand for guests at a Ramadan dinner.",
+    images: ["", ""],
+  },
 ];
+
+// The Live page itself — hero image + editable intro text.
+export type LivePage = { heroImage: string; heading: string; intro: string };
+
+export const fallbackLivePage: LivePage = {
+  heroImage: "",
+  heading: "A hand at the table, in the moment.",
+  intro:
+    "Live Arabic calligraphy and personalisation — names and messages written by hand, there and then, for brand launches, store events, corporate iftars and weddings.",
+};
 
 // ── About ───────────────────────────────────────────────────────────
 // Editable in Sanity (the "About page" document). The founder paragraph is

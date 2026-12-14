@@ -4,14 +4,16 @@
 import { sanityClient, imageUrl } from "./sanity";
 import {
   Project,
-  BrandSectionData,
+  Service,
   Artwork,
   LiveEvent,
+  LivePage,
   SiteSettings,
   projects as fallbackProjects,
-  forBrands as fallbackForBrands,
+  fallbackServices,
   fallbackArtworks,
   fallbackLiveEvents,
+  fallbackLivePage,
   about as fallbackAbout,
   fallbackSiteSettings,
 } from "./content";
@@ -90,21 +92,22 @@ export async function getAdjacent(slug: string) {
   };
 }
 
-export async function getForBrands(): Promise<BrandSectionData[]> {
+// The three numbered services (home + Services page). Stored under the
+// "brandSection" type (titled "Services (homepage)" in the Studio).
+export async function getServices(): Promise<Service[]> {
   return safe(async () => {
     const data: Raw[] = await sanityClient.fetch(
-      `*[_type=="brandSection"]|order(order asc){ "key": _id, title, blurb, ratio, href, images }`
+      `*[_type=="brandSection"]|order(number asc){ number, title, description, link, image }`
     );
-    if (!data || !data.length) return fallbackForBrands;
+    if (!data || !data.length) return fallbackServices;
     return data.map((d: Raw) => ({
-      key: d.key,
+      number: d.number ?? "",
       title: d.title,
-      blurb: d.blurb ?? "",
-      ratio: d.ratio ?? "4/5",
-      href: d.href ?? "/portfolio",
-      images: (d.images ?? []).map((img: Raw) => imageUrl(img, d.ratio === "16/9" ? 1400 : 1000)),
+      description: d.description ?? "",
+      link: d.link ?? "/work",
+      image: imageUrl(d.image, 1200),
     }));
-  }, fallbackForBrands);
+  }, fallbackServices);
 }
 
 // All artworks (flat). The Art page shows the grid; the bespoke ones also
@@ -125,20 +128,56 @@ export async function getArtworks(): Promise<Artwork[]> {
   }, fallbackArtworks);
 }
 
-// Live-calligraphy events (photos + optional video).
+// Live-calligraphy events — list of cards for the Live page.
 export async function getLiveEvents(): Promise<LiveEvent[]> {
   return safe(async () => {
     const data: Raw[] = await sanityClient.fetch(
-      `*[_type=="liveEvent"]|order(order asc){ title, caption, video, images }`
+      `*[_type=="liveEvent"]|order(order asc){ "slug": slug.current, title, description, cover }`
     );
     if (!data || !data.length) return fallbackLiveEvents;
     return data.map((d: Raw) => ({
+      slug: d.slug,
       title: d.title,
-      caption: d.caption ?? undefined,
-      video: d.video ?? undefined,
-      images: (d.images ?? []).map((img: Raw) => imageUrl(img, 1400)),
+      description: d.description ?? undefined,
+      cover: imageUrl(d.cover, 1200),
+      images: [],
     }));
   }, fallbackLiveEvents);
+}
+
+// A single event (its gallery + video) for /live/[slug].
+export async function getLiveEvent(slug: string): Promise<LiveEvent | null> {
+  const fb = fallbackLiveEvents.find((e) => e.slug === slug) ?? null;
+  return safe(async () => {
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="liveEvent" && slug.current==$slug][0]{
+        "slug": slug.current, title, description, video, cover, images
+      }`,
+      { slug }
+    );
+    if (!d) return fb;
+    return {
+      slug: d.slug,
+      title: d.title,
+      description: d.description ?? undefined,
+      video: d.video ?? undefined,
+      cover: imageUrl(d.cover, 1600),
+      images: (d.images ?? []).map((img: Raw) => imageUrl(img, 1600)),
+    };
+  }, fb);
+}
+
+// The Live page hero + intro text.
+export async function getLivePage(): Promise<LivePage> {
+  return safe(async () => {
+    const d: Raw = await sanityClient.fetch(`*[_type=="livePage"][0]{ heroImage, heading, intro }`);
+    if (!d) return fallbackLivePage;
+    return {
+      heroImage: imageUrl(d.heroImage, 2000),
+      heading: d.heading ?? fallbackLivePage.heading,
+      intro: d.intro ?? fallbackLivePage.intro,
+    };
+  }, fallbackLivePage);
 }
 
 export async function getAbout(): Promise<typeof fallbackAbout> {

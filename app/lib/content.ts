@@ -144,8 +144,8 @@ export type Artwork = {
   title: string;
   arabic?: string;
   meaning?: string;
-  collectionSlug?: string; // empty → individual work
-  type: string; // Original / Commission / Limited edition print
+  collectionSlug?: string; // set when category is "Collection"
+  category: "Original" | "Collection" | "Commission"; // the tab it shows under
   medium?: string;
   size?: string;
   year?: string;
@@ -188,8 +188,8 @@ export const fallbackArtworks: Artwork[] = [
     slug: "awakening-i",
     title: "The Awakening I",
     meaning: "Movement and light in the letterform.",
+    category: "Collection",
     collectionSlug: "the-awakening",
-    type: "Original",
     medium: "Ink on paper",
     size: "50 × 70 cm",
     year: "2025",
@@ -199,8 +199,8 @@ export const fallbackArtworks: Artwork[] = [
   {
     slug: "awakening-ii",
     title: "The Awakening II",
+    category: "Collection",
     collectionSlug: "the-awakening",
-    type: "Original",
     medium: "Ink on paper",
     year: "2025",
     availability: "Sold",
@@ -210,7 +210,7 @@ export const fallbackArtworks: Artwork[] = [
     slug: "thuluth-study",
     title: "Thuluth study",
     meaning: "Classical script, composed by hand.",
-    type: "Original",
+    category: "Original",
     medium: "Ink & gold",
     year: "2024",
     availability: "Enquire",
@@ -220,7 +220,7 @@ export const fallbackArtworks: Artwork[] = [
     slug: "name-commission",
     title: "Name commission",
     meaning: "A family name, rendered for a home.",
-    type: "Commission",
+    category: "Commission",
     availability: "Private collection",
     images: [{ src: "" }],
   },

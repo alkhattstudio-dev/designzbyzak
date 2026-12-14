@@ -7,8 +7,8 @@ import ArtCard from "./ArtCard";
 import ImageSlot from "./ImageSlot";
 import Reveal from "./Reveal";
 
-type Tab = "All" | "Collections" | "Individual works" | "Commissions";
-const TABS: Tab[] = ["All", "Collections", "Individual works", "Commissions"];
+type Tab = "All" | "Originals" | "Collections" | "Commissions";
+const TABS: Tab[] = ["All", "Originals", "Collections", "Commissions"];
 
 export default function ArtTabs({
   artworks,
@@ -20,10 +20,10 @@ export default function ArtTabs({
   const [tab, setTab] = useState<Tab>("All");
 
   const shown =
-    tab === "Individual works"
-      ? artworks.filter((a) => !a.collectionSlug)
+    tab === "Originals"
+      ? artworks.filter((a) => a.category === "Original")
       : tab === "Commissions"
-        ? artworks.filter((a) => a.type === "Commission")
+        ? artworks.filter((a) => a.category === "Commission")
         : artworks;
 
   return (

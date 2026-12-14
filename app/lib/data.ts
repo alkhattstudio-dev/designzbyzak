@@ -115,7 +115,7 @@ export async function getServices(): Promise<Service[]> {
 }
 
 const ARTWORK_FIELDS = `
-  "slug": slug.current, title, arabic, meaning, type, medium, size, year,
+  "slug": slug.current, title, arabic, meaning, category, medium, size, year,
   availability, sacredText, "collectionSlug": collection->slug.current,
   images[]{image, alt}
 `;
@@ -127,7 +127,7 @@ function mapArtwork(d: Raw): Artwork {
     arabic: d.arabic ?? undefined,
     meaning: d.meaning ?? undefined,
     collectionSlug: d.collectionSlug ?? undefined,
-    type: d.type ?? "Original",
+    category: d.category ?? "Original",
     medium: d.medium ?? undefined,
     size: d.size ?? undefined,
     year: d.year ?? undefined,

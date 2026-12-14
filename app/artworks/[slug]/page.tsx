@@ -31,7 +31,7 @@ export default async function ArtworkPage({
   // Sacred-text works show the flat artwork only — never the mockups.
   const extra = art.sacredText ? [] : (art.images ?? []).slice(1);
   const details: [string, string | undefined][] = [
-    ["Type", art.type],
+    ["Category", art.category],
     ["Medium", art.medium],
     ["Size", art.size],
     ["Year", art.year],

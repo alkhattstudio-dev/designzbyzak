@@ -8,7 +8,15 @@ const HERO_BG = "#000000"; // matches the image's own background
 const MASK_DESKTOP = "linear-gradient(to left, #000 0%, #000 38%, transparent 72%)"; // right→left
 const MASK_MOBILE = "linear-gradient(to bottom, #000 0%, #000 45%, transparent 82%)"; // top→bottom (text sits on black at the bottom)
 
-export default function Hero() {
+type HeroProps = {
+  image?: string; // Sanity hero image URL; falls back to the static file
+  headline?: string; // the line under the name; falls back to the default
+};
+
+const DEFAULT_HEADLINE =
+  "Contemporary Islamic art: pattern and Arabic lettering for interiors, hospitality and brands.";
+
+export default function Hero({ image, headline }: HeroProps) {
   return (
     <section
       className="relative min-h-[100svh] w-full overflow-hidden"
@@ -17,7 +25,7 @@ export default function Hero() {
       {/* Image anchored bottom-right; fades out toward the left/top via a mask. */}
       <div className="hero-img absolute inset-0">
         <Image
-          src="/images/hero.jpg"
+          src={image || "/images/hero.jpg"}
           alt="Typography piece by DesignzbyZak"
           fill
           priority
@@ -46,7 +54,7 @@ export default function Hero() {
             className="mt-5 max-w-md text-lg"
             style={{ fontFamily: "var(--font-montserrat)", fontWeight: 300, color: "rgba(255,255,255,0.75)" }}
           >
-            Contemporary Islamic art: pattern and Arabic lettering for interiors, hospitality and brands.
+            {headline || DEFAULT_HEADLINE}
           </p>
         </div>
       </div>

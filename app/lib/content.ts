@@ -89,11 +89,16 @@ export const projects: Project[] = [
   },
 ];
 
-// Home hero / site-wide bits (from the "Site settings" document in Sanity).
+// The Home page (from the "Home page" document in Sanity). Each block's
+// image + text are editable here; the layout stays in code.
 export type SiteSettings = {
-  heroImage: string; // "" → dashed placeholder
-  tagline: string;
-  statement: string;
+  heroImage: string; // hero background ("" → static /images/hero.jpg)
+  tagline: string; // hero headline (the line under the name)
+  statement: string; // studio statement line
+  breakImage: string; // full-width calligraphy break band ("" → placeholder)
+  liveHeading: string; // Live calligraphy block heading
+  liveText: string; // Live calligraphy block text
+  ctaLine: string; // closing "Start a project" line
 };
 
 export const fallbackSiteSettings: SiteSettings = {
@@ -101,6 +106,11 @@ export const fallbackSiteSettings: SiteSettings = {
   tagline: "Contemporary Islamic art: pattern and Arabic lettering for interiors, hospitality and brands.",
   statement:
     "DesignzbyZak is a studio working where the classical Islamic arts meet a contemporary eye — surface pattern, Arabic lettering and live calligraphy for the brands and spaces that value craft.",
+  breakImage: "",
+  liveHeading: "A hand at the table, in the moment.",
+  liveText:
+    "Live Arabic calligraphy and personalisation — names and messages written by hand, there and then — for brand launches, store events, corporate iftars and weddings.",
+  ctaLine: "Have a project, a commission or an event in mind?",
 };
 
 // ── Services (homepage) — the three numbered service blocks ─────────
@@ -234,6 +244,7 @@ export type LiveEvent = {
   description?: string;
   images: string[]; // gallery on the event page
   video?: string;
+  featured?: boolean; // show on the home Live calligraphy block
 };
 
 export const fallbackLiveEvents: LiveEvent[] = [

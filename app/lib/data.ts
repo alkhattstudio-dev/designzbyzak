@@ -295,13 +295,41 @@ export async function getAbout(): Promise<typeof fallbackAbout> {
 export async function getSiteSettings(): Promise<SiteSettings> {
   return safe(async () => {
     const d: Raw = await sanityClient.fetch(
-      `*[_type=="siteSettings"][0]{ heroMedia, positioningLine, statement }`
+      `*[_type=="siteSettings"][0]{
+        heroMedia, positioningLine, statement,
+        breakImage, liveHeading, liveText, ctaLine
+      }`
     );
     if (!d) return fallbackSiteSettings;
     return {
       heroImage: imageUrl(d.heroMedia, 2000),
       tagline: d.positioningLine ?? fallbackSiteSettings.tagline,
       statement: d.statement ?? fallbackSiteSettings.statement,
+      breakImage: imageUrl(d.breakImage, 2000),
+      liveHeading: d.liveHeading ?? fallbackSiteSettings.liveHeading,
+      liveText: d.liveText ?? fallbackSiteSettings.liveText,
+      ctaLine: d.ctaLine ?? fallbackSiteSettings.ctaLine,
     };
   }, fallbackSiteSettings);
+}
+
+// The live event chosen to appear on the home page (its cover feeds the
+// home Live calligraphy block). Falls back to the first/latest event.
+export async function getFeaturedLiveEvent(): Promise<LiveEvent | null> {
+  return safe(async () => {
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="liveEvent" && featured==true]|order(order asc)[0]{
+        "slug": slug.current, title, description, cover
+      }`
+    );
+    if (!d) return null;
+    return {
+      slug: d.slug,
+      title: d.title,
+      description: d.description ?? undefined,
+      cover: imageUrl(d.cover, 1600),
+      images: [],
+      featured: true,
+    };
+  }, null);
 }

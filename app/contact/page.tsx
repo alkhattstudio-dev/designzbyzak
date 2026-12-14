@@ -8,7 +8,13 @@ export const metadata: Metadata = {
   description: "Enquire about a brand project, a calligraphy commission, or something else.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ piece?: string }>;
+}) {
+  const { piece } = await searchParams;
+  const initialProject = piece ? `Enquiry about this piece: ${piece}` : "";
   return (
     <section className="mx-auto max-w-[1280px] px-6 pb-24 pt-36 md:px-10 md:pb-32 md:pt-48">
       <div className="grid grid-cols-1 gap-12 md:grid-cols-[1fr_1.3fr]">
@@ -47,7 +53,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <ContactForm />
+        <ContactForm initialProject={initialProject} />
       </div>
     </section>
   );

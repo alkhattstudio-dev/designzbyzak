@@ -136,23 +136,94 @@ export const fallbackServices: Service[] = [
   },
 ];
 
-// ── Artworks (flat) ─────────────────────────────────────────────────
+// ── Art system: collections + artworks ──────────────────────────────
+export type ArtImage = { src: string; alt?: string };
+
 export type Artwork = {
   slug: string;
   title: string;
-  src: string; // "" → placeholder
-  description?: string;
-  bespoke?: boolean; // also feeds the bespoke-commissions section
+  arabic?: string;
+  meaning?: string;
+  collectionSlug?: string; // empty → individual work
+  type: string; // Original / Commission / Limited edition print
+  medium?: string;
+  size?: string;
+  year?: string;
+  availability?: string; // Available / Enquire / Sold / Private collection
+  images: ArtImage[]; // flat artwork first, then mockups
+  sacredText?: boolean; // true → show only the flat artwork, no mockups
 };
 
+export type Collection = {
+  slug: string;
+  title: string;
+  arabicTitle?: string;
+  story?: string;
+  cover: string;
+  year?: string;
+};
+
+export type ArtPage = { heading: string; intro: string };
+
+export const fallbackArtPage: ArtPage = {
+  heading: "Original artwork",
+  intro:
+    "Arabic calligraphy and letter-led pieces — original works, collections and bespoke commissions, each made by hand.",
+};
+
+export const fallbackCollections: Collection[] = [
+  {
+    slug: "the-awakening",
+    title: "The Awakening",
+    arabicTitle: "",
+    story:
+      "An ongoing series exploring movement and light in the Arabic letterform — large-scale works where script becomes gesture.",
+    cover: "",
+    year: "2025",
+  },
+];
+
 export const fallbackArtworks: Artwork[] = [
-  { slug: "awakening-i", title: "The Awakening I", src: "", description: "Movement and light in the Arabic letterform." },
-  { slug: "awakening-ii", title: "The Awakening II", src: "" },
-  { slug: "thuluth-composition", title: "Thuluth composition", src: "", description: "Ink on paper." },
-  { slug: "diwani-panel", title: "Diwani panel", src: "", description: "Ink & gold." },
-  { slug: "letter-study", title: "Letter study", src: "" },
-  { slug: "name-commission", title: "Name commission", src: "", description: "A name, rendered by hand.", bespoke: true },
-  { slug: "verse-commission", title: "Verse commission", src: "", description: "A verse for a home.", bespoke: true },
+  {
+    slug: "awakening-i",
+    title: "The Awakening I",
+    meaning: "Movement and light in the letterform.",
+    collectionSlug: "the-awakening",
+    type: "Original",
+    medium: "Ink on paper",
+    size: "50 × 70 cm",
+    year: "2025",
+    availability: "Available",
+    images: [{ src: "" }],
+  },
+  {
+    slug: "awakening-ii",
+    title: "The Awakening II",
+    collectionSlug: "the-awakening",
+    type: "Original",
+    medium: "Ink on paper",
+    year: "2025",
+    availability: "Sold",
+    images: [{ src: "" }],
+  },
+  {
+    slug: "thuluth-study",
+    title: "Thuluth study",
+    meaning: "Classical script, composed by hand.",
+    type: "Original",
+    medium: "Ink & gold",
+    year: "2024",
+    availability: "Enquire",
+    images: [{ src: "" }],
+  },
+  {
+    slug: "name-commission",
+    title: "Name commission",
+    meaning: "A family name, rendered for a home.",
+    type: "Commission",
+    availability: "Private collection",
+    images: [{ src: "" }],
+  },
 ];
 
 // ── Live calligraphy events (each opens as its own page) ────────────

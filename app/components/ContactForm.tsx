@@ -21,12 +21,12 @@ const TYPE_OPTIONS = [
 
 const BUDGET_OPTIONS = ["Under £1k", "£1k – £2.5k", "£2.5k-£5k", "£5k+", "Not set yet"];
 
-export default function ContactForm() {
+export default function ContactForm({ initialProject = "" }: { initialProject?: string }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
   const [brand, setBrand] = useState("");
-  const [project, setProject] = useState("");
+  const [project, setProject] = useState(initialProject);
   const [typeOfWork, setTypeOfWork] = useState<string[]>([]);
   const [deadline, setDeadline] = useState("");
   const [budget, setBudget] = useState("");

@@ -6,12 +6,16 @@ import {
   Project,
   Service,
   Artwork,
+  Collection,
+  ArtPage,
   LiveEvent,
   LivePage,
   SiteSettings,
   projects as fallbackProjects,
   fallbackServices,
   fallbackArtworks,
+  fallbackCollections,
+  fallbackArtPage,
   fallbackLiveEvents,
   fallbackLivePage,
   about as fallbackAbout,
@@ -110,22 +114,107 @@ export async function getServices(): Promise<Service[]> {
   }, fallbackServices);
 }
 
-// All artworks (flat). The Art page shows the grid; the bespoke ones also
-// feed the bespoke-commissions section.
+const ARTWORK_FIELDS = `
+  "slug": slug.current, title, arabic, meaning, type, medium, size, year,
+  availability, sacredText, "collectionSlug": collection->slug.current,
+  images[]{image, alt}
+`;
+
+function mapArtwork(d: Raw): Artwork {
+  return {
+    slug: d.slug,
+    title: d.title,
+    arabic: d.arabic ?? undefined,
+    meaning: d.meaning ?? undefined,
+    collectionSlug: d.collectionSlug ?? undefined,
+    type: d.type ?? "Original",
+    medium: d.medium ?? undefined,
+    size: d.size ?? undefined,
+    year: d.year ?? undefined,
+    availability: d.availability ?? undefined,
+    sacredText: !!d.sacredText,
+    images: (d.images ?? []).map((i: Raw) => ({ src: imageUrl(i.image, 1600), alt: i.alt ?? undefined })),
+  };
+}
+
+// All artworks (for the Art grid + filters).
 export async function getArtworks(): Promise<Artwork[]> {
   return safe(async () => {
     const data: Raw[] = await sanityClient.fetch(
-      `*[_type=="artwork"]|order(order asc){ "slug": slug.current, title, description, bespoke, image }`
+      `*[_type=="artwork"]|order(order asc){${ARTWORK_FIELDS}}`
     );
-    if (!data || !data.length) return fallbackArtworks;
+    return data && data.length ? data.map(mapArtwork) : fallbackArtworks;
+  }, fallbackArtworks);
+}
+
+// A single artwork (detail page).
+export async function getArtwork(slug: string): Promise<Artwork | null> {
+  const fb = fallbackArtworks.find((a) => a.slug === slug) ?? null;
+  return safe(async () => {
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="artwork" && slug.current==$slug][0]{${ARTWORK_FIELDS}}`,
+      { slug }
+    );
+    return d ? mapArtwork(d) : fb;
+  }, fb);
+}
+
+const COLLECTION_FIELDS = `"slug": slug.current, title, arabicTitle, story, year, cover`;
+
+// All collections (for the Collections tab).
+export async function getCollections(): Promise<Collection[]> {
+  return safe(async () => {
+    const data: Raw[] = await sanityClient.fetch(
+      `*[_type=="collection"]|order(order asc){${COLLECTION_FIELDS}}`
+    );
+    if (!data || !data.length) return fallbackCollections;
     return data.map((d: Raw) => ({
       slug: d.slug,
       title: d.title,
-      description: d.description ?? undefined,
-      bespoke: !!d.bespoke,
-      src: imageUrl(d.image, 1200),
+      arabicTitle: d.arabicTitle ?? undefined,
+      story: d.story ?? undefined,
+      year: d.year ?? undefined,
+      cover: imageUrl(d.cover, 1400),
     }));
-  }, fallbackArtworks);
+  }, fallbackCollections);
+}
+
+// A single collection + its artworks (collection page).
+export async function getCollection(slug: string): Promise<{ collection: Collection; works: Artwork[] } | null> {
+  const fbCol = fallbackCollections.find((c) => c.slug === slug) ?? null;
+  const fb = fbCol
+    ? { collection: fbCol, works: fallbackArtworks.filter((a) => a.collectionSlug === slug) }
+    : null;
+  return safe(async () => {
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="collection" && slug.current==$slug][0]{
+        ${COLLECTION_FIELDS},
+        "works": *[_type=="artwork" && references(^._id)]|order(order asc){${ARTWORK_FIELDS}}
+      }`,
+      { slug }
+    );
+    if (!d) return fb;
+    return {
+      collection: {
+        slug: d.slug,
+        title: d.title,
+        arabicTitle: d.arabicTitle ?? undefined,
+        story: d.story ?? undefined,
+        year: d.year ?? undefined,
+        cover: imageUrl(d.cover, 1600),
+      },
+      works: (d.works ?? []).map(mapArtwork),
+    };
+  }, fb);
+}
+
+// The Art page text.
+export async function getArtPage(): Promise<ArtPage> {
+  return safe(async () => {
+    const d: Raw = await sanityClient.fetch(`*[_type=="artPage"][0]{ heading, intro }`);
+    if (!d) return fallbackArtPage;
+    return { heading: d.heading ?? fallbackArtPage.heading, intro: d.intro ?? fallbackArtPage.intro };
+  }, fallbackArtPage);
 }
 
 // Live-calligraphy events — list of cards for the Live page.

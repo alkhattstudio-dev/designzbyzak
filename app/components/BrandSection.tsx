@@ -26,13 +26,13 @@ export default function BrandSection({ data, index }: { data: BrandSectionData; 
 
         {/* Text */}
         <div className={flip ? "md:order-1" : ""}>
-          <p className="font-sans text-xs font-medium uppercase tracking-widest text-gold">
+          <p className="text-xs uppercase tracking-widest text-stone">
             {String(index + 1).padStart(2, "0")}
           </p>
-          <h3 className="mt-2 font-display text-3xl font-medium leading-tight text-ink md:text-4xl">
+          <h3 className="mt-2 font-display text-3xl font-light leading-tight text-ink md:text-4xl">
             {data.title}
           </h3>
-          <p className="mt-3 max-w-md text-base leading-relaxed text-stone">{data.blurb}</p>
+          <p className="mt-3 max-w-md leading-relaxed text-stone">{data.blurb}</p>
           <div className="mt-5 flex gap-6 text-sm">
             <Link
               href={data.href}

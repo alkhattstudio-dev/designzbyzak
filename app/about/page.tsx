@@ -29,7 +29,7 @@ export default async function AboutPage() {
             </p>
           ))}
           <Link
-            href="/for-brands"
+            href="/services"
             className="inline-block text-sm text-ink underline decoration-gold decoration-2 underline-offset-4"
           >
             Explore our services →

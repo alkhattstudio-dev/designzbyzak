@@ -5,12 +5,13 @@ import { sanityClient, imageUrl } from "./sanity";
 import {
   Project,
   BrandSectionData,
-  Collection,
-  ArtworkPiece,
+  Artwork,
+  LiveEvent,
   SiteSettings,
   projects as fallbackProjects,
   forBrands as fallbackForBrands,
-  fallbackCollections,
+  fallbackArtworks,
+  fallbackLiveEvents,
   about as fallbackAbout,
   fallbackSiteSettings,
 } from "./content";
@@ -106,63 +107,38 @@ export async function getForBrands(): Promise<BrandSectionData[]> {
   }, fallbackForBrands);
 }
 
-const COLLECTION_FIELDS = `
-  "slug": slug.current, title, intro, featured, ctaLabel, ctaHref, cover
-`;
-
-function mapPiece(d: Raw): ArtworkPiece {
-  return {
-    title: d.title,
-    meta: d.meta ?? undefined,
-    description: d.description ?? undefined,
-    ratio: d.ratio ?? "4/5",
-    src: imageUrl(d.image, 1200),
-  };
-}
-
-// All collections (for the Artworks index). No pieces needed here.
-export async function getCollections(): Promise<Collection[]> {
+// All artworks (flat). The Art page shows the grid; the bespoke ones also
+// feed the bespoke-commissions section.
+export async function getArtworks(): Promise<Artwork[]> {
   return safe(async () => {
     const data: Raw[] = await sanityClient.fetch(
-      `*[_type=="collection"]|order(order asc){${COLLECTION_FIELDS}}`
+      `*[_type=="artwork"]|order(order asc){ "slug": slug.current, title, description, bespoke, image }`
     );
-    if (!data || !data.length) return fallbackCollections;
+    if (!data || !data.length) return fallbackArtworks;
     return data.map((d: Raw) => ({
       slug: d.slug,
       title: d.title,
-      intro: d.intro ?? "",
-      featured: !!d.featured,
-      ctaLabel: d.ctaLabel ?? undefined,
-      ctaHref: d.ctaHref ?? undefined,
-      cover: imageUrl(d.cover, 1400),
-      pieces: [],
+      description: d.description ?? undefined,
+      bespoke: !!d.bespoke,
+      src: imageUrl(d.image, 1200),
     }));
-  }, fallbackCollections);
+  }, fallbackArtworks);
 }
 
-// A single collection plus its pieces (for the collection page).
-export async function getCollection(slug: string): Promise<Collection | null> {
-  const fb = fallbackCollections.find((c) => c.slug === slug) ?? null;
+// Live-calligraphy events (photos + optional video).
+export async function getLiveEvents(): Promise<LiveEvent[]> {
   return safe(async () => {
-    const d: Raw = await sanityClient.fetch(
-      `*[_type=="collection" && slug.current==$slug][0]{
-        ${COLLECTION_FIELDS},
-        pieces[]{ title, meta, description, ratio, image }
-      }`,
-      { slug }
+    const data: Raw[] = await sanityClient.fetch(
+      `*[_type=="liveEvent"]|order(order asc){ title, caption, video, images }`
     );
-    if (!d) return fb;
-    return {
-      slug: d.slug,
+    if (!data || !data.length) return fallbackLiveEvents;
+    return data.map((d: Raw) => ({
       title: d.title,
-      intro: d.intro ?? "",
-      featured: !!d.featured,
-      ctaLabel: d.ctaLabel ?? undefined,
-      ctaHref: d.ctaHref ?? undefined,
-      cover: imageUrl(d.cover, 1600),
-      pieces: (d.pieces ?? []).map(mapPiece),
-    };
-  }, fb);
+      caption: d.caption ?? undefined,
+      video: d.video ?? undefined,
+      images: (d.images ?? []).map((img: Raw) => imageUrl(img, 1400)),
+    }));
+  }, fallbackLiveEvents);
 }
 
 export async function getAbout(): Promise<typeof fallbackAbout> {
@@ -190,11 +166,13 @@ export async function getAbout(): Promise<typeof fallbackAbout> {
 
 export async function getSiteSettings(): Promise<SiteSettings> {
   return safe(async () => {
-    const d: Raw = await sanityClient.fetch(`*[_type=="siteSettings"][0]{ heroImage, tagline, statement }`);
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="siteSettings"][0]{ heroMedia, positioningLine, statement }`
+    );
     if (!d) return fallbackSiteSettings;
     return {
-      heroImage: imageUrl(d.heroImage, 2000),
-      tagline: d.tagline ?? fallbackSiteSettings.tagline,
+      heroImage: imageUrl(d.heroMedia, 2000),
+      tagline: d.positioningLine ?? fallbackSiteSettings.tagline,
       statement: d.statement ?? fallbackSiteSettings.statement,
     };
   }, fallbackSiteSettings);

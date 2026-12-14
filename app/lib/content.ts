@@ -169,74 +169,36 @@ export const forBrands: BrandSectionData[] = [
   },
 ];
 
-// ── Artworks: collections, each containing pieces ───────────────────
-export type ArtworkPiece = {
-  title: string;
-  meta?: string;
-  description?: string;
-  src: string; // "" → placeholder
-  ratio: string;
-};
-
-export type Collection = {
+// ── Artworks (flat) ─────────────────────────────────────────────────
+export type Artwork = {
   slug: string;
   title: string;
-  intro: string;
-  cover: string; // "" → placeholder
-  featured?: boolean;
-  ctaLabel?: string;
-  ctaHref?: string;
-  pieces: ArtworkPiece[];
+  src: string; // "" → placeholder
+  description?: string;
+  bespoke?: boolean; // also feeds the bespoke-commissions section
 };
 
-export const fallbackCollections: Collection[] = [
-  {
-    slug: "the-awakening",
-    title: "The Awakening",
-    intro:
-      "An ongoing series exploring movement and light in the Arabic letterform — large-scale works where script becomes gesture.",
-    cover: "",
-    featured: true,
-    pieces: [
-      { title: "Awakening I", src: "", ratio: "4/5" },
-      { title: "Awakening II", src: "", ratio: "4/5" },
-      { title: "Awakening III", src: "", ratio: "4/5" },
-    ],
-  },
-  {
-    slug: "traditional-calligraphy",
-    title: "Traditional calligraphy",
-    intro: "Classical scripts, composed and rendered in the traditional manner.",
-    cover: "",
-    pieces: [
-      { title: "Thuluth composition", meta: "Ink on paper", src: "", ratio: "4/5" },
-      { title: "Diwani panel", meta: "Ink & gold", src: "", ratio: "4/5" },
-      { title: "Naskh study", meta: "Ink on paper", src: "", ratio: "4/5" },
-    ],
-  },
-  {
-    slug: "commissions",
-    title: "Commissions",
-    intro:
-      "Bespoke pieces for people and spaces — names, verses and dedications, rendered by hand.",
-    cover: "",
-    ctaLabel: "Commission a piece",
-    ctaHref: "/contact",
-    pieces: [
-      { title: "Commission I", src: "", ratio: "4/5" },
-      { title: "Commission II", src: "", ratio: "4/5" },
-    ],
-  },
-  {
-    slug: "studies",
-    title: "Studies",
-    intro: "Experimental and typographic pieces — quieter work, left a little rough.",
-    cover: "",
-    pieces: [
-      { title: "Letter study I", src: "", ratio: "4/5" },
-      { title: "Negative space", src: "", ratio: "4/5" },
-    ],
-  },
+export const fallbackArtworks: Artwork[] = [
+  { slug: "awakening-i", title: "The Awakening I", src: "", description: "Movement and light in the Arabic letterform." },
+  { slug: "awakening-ii", title: "The Awakening II", src: "" },
+  { slug: "thuluth-composition", title: "Thuluth composition", src: "", description: "Ink on paper." },
+  { slug: "diwani-panel", title: "Diwani panel", src: "", description: "Ink & gold." },
+  { slug: "letter-study", title: "Letter study", src: "" },
+  { slug: "name-commission", title: "Name commission", src: "", description: "A name, rendered by hand.", bespoke: true },
+  { slug: "verse-commission", title: "Verse commission", src: "", description: "A verse for a home.", bespoke: true },
+];
+
+// ── Live calligraphy events ─────────────────────────────────────────
+export type LiveEvent = {
+  title: string;
+  images: string[];
+  video?: string;
+  caption?: string;
+};
+
+export const fallbackLiveEvents: LiveEvent[] = [
+  { title: "Store launch", images: ["", ""], caption: "Live personalisation at a flagship opening." },
+  { title: "Corporate iftar", images: ["", ""], caption: "Names written for guests at a Ramadan dinner." },
 ];
 
 // ── About ───────────────────────────────────────────────────────────

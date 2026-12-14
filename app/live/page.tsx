@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getLiveEvents } from "../lib/data";
 import ImageSlot from "../components/ImageSlot";
 import Reveal from "../components/Reveal";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Live calligraphy",
@@ -16,7 +19,11 @@ const steps = [
   { n: "03", title: "On the day", blurb: "I write by hand, live, for your guests." },
 ];
 
-export default function LivePage() {
+export default async function LivePage() {
+  const events = await getLiveEvents();
+  const video = events.find((e) => e.video)?.video;
+  const gallery = events.flatMap((e) => e.images).filter(Boolean);
+
   return (
     <section className="mx-auto max-w-[1280px] px-6 pb-28 pt-36 md:px-10 md:pb-36 md:pt-48">
       <p className="text-xs uppercase tracking-widest text-stone">Live calligraphy</p>
@@ -28,9 +35,32 @@ export default function LivePage() {
         guests.
       </p>
 
+      {/* Featured media: looping video if set, otherwise a placeholder */}
       <div className="mt-12">
-        <ImageSlot src="" alt="" ratio="16/9" label="Live calligraphy clip" sizes="100vw" />
+        {video ? (
+          <video
+            src={video}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="aspect-[16/9] w-full object-cover"
+          />
+        ) : (
+          <ImageSlot src="" alt="" ratio="16/9" label="Live calligraphy clip" sizes="100vw" />
+        )}
       </div>
+
+      {/* Photo gallery */}
+      {gallery.length > 0 && (
+        <div className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-3">
+          {gallery.map((src, i) => (
+            <Reveal key={i} delay={(i % 3) * 60}>
+              <ImageSlot src={src} alt="Live calligraphy" ratio="4/5" label="Event" />
+            </Reveal>
+          ))}
+        </div>
+      )}
 
       {/* Event types */}
       <div className="mt-16 border-t border-ink/15 pt-6">

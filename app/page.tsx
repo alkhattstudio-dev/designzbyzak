@@ -41,7 +41,7 @@ export default async function Home() {
       {/* Everything below layers over the sticky hero (opaque paper ground). */}
       <div className="relative z-10 bg-paper">
       {/* 01 — Services */}
-      <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-10 md:py-28">
+      <section className="mx-auto max-w-[1280px] px-6 py-10 md:px-10 md:py-14">
         <p className="text-xs uppercase tracking-widest text-stone">01 — What we do</p>
         <div className="mt-10 grid grid-cols-1 gap-y-10 md:grid-cols-3 md:gap-x-12">
           {h.services.map((s) => (
@@ -59,7 +59,7 @@ export default async function Home() {
       </section>
 
       {/* 02 — Selected work */}
-      <section className="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+      <section className="mx-auto max-w-[1280px] px-6 py-10 md:px-10 md:py-14">
         <div className="flex items-end justify-between gap-6 border-t border-ink/15 pt-6">
           <p className="text-xs uppercase tracking-widest text-stone">02 — Selected work</p>
           <Link href="/work" className="text-xs uppercase tracking-widest text-ink hover:text-gold">
@@ -75,19 +75,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Full-width calligraphy break */}
-      <section className="w-full py-6">
-        <ImageSlot
-          src={h.breakImage}
-          alt={h.breakAlt}
-          ratio="21/9"
-          label={h.breakCaption || "Calligraphy"}
-          sizes="100vw"
-        />
-      </section>
-
       {/* 03 — Live calligraphy strip (image from the chosen live event) */}
-      <section className="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+      <section className="mx-auto max-w-[1280px] px-6 py-10 md:px-10 md:py-14">
         <p className="mb-6 border-t border-ink/15 pt-6 text-xs uppercase tracking-widest text-stone">
           03 — Live calligraphy
         </p>
@@ -119,7 +108,7 @@ export default async function Home() {
       </section>
 
       {/* Short studio paragraph */}
-      <section className="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+      <section className="mx-auto max-w-[1280px] px-6 py-8 md:px-10 md:py-12">
         <Reveal>
           <p className="max-w-3xl font-display text-2xl font-light italic leading-snug text-ink md:text-3xl">
             {h.studioStatement}
@@ -129,7 +118,7 @@ export default async function Home() {
 
       {/* Start a project */}
       <section className="mx-auto max-w-[1280px] px-6 pb-24 md:px-10 md:pb-32">
-        <div className="flex flex-col items-start gap-6 border-t border-ink/15 pt-12 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col items-start gap-6 border-t border-ink/15 pt-6 md:flex-row md:items-end md:justify-between">
           <p className="max-w-xl font-display text-2xl font-light leading-snug text-ink md:text-3xl">
             {h.ctaParagraph}
           </p>

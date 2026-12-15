@@ -101,9 +101,6 @@ export type Homepage = {
   positioningLine: string; // hero line under the name
   services: Service[]; // [] → fall back to all Services
   selectedWork: Project[]; // [] → fall back to featured projects
-  breakImage: string; // "" → placeholder
-  breakAlt: string;
-  breakCaption: string;
   liveEvent: LiveEvent | null; // null → fall back to latest event
   liveHeading: string;
   liveText: string;
@@ -127,9 +124,6 @@ export const fallbackHomepage: Homepage = {
     "Contemporary Islamic art: pattern and Arabic lettering for interiors, hospitality and brands.",
   services: [],
   selectedWork: [],
-  breakImage: "",
-  breakAlt: "",
-  breakCaption: "",
   liveEvent: null,
   liveHeading: "A hand at the table, in the moment.",
   liveText:

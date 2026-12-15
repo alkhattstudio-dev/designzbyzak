@@ -1,10 +1,6 @@
 import Link from "next/link";
-import {
-  getFeaturedProjects,
-  getSiteSettings,
-  getServices,
-  getFeaturedLiveEvent,
-} from "./lib/data";
+import type { Metadata } from "next";
+import { getHomepage } from "./lib/data";
 import Hero from "./components/Hero";
 import ProjectCard from "./components/ProjectCard";
 import ImageSlot from "./components/ImageSlot";
@@ -12,23 +8,42 @@ import Reveal from "./components/Reveal";
 
 export const dynamic = "force-dynamic";
 
+// Page <title>, meta description and social share image — from the Homepage
+// document's SEO fields (with built-in fallbacks).
+export async function generateMetadata(): Promise<Metadata> {
+  const h = await getHomepage();
+  return {
+    title: h.seoTitle,
+    description: h.seoDescription,
+    openGraph: {
+      title: h.seoTitle,
+      description: h.seoDescription,
+      images: h.shareImage ? [{ url: h.shareImage }] : undefined,
+    },
+  };
+}
+
 export default async function Home() {
-  const settings = await getSiteSettings();
-  const services = await getServices();
-  const featured = (await getFeaturedProjects()).slice(0, 6);
-  const liveEvent = await getFeaturedLiveEvent();
+  const h = await getHomepage();
 
   return (
     <>
       {/* Hero */}
-      <Hero image={settings.heroImage} headline={settings.tagline} />
+      <Hero
+        mediaType={h.heroMediaType}
+        image={h.heroImage}
+        imageAlt={h.heroAlt}
+        video={h.heroVideo}
+        poster={h.heroPoster}
+        headline={h.positioningLine}
+      />
 
       {/* 01 — Services */}
       <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-10 md:py-28">
         <p className="text-xs uppercase tracking-widest text-stone">01 — What we do</p>
         <div className="mt-10 grid grid-cols-1 gap-y-10 md:grid-cols-3 md:gap-x-12">
-          {services.map((s) => (
-            <Reveal key={s.number}>
+          {h.services.map((s) => (
+            <Reveal key={s.number + s.title}>
               <Link href={s.link} className="group block border-t border-ink/15 pt-6">
                 <p className="text-xs tracking-widest text-stone">{s.number}</p>
                 <h2 className="mt-3 font-display text-3xl font-light text-ink group-hover:text-gold">
@@ -50,7 +65,7 @@ export default async function Home() {
           </Link>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p, i) => (
+          {h.selectedWork.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 3) * 80}>
               <ProjectCard project={p} index={i} />
             </Reveal>
@@ -60,10 +75,16 @@ export default async function Home() {
 
       {/* Full-width calligraphy break */}
       <section className="w-full py-6">
-        <ImageSlot src={settings.breakImage} alt="" ratio="21/9" label="Calligraphy" sizes="100vw" />
+        <ImageSlot
+          src={h.breakImage}
+          alt={h.breakAlt}
+          ratio="21/9"
+          label={h.breakCaption || "Calligraphy"}
+          sizes="100vw"
+        />
       </section>
 
-      {/* 03 — Live calligraphy strip (image from the featured live event; no video) */}
+      {/* 03 — Live calligraphy strip (image from the chosen live event) */}
       <section className="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
         <p className="mb-6 border-t border-ink/15 pt-6 text-xs uppercase tracking-widest text-stone">
           03 — Live calligraphy
@@ -71,8 +92,8 @@ export default async function Home() {
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16">
           <Reveal>
             <ImageSlot
-              src={liveEvent?.cover ?? ""}
-              alt={liveEvent?.title ?? ""}
+              src={h.liveEvent?.cover ?? ""}
+              alt={h.liveEvent?.title ?? ""}
               ratio="16/9"
               label="Live calligraphy"
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -81,14 +102,14 @@ export default async function Home() {
           <Reveal delay={80}>
             <div>
               <h2 className="font-display text-3xl font-light leading-tight text-ink md:text-4xl">
-                {settings.liveHeading}
+                {h.liveHeading}
               </h2>
-              <p className="mt-4 max-w-md text-stone">{settings.liveText}</p>
+              <p className="mt-4 max-w-md text-stone">{h.liveText}</p>
               <Link
                 href="/live"
                 className="mt-6 inline-block bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
               >
-                Book for events
+                {h.liveButtonText}
               </Link>
             </div>
           </Reveal>
@@ -99,7 +120,7 @@ export default async function Home() {
       <section className="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
         <Reveal>
           <p className="max-w-3xl font-display text-2xl font-light italic leading-snug text-ink md:text-3xl">
-            {settings.statement}
+            {h.studioStatement}
           </p>
         </Reveal>
       </section>
@@ -108,13 +129,13 @@ export default async function Home() {
       <section className="mx-auto max-w-[1280px] px-6 pb-24 md:px-10 md:pb-32">
         <div className="flex flex-col items-start gap-6 border-t border-ink/15 pt-12 md:flex-row md:items-end md:justify-between">
           <p className="max-w-xl font-display text-2xl font-light leading-snug text-ink md:text-3xl">
-            {settings.ctaLine}
+            {h.ctaParagraph}
           </p>
           <Link
-            href="/contact"
+            href={h.ctaButtonLink}
             className="shrink-0 bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
           >
-            Start a project →
+            {h.ctaButtonText} →
           </Link>
         </div>
       </section>

@@ -9,29 +9,55 @@ const MASK_DESKTOP = "linear-gradient(to left, #000 0%, #000 38%, transparent 72
 const MASK_MOBILE = "linear-gradient(to bottom, #000 0%, #000 45%, transparent 82%)"; // top→bottom (text sits on black at the bottom)
 
 type HeroProps = {
+  mediaType?: "image" | "video";
   image?: string; // Sanity hero image URL; falls back to the static file
+  imageAlt?: string;
+  video?: string; // Sanity hero video (mp4) URL
+  poster?: string; // poster shown while the video loads
   headline?: string; // the line under the name; falls back to the default
 };
 
 const DEFAULT_HEADLINE =
   "Contemporary Islamic art: pattern and Arabic lettering for interiors, hospitality and brands.";
 
-export default function Hero({ image, headline }: HeroProps) {
+export default function Hero({
+  mediaType = "image",
+  image,
+  imageAlt,
+  video,
+  poster,
+  headline,
+}: HeroProps) {
+  const useVideo = mediaType === "video" && !!video;
+
   return (
     <section
       className="relative min-h-[100svh] w-full overflow-hidden"
       style={{ backgroundColor: HERO_BG }}
     >
-      {/* Image anchored bottom-right; fades out toward the left/top via a mask. */}
+      {/* Media anchored bottom-right; fades out toward the left/top via a mask. */}
       <div className="hero-img absolute inset-0">
-        <Image
-          src={image || "/images/hero.jpg"}
-          alt="Typography piece by DesignzbyZak"
-          fill
-          priority
-          sizes="100vw"
-          style={{ objectFit: "cover", objectPosition: "right bottom" }}
-        />
+        {useVideo ? (
+          <video
+            className="absolute inset-0 h-full w-full"
+            style={{ objectFit: "cover", objectPosition: "right bottom" }}
+            src={video}
+            poster={poster || undefined}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        ) : (
+          <Image
+            src={image || "/images/hero.jpg"}
+            alt={imageAlt || "Typography piece by DesignzbyZak"}
+            fill
+            priority
+            sizes="100vw"
+            style={{ objectFit: "cover", objectPosition: "right bottom" }}
+          />
+        )}
       </div>
 
       <style>{`

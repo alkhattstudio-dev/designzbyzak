@@ -10,7 +10,7 @@ import {
   ArtPage,
   LiveEvent,
   LivePage,
-  SiteSettings,
+  Homepage,
   projects as fallbackProjects,
   fallbackServices,
   fallbackArtworks,
@@ -19,7 +19,7 @@ import {
   fallbackLiveEvents,
   fallbackLivePage,
   about as fallbackAbout,
-  fallbackSiteSettings,
+  fallbackHomepage,
 } from "./content";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -292,44 +292,93 @@ export async function getAbout(): Promise<typeof fallbackAbout> {
   }, fallbackAbout);
 }
 
-export async function getSiteSettings(): Promise<SiteSettings> {
-  return safe(async () => {
+// The whole homepage, from the single "homepage" document. Each block that's
+// left empty falls back to the site's built-in content, so nothing breaks
+// before content is entered.
+export async function getHomepage(): Promise<Homepage> {
+  return safe(async (): Promise<Homepage> => {
     const d: Raw = await sanityClient.fetch(
-      `*[_type=="siteSettings"][0]{
-        heroMedia, positioningLine, statement,
-        breakImage, liveHeading, liveText, ctaLine
+      `*[_type=="homepage"][0]{
+        heroMediaType,
+        heroImage, "heroAlt": heroImage.alt,
+        "heroVideo": heroVideo.asset->url,
+        heroPoster,
+        positioningLine,
+        services[]->{ number, title, description, link, image },
+        selectedWork[]->{ ${PROJECT_FIELDS} },
+        breakImage, "breakAlt": breakImage.alt, breakCaption,
+        liveEvent->{ "slug": slug.current, title, description, cover },
+        liveHeading, liveText, liveButtonText,
+        studioStatement,
+        ctaParagraph, ctaButtonText, ctaButtonLink,
+        seoTitle, seoDescription, shareImage
       }`
     );
-    if (!d) return fallbackSiteSettings;
-    return {
-      heroImage: imageUrl(d.heroMedia, 2000),
-      tagline: d.positioningLine ?? fallbackSiteSettings.tagline,
-      statement: d.statement ?? fallbackSiteSettings.statement,
-      breakImage: imageUrl(d.breakImage, 2000),
-      liveHeading: d.liveHeading ?? fallbackSiteSettings.liveHeading,
-      liveText: d.liveText ?? fallbackSiteSettings.liveText,
-      ctaLine: d.ctaLine ?? fallbackSiteSettings.ctaLine,
-    };
-  }, fallbackSiteSettings);
-}
+    const fb = fallbackHomepage;
+    if (!d) {
+      return {
+        ...fb,
+        services: await getServices(),
+        selectedWork: (await getFeaturedProjects()).slice(0, 6),
+        liveEvent: (await getLiveEvents())[0] ?? null,
+      };
+    }
 
-// The live event chosen to appear on the home page (its cover feeds the
-// home Live calligraphy block). Falls back to the first/latest event.
-export async function getFeaturedLiveEvent(): Promise<LiveEvent | null> {
-  return safe(async () => {
-    const d: Raw = await sanityClient.fetch(
-      `*[_type=="liveEvent" && featured==true]|order(order asc)[0]{
-        "slug": slug.current, title, description, cover
-      }`
-    );
-    if (!d) return null;
+    // Services: use the chosen references, else all services.
+    const services: Service[] =
+      d.services && d.services.length
+        ? d.services.map((s: Raw) => ({
+            number: s.number ?? "",
+            title: s.title,
+            description: s.description ?? "",
+            link: s.link ?? "/work",
+            image: imageUrl(s.image, 1200),
+          }))
+        : await getServices();
+
+    // Selected work: use the chosen references, else featured projects.
+    const selectedWork: Project[] =
+      d.selectedWork && d.selectedWork.length
+        ? d.selectedWork.map(mapProject).slice(0, 6)
+        : (await getFeaturedProjects()).slice(0, 6);
+
+    // Live strip: the chosen event, else the most recent one.
+    let liveEvent: LiveEvent | null = null;
+    if (d.liveEvent) {
+      liveEvent = {
+        slug: d.liveEvent.slug,
+        title: d.liveEvent.title,
+        description: d.liveEvent.description ?? undefined,
+        cover: imageUrl(d.liveEvent.cover, 1600),
+        images: [],
+      };
+    } else {
+      liveEvent = (await getLiveEvents())[0] ?? null;
+    }
+
     return {
-      slug: d.slug,
-      title: d.title,
-      description: d.description ?? undefined,
-      cover: imageUrl(d.cover, 1600),
-      images: [],
-      featured: true,
+      heroMediaType: d.heroMediaType === "video" ? "video" : "image",
+      heroImage: imageUrl(d.heroImage, 2000),
+      heroAlt: d.heroAlt ?? fb.heroAlt,
+      heroVideo: d.heroVideo ?? "",
+      heroPoster: imageUrl(d.heroPoster, 2000),
+      positioningLine: d.positioningLine ?? fb.positioningLine,
+      services,
+      selectedWork,
+      breakImage: imageUrl(d.breakImage, 2000),
+      breakAlt: d.breakAlt ?? "",
+      breakCaption: d.breakCaption ?? "",
+      liveEvent,
+      liveHeading: d.liveHeading ?? fb.liveHeading,
+      liveText: d.liveText ?? fb.liveText,
+      liveButtonText: d.liveButtonText ?? fb.liveButtonText,
+      studioStatement: d.studioStatement ?? fb.studioStatement,
+      ctaParagraph: d.ctaParagraph ?? fb.ctaParagraph,
+      ctaButtonText: d.ctaButtonText ?? fb.ctaButtonText,
+      ctaButtonLink: d.ctaButtonLink ?? fb.ctaButtonLink,
+      seoTitle: d.seoTitle ?? fb.seoTitle,
+      seoDescription: d.seoDescription ?? fb.seoDescription,
+      shareImage: imageUrl(d.shareImage, 1200),
     };
-  }, null);
+  }, fallbackHomepage);
 }

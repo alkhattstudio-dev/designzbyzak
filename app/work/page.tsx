@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getAllProjects, getWorkPage } from "../lib/data";
+import { SERVICE_OPTIONS } from "../lib/content";
 import WorkGrid from "../components/WorkGrid";
 
 export const dynamic = "force-dynamic";
@@ -17,8 +18,19 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function WorkPage() {
+export default async function WorkPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>;
+}) {
+  const { service } = await searchParams;
   const [projects, page] = await Promise.all([getAllProjects(), getWorkPage()]);
+
+  // Resolve the ?service=<slug> param to its label (what projects are tagged with).
+  const serviceLabel = service
+    ? SERVICE_OPTIONS.find((o) => o.slug === service)?.title ?? ""
+    : "";
+
   return (
     <section className="mx-auto max-w-[1280px] px-6 pb-28 pt-36 md:px-10 md:pb-36 md:pt-48">
       <p className="text-xs uppercase tracking-widest text-stone">{page.eyebrow}</p>
@@ -27,7 +39,7 @@ export default async function WorkPage() {
       </h1>
       <p className="mt-4 max-w-xl text-stone">{page.intro}</p>
       <div className="mt-12">
-        <WorkGrid projects={projects} />
+        <WorkGrid key={serviceLabel || "all"} projects={projects} serviceLabel={serviceLabel} />
       </div>
     </section>
   );

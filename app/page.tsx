@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getHomepage, getServices } from "./lib/data";
+import { getHomepage, getHomeServices } from "./lib/data";
 import Hero from "./components/Hero";
 import ProjectCard from "./components/ProjectCard";
+import ServiceTile from "./components/ServiceTile";
 import ImageSlot from "./components/ImageSlot";
-import ServiceRows from "./components/ServiceRows";
 import Reveal from "./components/Reveal";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const h = await getHomepage();
-  const servicesContent = await getServices();
+  const homeServices = await getHomeServices();
 
   return (
     <>
@@ -43,18 +43,10 @@ export default async function Home() {
 
       {/* Everything below layers over the sticky hero (opaque paper ground). */}
       <div className="relative z-10 bg-paper">
-      {/* 01 — Services (numbered editorial rows) */}
-      <section className="mx-auto max-w-[1280px] px-6 py-10 md:px-10 md:py-14">
-        <p className="mb-2 text-xs uppercase tracking-widest text-stone">
-          {servicesContent.sectionLabel}
-        </p>
-        <ServiceRows services={servicesContent.services} />
-      </section>
-
-      {/* 02 — Selected work */}
+      {/* Selected work — first, so the work leads */}
       <section className="mx-auto max-w-[1280px] px-6 py-10 md:px-10 md:py-14">
         <div className="flex items-end justify-between gap-6 border-t border-ink/15 pt-6">
-          <p className="text-xs uppercase tracking-widest text-stone">02 — Selected work</p>
+          <p className="text-xs uppercase tracking-widest text-stone">Selected work</p>
           <Link href="/work" className="text-xs uppercase tracking-widest text-ink hover:text-gold">
             View all →
           </Link>
@@ -68,10 +60,39 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 03 — Live calligraphy strip (image from the chosen live event) */}
+      {/* Services — slim: the priority tiles + one CTA. Full offer on /services */}
+      <section className="mx-auto max-w-[1280px] px-6 py-10 md:px-10 md:py-14">
+        <div className="flex items-end justify-between gap-6 border-t border-ink/15 pt-6">
+          <p className="text-xs uppercase tracking-widest text-stone">Services</p>
+          <Link href="/services" className="text-xs uppercase tracking-widest text-ink hover:text-gold">
+            View all →
+          </Link>
+        </div>
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {homeServices.map((s, i) => (
+            <Reveal key={s.slug} delay={(i % 3) * 80}>
+              <ServiceTile
+                href={`/work?service=${s.slug}`}
+                image={s.image}
+                number={String(i + 1).padStart(2, "0")}
+                title={s.title}
+                line={s.blurb}
+              />
+            </Reveal>
+          ))}
+        </div>
+        <Link
+          href="/contact"
+          className="mt-10 inline-block bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
+        >
+          Discuss a project →
+        </Link>
+      </section>
+
+      {/* Live calligraphy strip (image from the chosen live event) */}
       <section className="mx-auto max-w-[1280px] px-6 py-10 md:px-10 md:py-14">
         <p className="mb-6 border-t border-ink/15 pt-6 text-xs uppercase tracking-widest text-stone">
-          03 — Live calligraphy
+          Live calligraphy
         </p>
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16">
           <Reveal>

@@ -19,6 +19,7 @@ export type Project = {
   slug: string;
   title: string;
   category: ProjectCategory;
+  services: string[]; // service labels this project belongs to (SERVICE_OPTIONS titles)
   accent: string; // hex accent colour for this project's page
   concept?: boolean; // true → show a "Concept" label
   cover: string;
@@ -34,6 +35,7 @@ export const projects: Project[] = [
     slug: "nafha",
     title: "NAFḤA",
     category: "Lettering & identity",
+    services: ["Brand identity", "Collaborations"],
     accent: "#9A6B3F", // smoked amber
     concept: true,
     cover: "",
@@ -56,6 +58,7 @@ export const projects: Project[] = [
     slug: "yaprak",
     title: "Yaprak",
     category: "Pattern",
+    services: ["Licensing & commissions", "Spaces"],
     accent: "#6B7A5A", // leaf green
     cover: "",
     summary: "A self-initiated surface-pattern system drawn from Ottoman motif.",
@@ -74,6 +77,7 @@ export const projects: Project[] = [
     slug: "mihrab",
     title: "Mihrab",
     category: "Lettering & identity",
+    services: ["Collaborations"],
     accent: "#7A4A3A", // terracotta
     cover: "",
     summary: "A campaign built around original Arabic lettering.",
@@ -140,80 +144,70 @@ export const fallbackHomepage: Homepage = {
   shareImage: "",
 };
 
-// ── Services — numbered editorial rows (home + Services page) ───────
-export type ServiceItem = {
-  number: string;
+// ── Services — tiles (home priority + full Services page) ───────────
+// Each service links through to /work?service=<slug>. The `services` tag on
+// projects stores the TITLE (label); SERVICE_OPTIONS maps slug ↔ label.
+export type Service = {
+  slug: string;
   title: string;
-  audience: string;
-  description: string;
-  deliverables: string[];
-  linkText: string;
-  linkUrl: string;
+  blurb: string;
+  image: string; // "" → placeholder
+  order: number;
+  priorityOnHome: boolean;
 };
 
-export type ServicesContent = {
-  sectionLabel: string;
-  services: ServiceItem[];
-};
+// Canonical slug ↔ label map. Project.services stores the `title` values; the
+// Work page resolves a ?service=<slug> back to its label with this.
+export const SERVICE_OPTIONS: { slug: string; title: string }[] = [
+  { slug: "collaborations", title: "Collaborations" },
+  { slug: "spaces", title: "Spaces" },
+  { slug: "licensing-commissions", title: "Licensing & commissions" },
+  { slug: "brand-identity", title: "Brand identity" },
+  { slug: "live-calligraphy", title: "Live calligraphy" },
+];
 
-export const fallbackServices: ServicesContent = {
-  sectionLabel: "Services",
-  services: [
-    {
-      number: "01",
-      title: "Collaborations",
-      audience: "For luxury houses",
-      description: "Named, limited and seasonal editions, from product design to campaigns.",
-      deliverables: [
-        "Product design",
-        "Limited editions",
-        "Ramadan and Eid",
-        "Gift packaging",
-        "Campaign and window artwork",
-      ],
-      linkText: "Discuss a project",
-      linkUrl: "/contact",
-    },
-    {
-      number: "02",
-      title: "Spaces",
-      audience: "For hotels, restaurants, interiors and homes",
-      description: "Commissioned artworks, murals and bespoke pattern, made for a particular space.",
-      deliverables: ["Artworks", "Murals", "Bespoke wallpaper and textiles", "Lobbies, suites and restaurants"],
-      linkText: "Discuss a project",
-      linkUrl: "/contact",
-    },
-    {
-      number: "03",
-      title: "Licensing and commissions",
-      audience: "For manufacturers and brands",
-      description:
-        "Pattern and lettering for products and packaging, licensed from existing collections or drawn to your brief.",
-      deliverables: ["Wallpaper", "Textiles and scarves", "Rugs and tiles", "Homeware", "Packaging"],
-      linkText: "Discuss a project",
-      linkUrl: "/contact",
-    },
-    {
-      number: "04",
-      title: "Brand identity",
-      audience: "For new and growing brands",
-      description: "Arabic and bilingual logotypes, monograms and lettering, drawn by hand.",
-      deliverables: ["Logotypes", "Monograms", "Bilingual identities", "Arabic versions of existing logos"],
-      linkText: "Discuss a project",
-      linkUrl: "/contact",
-    },
-    {
-      number: "05",
-      title: "Live calligraphy",
-      audience: "For events",
-      description:
-        "Guests' names hand-written in Arabic at launches, iftars and celebrations. A keepsake they take home.",
-      deliverables: ["Brand launches", "Store events", "Corporate iftars", "Weddings"],
-      linkText: "Book for your event",
-      linkUrl: "/live",
-    },
-  ],
-};
+export const fallbackServices: Service[] = [
+  {
+    slug: "collaborations",
+    title: "Collaborations",
+    blurb: "Named, limited and seasonal editions for luxury houses.",
+    image: "",
+    order: 1,
+    priorityOnHome: true,
+  },
+  {
+    slug: "spaces",
+    title: "Spaces",
+    blurb: "Commissioned artworks, murals and bespoke pattern for interiors.",
+    image: "",
+    order: 2,
+    priorityOnHome: true,
+  },
+  {
+    slug: "licensing-commissions",
+    title: "Licensing & commissions",
+    blurb: "Pattern and lettering licensed from collections or drawn to brief.",
+    image: "",
+    order: 3,
+    priorityOnHome: true,
+  },
+  {
+    slug: "brand-identity",
+    title: "Brand identity",
+    blurb: "Arabic and bilingual logotypes and lettering, drawn by hand.",
+    image: "",
+    order: 4,
+    priorityOnHome: false,
+  },
+  {
+    slug: "live-calligraphy",
+    title: "Live calligraphy",
+    blurb: "Guests’ names written live in Arabic at launches and events.",
+    image: "",
+    order: 5,
+    priorityOnHome: false,
+  },
+];
 
 // ── Shared SEO shape (per page) ─────────────────────────────────────
 export type Seo = { title: string; description: string; shareImage: string };

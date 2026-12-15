@@ -4,7 +4,7 @@
 import { sanityClient, imageUrl } from "./sanity";
 import {
   Project,
-  ServicesContent,
+  Service,
   Artwork,
   Collection,
   ArtPage,
@@ -44,7 +44,7 @@ async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
 }
 
 const PROJECT_FIELDS = `
-  "slug": slug.current, title, category, accent, concept,
+  "slug": slug.current, title, category, services, accent, concept,
   summary, story, order, featured,
   cover, images[]{image, layout, caption}
 `;
@@ -54,6 +54,7 @@ function mapProject(d: Raw): Project {
     slug: d.slug,
     title: d.title,
     category: d.category,
+    services: Array.isArray(d.services) ? d.services : [],
     accent: d.accent || "#B0884E",
     concept: !!d.concept,
     summary: d.summary ?? "",
@@ -106,30 +107,32 @@ export async function getAdjacent(slug: string) {
   };
 }
 
-// The numbered editorial services (home + Services page). Stored as a single
-// "brandSection" document: a section label + an ordered list of services.
-export async function getServices(): Promise<ServicesContent> {
+// Services as tiles (home priority + full Services page). Each is a "service"
+// document; falls back to the built-in five.
+export async function getServices(): Promise<Service[]> {
   return safe(async () => {
-    const d: Raw = await sanityClient.fetch(
-      `*[_type=="brandSection"][0]{
-        sectionLabel,
-        services[]{ number, title, audience, description, deliverables, linkText, linkUrl }
+    const data: Raw[] = await sanityClient.fetch(
+      `*[_type=="service"]|order(order asc){
+        "slug": slug.current, title, blurb, image, order, priorityOnHome
       }`
     );
-    if (!d || !d.services || !d.services.length) return fallbackServices;
-    return {
-      sectionLabel: d.sectionLabel ?? fallbackServices.sectionLabel,
-      services: d.services.map((s: Raw) => ({
-        number: s.number ?? "",
-        title: s.title ?? "",
-        audience: s.audience ?? "",
-        description: s.description ?? "",
-        deliverables: Array.isArray(s.deliverables) ? s.deliverables : [],
-        linkText: s.linkText ?? "Discuss a project",
-        linkUrl: s.linkUrl ?? "/contact",
-      })),
-    };
+    if (!data || !data.length) return fallbackServices;
+    return data.map((d: Raw) => ({
+      slug: d.slug ?? "",
+      title: d.title ?? "",
+      blurb: d.blurb ?? "",
+      image: imageUrl(d.image, 900),
+      order: typeof d.order === "number" ? d.order : 999,
+      priorityOnHome: !!d.priorityOnHome,
+    }));
   }, fallbackServices);
+}
+
+// The priority services shown on the home page (about three).
+export async function getHomeServices(): Promise<Service[]> {
+  const all = await getServices();
+  const priority = all.filter((s) => s.priorityOnHome);
+  return (priority.length ? priority : all).slice(0, 3);
 }
 
 const ARTWORK_FIELDS = `

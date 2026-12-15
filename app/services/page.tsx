@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getServices } from "../lib/data";
-import ServiceRows from "../components/ServiceRows";
+import ServiceTile from "../components/ServiceTile";
+import Reveal from "../components/Reveal";
 
 export const dynamic = "force-dynamic";
 
@@ -12,38 +13,44 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
-  const { sectionLabel, services } = await getServices();
+  const services = await getServices();
   return (
-    <>
-      <section className="mx-auto max-w-[1280px] px-6 pb-10 pt-36 md:px-10 md:pb-12 md:pt-48">
-        <p className="text-xs uppercase tracking-widest text-stone">{sectionLabel}</p>
-        <h1 className="mt-3 max-w-3xl font-display text-5xl font-light leading-[1.05] text-ink md:text-6xl">
-          Ways to work with the studio
-        </h1>
-        <p className="mt-4 max-w-xl text-stone">
-          From a single installation to a full identity — hand-led work for brands and spaces that
-          value craft.
-        </p>
-      </section>
+    <section className="mx-auto max-w-[1280px] px-6 pb-28 pt-36 md:px-10 md:pb-36 md:pt-48">
+      <p className="text-xs uppercase tracking-widest text-stone">Services</p>
+      <h1 className="mt-3 max-w-3xl font-display text-5xl font-light leading-[1.05] text-ink md:text-6xl">
+        Ways to work with the studio
+      </h1>
+      <p className="mt-4 max-w-xl text-stone">
+        From a single installation to a full identity — hand-led work for brands and spaces that
+        value craft. Choose a service to see the work behind it.
+      </p>
 
-      <div className="mx-auto max-w-[1280px] px-6 pb-24 md:px-10 md:pb-32">
-        <ServiceRows services={services} />
+      <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((s, i) => (
+          <Reveal key={s.slug} delay={(i % 3) * 80}>
+            <ServiceTile
+              href={`/work?service=${s.slug}`}
+              image={s.image}
+              number={String(i + 1).padStart(2, "0")}
+              title={s.title}
+              line={s.blurb}
+            />
+          </Reveal>
+        ))}
       </div>
 
-      {/* Enquiry CTA */}
-      <section className="mx-auto max-w-[1280px] px-6 pb-28 md:px-10 md:pb-36">
-        <div className="flex flex-col items-start gap-6 border-t border-ink/15 pt-12 md:flex-row md:items-end md:justify-between">
-          <p className="max-w-xl font-display text-2xl font-light leading-snug text-ink md:text-3xl">
-            Have something in mind for your brand?
-          </p>
-          <Link
-            href="/contact"
-            className="shrink-0 bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
-          >
-            Make an enquiry →
-          </Link>
-        </div>
-      </section>
-    </>
+      {/* One CTA at the end */}
+      <div className="mt-20 flex flex-col items-start gap-6 border-t border-ink/15 pt-12 md:flex-row md:items-end md:justify-between">
+        <p className="max-w-xl font-display text-2xl font-light leading-snug text-ink md:text-3xl">
+          Have something in mind for your brand?
+        </p>
+        <Link
+          href="/contact"
+          className="shrink-0 bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
+        >
+          Discuss a project →
+        </Link>
+      </div>
+    </section>
   );
 }

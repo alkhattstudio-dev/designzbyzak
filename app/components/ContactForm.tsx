@@ -4,24 +4,42 @@ import { useState } from "react";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-const LIVE_CALLIGRAPHY = "Live calligraphy & personalisation (in-store / launches / events)";
+type ContactFormProps = {
+  initialProject?: string;
+  projectTypes?: string[];
+  budgetOptions?: string[];
+  successHeading?: string;
+  successMessage?: string;
+  privacyLine?: string;
+};
 
-// Exact option strings — must match the Notion database options.
-const TYPE_OPTIONS = [
-  LIVE_CALLIGRAPHY,
-  "Logo & brand identity",
-  "Packaging design",
-  "Surface pattern design (textiles / scarves / interiors / wallpaper)",
-  "Product design (new products or product artwork)",
-  "Campaign & seasonal artwork (Ramadan / Eid / launches)",
-  "Brand collaboration / limited edition",
-  "Artwork licensing",
+const DEFAULT_TYPES = [
+  "Collaboration",
+  "Space / commission",
+  "Licensing",
+  "Brand identity",
+  "Live calligraphy",
+  "Artwork",
   "Other",
 ];
+const DEFAULT_BUDGETS = ["Under £1k", "£1k – £2.5k", "£2.5k – £5k", "£5k+", "Not set yet"];
 
-const BUDGET_OPTIONS = ["Under £1k", "£1k – £2.5k", "£2.5k-£5k", "£5k+", "Not set yet"];
+// Which option reveals the "event location" field.
+function isLive(option: string) {
+  return option.toLowerCase().includes("live calligraphy");
+}
 
-export default function ContactForm({ initialProject = "" }: { initialProject?: string }) {
+export default function ContactForm({
+  initialProject = "",
+  projectTypes,
+  budgetOptions,
+  successHeading = "Thank you.",
+  successMessage = "I’ll reply within 3 working days.",
+  privacyLine = "",
+}: ContactFormProps) {
+  const TYPE_OPTIONS = projectTypes && projectTypes.length ? projectTypes : DEFAULT_TYPES;
+  const BUDGET_OPTIONS = budgetOptions && budgetOptions.length ? budgetOptions : DEFAULT_BUDGETS;
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
@@ -35,7 +53,7 @@ export default function ContactForm({ initialProject = "" }: { initialProject?: 
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
-  const showEventLocation = typeOfWork.includes(LIVE_CALLIGRAPHY);
+  const showEventLocation = typeOfWork.some(isLive);
 
   function toggleType(option: string) {
     setTypeOfWork((prev) =>
@@ -92,8 +110,8 @@ export default function ContactForm({ initialProject = "" }: { initialProject?: 
   if (status === "success") {
     return (
       <div className="border border-ink/15 p-10 text-center">
-        <p className="font-display text-3xl text-ink">Thank you.</p>
-        <p className="mt-3 text-stone">I&rsquo;ll reply within 3 working days.</p>
+        <p className="font-display text-3xl text-ink">{successHeading}</p>
+        <p className="mt-3 text-stone">{successMessage}</p>
       </div>
     );
   }
@@ -190,6 +208,8 @@ export default function ContactForm({ initialProject = "" }: { initialProject?: 
       {status === "error" && (
         <p className="text-sm text-gold">Something went wrong — please try again, or email me directly.</p>
       )}
+
+      {privacyLine && <p className="text-xs leading-relaxed text-stone">{privacyLine}</p>}
     </form>
   );
 }

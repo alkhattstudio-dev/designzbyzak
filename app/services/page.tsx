@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getServices } from "../lib/data";
-import BrandSection from "../components/BrandSection";
+import ServiceRows from "../components/ServiceRows";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "What the studio offers brands — interiors and installations, collaborations, campaigns, live experiences, surface pattern and brand identity.",
+    "Ways to work with the studio — collaborations, spaces, licensing and commissions, brand identity and live calligraphy.",
 };
 
 export default async function ServicesPage() {
-  const sections = await getServices();
+  const { sectionLabel, services } = await getServices();
   return (
     <>
-      <section className="mx-auto max-w-[1280px] px-6 pb-16 pt-36 md:px-10 md:pb-20 md:pt-48">
-        <p className="text-xs uppercase tracking-widest text-stone">Services</p>
+      <section className="mx-auto max-w-[1280px] px-6 pb-10 pt-36 md:px-10 md:pb-12 md:pt-48">
+        <p className="text-xs uppercase tracking-widest text-stone">{sectionLabel}</p>
         <h1 className="mt-3 max-w-3xl font-display text-5xl font-light leading-[1.05] text-ink md:text-6xl">
           Ways to work with the studio
         </h1>
@@ -26,10 +26,8 @@ export default async function ServicesPage() {
         </p>
       </section>
 
-      <div className="mx-auto max-w-[1280px] space-y-20 px-6 pb-24 md:space-y-28 md:px-10 md:pb-32">
-        {sections.map((s, i) => (
-          <BrandSection key={s.number || i} service={s} index={i} />
-        ))}
+      <div className="mx-auto max-w-[1280px] px-6 pb-24 md:px-10 md:pb-32">
+        <ServiceRows services={services} />
       </div>
 
       {/* Enquiry CTA */}

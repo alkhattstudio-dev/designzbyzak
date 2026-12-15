@@ -16,6 +16,7 @@ type HeroProps = {
   video?: string; // Sanity hero video (mp4) URL
   poster?: string; // poster shown while the video loads
   headline?: string; // the line under the name; falls back to the default
+  subLine?: string; // optional smaller line beneath the headline
 };
 
 const DEFAULT_HEADLINE =
@@ -28,6 +29,7 @@ export default function Hero({
   video,
   poster,
   headline,
+  subLine,
 }: HeroProps) {
   const useVideo = mediaType === "video" && !!video;
 
@@ -83,6 +85,14 @@ export default function Hero({
           >
             {headline || DEFAULT_HEADLINE}
           </p>
+          {subLine && (
+            <p
+              className="mt-3 max-w-md text-sm"
+              style={{ fontFamily: "var(--font-montserrat)", fontWeight: 300, color: "rgba(26,26,26,0.55)" }}
+            >
+              {subLine}
+            </p>
+          )}
         </div>
       </div>
     </section>

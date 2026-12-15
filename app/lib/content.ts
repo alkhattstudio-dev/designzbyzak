@@ -99,7 +99,7 @@ export type Homepage = {
   heroVideo: string; // "" → no video
   heroPoster: string;
   positioningLine: string; // hero line under the name
-  services: Service[]; // [] → fall back to all Services
+  subLine: string; // optional smaller line beneath
   selectedWork: Project[]; // [] → fall back to featured projects
   liveEvent: LiveEvent | null; // null → fall back to latest event
   liveHeading: string;
@@ -122,7 +122,7 @@ export const fallbackHomepage: Homepage = {
   heroPoster: "",
   positioningLine:
     "Contemporary Islamic art: pattern and Arabic lettering for interiors, hospitality and brands.",
-  services: [],
+  subLine: "",
   selectedWork: [],
   liveEvent: null,
   liveHeading: "A hand at the table, in the moment.",
@@ -140,38 +140,170 @@ export const fallbackHomepage: Homepage = {
   shareImage: "",
 };
 
-// ── Services (homepage) — the three numbered service blocks ─────────
-export type Service = {
+// ── Services — numbered editorial rows (home + Services page) ───────
+export type ServiceItem = {
   number: string;
   title: string;
+  audience: string;
   description: string;
-  image: string; // "" → placeholder
-  link: string;
+  deliverables: string[];
+  linkText: string;
+  linkUrl: string;
 };
 
-export const fallbackServices: Service[] = [
-  {
-    number: "01",
-    title: "Pattern",
-    description: "Surface pattern and motif systems for textiles, interiors and packaging.",
-    image: "",
-    link: "/work",
+export type ServicesContent = {
+  sectionLabel: string;
+  services: ServiceItem[];
+};
+
+export const fallbackServices: ServicesContent = {
+  sectionLabel: "Services",
+  services: [
+    {
+      number: "01",
+      title: "Collaborations",
+      audience: "For luxury houses",
+      description: "Named, limited and seasonal editions, from product design to campaigns.",
+      deliverables: [
+        "Product design",
+        "Limited editions",
+        "Ramadan and Eid",
+        "Gift packaging",
+        "Campaign and window artwork",
+      ],
+      linkText: "Discuss a project",
+      linkUrl: "/contact",
+    },
+    {
+      number: "02",
+      title: "Spaces",
+      audience: "For hotels, restaurants, interiors and homes",
+      description: "Commissioned artworks, murals and bespoke pattern, made for a particular space.",
+      deliverables: ["Artworks", "Murals", "Bespoke wallpaper and textiles", "Lobbies, suites and restaurants"],
+      linkText: "Discuss a project",
+      linkUrl: "/contact",
+    },
+    {
+      number: "03",
+      title: "Licensing and commissions",
+      audience: "For manufacturers and brands",
+      description:
+        "Pattern and lettering for products and packaging, licensed from existing collections or drawn to your brief.",
+      deliverables: ["Wallpaper", "Textiles and scarves", "Rugs and tiles", "Homeware", "Packaging"],
+      linkText: "Discuss a project",
+      linkUrl: "/contact",
+    },
+    {
+      number: "04",
+      title: "Brand identity",
+      audience: "For new and growing brands",
+      description: "Arabic and bilingual logotypes, monograms and lettering, drawn by hand.",
+      deliverables: ["Logotypes", "Monograms", "Bilingual identities", "Arabic versions of existing logos"],
+      linkText: "Discuss a project",
+      linkUrl: "/contact",
+    },
+    {
+      number: "05",
+      title: "Live calligraphy",
+      audience: "For events",
+      description:
+        "Guests' names hand-written in Arabic at launches, iftars and celebrations. A keepsake they take home.",
+      deliverables: ["Brand launches", "Store events", "Corporate iftars", "Weddings"],
+      linkText: "Book for your event",
+      linkUrl: "/live",
+    },
+  ],
+};
+
+// ── Shared SEO shape (per page) ─────────────────────────────────────
+export type Seo = { title: string; description: string; shareImage: string };
+
+// ── Work page (intro + SEO) ─────────────────────────────────────────
+export type WorkPage = { eyebrow: string; heading: string; intro: string; seo: Seo };
+export const fallbackWorkPage: WorkPage = {
+  eyebrow: "Work",
+  heading: "Selected work",
+  intro: "Pattern, lettering and identity for interiors, hospitality and brands.",
+  seo: {
+    title: "Work",
+    description: "Selected projects — pattern, lettering & identity, packaging and art.",
+    shareImage: "",
   },
-  {
-    number: "02",
-    title: "Lettering & identity",
-    description: "Arabic lettering, wordmarks and full bilingual brand identities.",
-    image: "",
-    link: "/work",
+};
+
+// ── Contact page (intro, form options, messages, SEO) ───────────────
+export type ContactPage = {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  projectTypes: string[];
+  budgetOptions: string[];
+  timelineOptions: string[];
+  privacyLine: string;
+  successHeading: string;
+  successMessage: string;
+  seo: Seo;
+};
+export const fallbackContactPage: ContactPage = {
+  eyebrow: "Contact",
+  heading: "Let’s talk.",
+  intro:
+    "A brand project, a calligraphy commission, or something else entirely — tell me a little and I’ll be in touch.",
+  projectTypes: [
+    "Collaboration",
+    "Space / commission",
+    "Licensing",
+    "Brand identity",
+    "Live calligraphy",
+    "Artwork",
+    "Other",
+  ],
+  budgetOptions: ["Under £1k", "£1k – £2.5k", "£2.5k – £5k", "£5k+", "Not set yet"],
+  timelineOptions: [],
+  privacyLine: "Your details are only used to reply to your enquiry and are never shared.",
+  successHeading: "Thank you.",
+  successMessage: "I’ll reply within 3 working days.",
+  seo: {
+    title: "Contact",
+    description: "Enquire about a brand project, a calligraphy commission, or something else.",
+    shareImage: "",
   },
-  {
-    number: "03",
-    title: "Live calligraphy",
-    description: "Live calligraphy and personalisation for launches, store events and weddings.",
-    image: "",
-    link: "/live",
-  },
-];
+};
+
+// ── Footer ──────────────────────────────────────────────────────────
+export type FooterSocial = { label: string; url: string };
+export type FooterContent = {
+  blurb: string;
+  email: string;
+  location: string;
+  socials: FooterSocial[];
+  copyrightName: string;
+};
+export const fallbackFooter: FooterContent = {
+  blurb: "Calligrapher, artist and designer.",
+  email: "hello@designzbyzak.com",
+  location: "United Kingdom",
+  socials: [{ label: "Instagram", url: "https://instagram.com/designzbyzak" }],
+  copyrightName: "designzbyzak",
+};
+
+// ── Privacy policy ──────────────────────────────────────────────────
+// body is Portable Text (array of blocks); rendered to paragraphs.
+export type PrivacyPage = { heading: string; body: unknown[]; seo: Seo };
+export const fallbackPrivacyPage: PrivacyPage = {
+  heading: "Privacy policy",
+  body: [],
+  seo: { title: "Privacy policy", description: "How this site handles your details.", shareImage: "" },
+};
+
+// ── 404 page ────────────────────────────────────────────────────────
+export type NotFoundPage = { heading: string; text: string; buttonText: string; buttonUrl: string };
+export const fallbackNotFoundPage: NotFoundPage = {
+  heading: "Page not found",
+  text: "The page you’re looking for doesn’t exist or has moved.",
+  buttonText: "Back home",
+  buttonUrl: "/",
+};
 
 // ── Art system: collections + artworks ──────────────────────────────
 export type ArtImage = { src: string; alt?: string };
@@ -200,12 +332,30 @@ export type Collection = {
   year?: string;
 };
 
-export type ArtPage = { heading: string; intro: string };
+export type ArtPage = {
+  heading: string;
+  intro: string;
+  commissionsTitle: string;
+  commissionsText: string;
+  commissionsButtonText: string;
+  commissionsButtonUrl: string;
+  seo: Seo;
+};
 
 export const fallbackArtPage: ArtPage = {
   heading: "Original artwork",
   intro:
     "Arabic calligraphy and letter-led pieces — original works, collections and bespoke commissions, each made by hand.",
+  commissionsTitle: "Commission a piece",
+  commissionsText:
+    "Names, verses and bespoke compositions, written by hand for your home or as a gift. Tell me what you have in mind and I’ll guide you through it.",
+  commissionsButtonText: "Commission a piece",
+  commissionsButtonUrl: "/contact",
+  seo: {
+    title: "Art",
+    description: "Original Arabic calligraphy and artwork — collections, individual works and commissions.",
+    shareImage: "",
+  },
 };
 
 export const fallbackCollections: Collection[] = [
@@ -290,14 +440,43 @@ export const fallbackLiveEvents: LiveEvent[] = [
   },
 ];
 
-// The Live page itself — hero image + editable intro text.
-export type LivePage = { heroImage: string; heading: string; intro: string };
+// The Live page itself — hero, intro, a "How it works" trio, button + SEO.
+export type HowItWorksStep = { title: string; text: string };
+export type LivePage = {
+  heroImage: string;
+  heading: string;
+  intro: string;
+  ctaText: string;
+  howItWorks: HowItWorksStep[];
+  seo: Seo;
+};
 
 export const fallbackLivePage: LivePage = {
   heroImage: "",
   heading: "A hand at the table, in the moment.",
   intro:
     "Live Arabic calligraphy and personalisation — names and messages written by hand, there and then, for brand launches, store events, corporate iftars and weddings.",
+  ctaText: "Enquire for your event",
+  howItWorks: [
+    {
+      title: "Tell us about your event",
+      text: "Share the date, place and the feel you’re after, and roughly how many guests.",
+    },
+    {
+      title: "We plan the detail",
+      text: "What’s written, the materials and the set-up — tailored to your brand or occasion.",
+    },
+    {
+      title: "On the day",
+      text: "Guests’ names and messages are written live in Arabic — a keepsake they take home.",
+    },
+  ],
+  seo: {
+    title: "Live calligraphy",
+    description:
+      "Live Arabic calligraphy and personalisation for brand launches, store events, corporate iftars and weddings.",
+    shareImage: "",
+  },
 };
 
 // ── About ───────────────────────────────────────────────────────────
@@ -316,7 +495,14 @@ From interiors to packaging and campaigns, the studio offers pattern, lettering 
   linkLabel: "Al Khatt Studio",
   linkUrl: "https://alkhattstudio.com",
   founderTextAfter: ", devoted to teaching and preserving the traditional Islamic arts.",
+  valuesLine: "Craft, heritage and lasting design — made by hand, built to last.",
   workHeading: "Craft, heritage and lasting design.",
   workText:
     "designzbyzak partners with brands that value craft, heritage and lasting design, through commissions, collaborations and licensing.",
+  seo: {
+    title: "Studio",
+    description:
+      "designzbyzak is a design studio creating luxury surface pattern, typography and Arabic calligraphy for interiors, textiles and brands, rooted in the classical Islamic arts.",
+    shareImage: "",
+  },
 };

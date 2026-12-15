@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getHomepage } from "./lib/data";
+import { getHomepage, getServices } from "./lib/data";
 import Hero from "./components/Hero";
 import ProjectCard from "./components/ProjectCard";
 import ImageSlot from "./components/ImageSlot";
+import ServiceRows from "./components/ServiceRows";
 import Reveal from "./components/Reveal";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const h = await getHomepage();
+  const servicesContent = await getServices();
 
   return (
     <>
@@ -36,26 +38,17 @@ export default async function Home() {
         video={h.heroVideo}
         poster={h.heroPoster}
         headline={h.positioningLine}
+        subLine={h.subLine}
       />
 
       {/* Everything below layers over the sticky hero (opaque paper ground). */}
       <div className="relative z-10 bg-paper">
-      {/* 01 — Services */}
+      {/* 01 — Services (numbered editorial rows) */}
       <section className="mx-auto max-w-[1280px] px-6 py-10 md:px-10 md:py-14">
-        <p className="text-xs uppercase tracking-widest text-stone">01 — What we do</p>
-        <div className="mt-10 grid grid-cols-1 gap-y-10 md:grid-cols-3 md:gap-x-12">
-          {h.services.map((s) => (
-            <Reveal key={s.number + s.title}>
-              <Link href={s.link} className="group block border-t border-ink/15 pt-6">
-                <p className="text-xs tracking-widest text-stone">{s.number}</p>
-                <h2 className="mt-3 font-display text-3xl font-light text-ink group-hover:text-gold">
-                  {s.title}
-                </h2>
-                <p className="mt-3 text-stone">{s.description}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <p className="mb-2 text-xs uppercase tracking-widest text-stone">
+          {servicesContent.sectionLabel}
+        </p>
+        <ServiceRows services={servicesContent.services} />
       </section>
 
       {/* 02 — Selected work */}

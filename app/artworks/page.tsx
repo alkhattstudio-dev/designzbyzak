@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getArtworks, getCollections, getArtPage } from "../lib/data";
 import ArtTabs from "../components/ArtTabs";
+import Reveal from "../components/Reveal";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Art",
-  description: "Original Arabic calligraphy and artwork — collections, individual works and commissions.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getArtPage();
+  return {
+    title: seo.title,
+    description: seo.description,
+    openGraph: {
+      title: seo.title,
+      description: seo.description,
+      images: seo.shareImage ? [{ url: seo.shareImage }] : undefined,
+    },
+  };
+}
 
 export default async function ArtPage() {
   const [artworks, collections, page] = await Promise.all([
@@ -27,6 +37,22 @@ export default async function ArtPage() {
       <div className="mt-12">
         <ArtTabs artworks={artworks} collections={collections} />
       </div>
+
+      {/* Commissions block */}
+      <Reveal>
+        <div className="mt-20 border-t border-ink/15 pt-12 md:mt-28">
+          <h2 className="max-w-xl font-display text-3xl font-light leading-tight text-ink md:text-4xl">
+            {page.commissionsTitle}
+          </h2>
+          <p className="mt-4 max-w-xl leading-relaxed text-stone">{page.commissionsText}</p>
+          <Link
+            href={page.commissionsButtonUrl}
+            className="mt-6 inline-block bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
+          >
+            {page.commissionsButtonText} →
+          </Link>
+        </div>
+      </Reveal>
     </section>
   );
 }

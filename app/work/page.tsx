@@ -1,25 +1,31 @@
 import type { Metadata } from "next";
-import { getAllProjects } from "../lib/data";
+import { getAllProjects, getWorkPage } from "../lib/data";
 import WorkGrid from "../components/WorkGrid";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Selected projects — pattern, lettering & identity, packaging and art.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getWorkPage();
+  return {
+    title: seo.title,
+    description: seo.description,
+    openGraph: {
+      title: seo.title,
+      description: seo.description,
+      images: seo.shareImage ? [{ url: seo.shareImage }] : undefined,
+    },
+  };
+}
 
 export default async function WorkPage() {
-  const projects = await getAllProjects();
+  const [projects, page] = await Promise.all([getAllProjects(), getWorkPage()]);
   return (
     <section className="mx-auto max-w-[1280px] px-6 pb-28 pt-36 md:px-10 md:pb-36 md:pt-48">
-      <p className="text-xs uppercase tracking-widest text-stone">Work</p>
+      <p className="text-xs uppercase tracking-widest text-stone">{page.eyebrow}</p>
       <h1 className="mt-3 max-w-2xl font-display text-5xl font-light leading-[1.05] text-ink md:text-6xl">
-        Selected work
+        {page.heading}
       </h1>
-      <p className="mt-4 max-w-xl text-stone">
-        Pattern, lettering and identity for interiors, hospitality and brands.
-      </p>
+      <p className="mt-4 max-w-xl text-stone">{page.intro}</p>
       <div className="mt-12">
         <WorkGrid projects={projects} />
       </div>

@@ -1,7 +1,10 @@
 import Link from "next/link";
-import { siteConfig, navLinks } from "../lib/siteConfig";
+import { navLinks, siteConfig } from "../lib/siteConfig";
+import { getFooter } from "../lib/data";
 
-export default function Footer() {
+export default async function Footer() {
+  const footer = await getFooter();
+
   return (
     <footer className="border-t border-ink/15 bg-paper px-6 py-16 md:px-10">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-12 md:flex-row md:justify-between">
@@ -9,7 +12,8 @@ export default function Footer() {
           <Link href="/" className="font-display text-2xl tracking-wide text-ink">
             {siteConfig.wordmark}
           </Link>
-          <p className="mt-3 text-sm text-stone">Calligrapher, artist and designer.</p>
+          <p className="mt-3 text-sm text-stone">{footer.blurb}</p>
+          <p className="mt-2 text-sm text-stone">{footer.location}</p>
         </div>
 
         <div className="flex gap-16">
@@ -29,23 +33,22 @@ export default function Footer() {
             <p className="mb-3 text-xs font-medium uppercase tracking-widest text-stone">Contact</p>
             <ul className="space-y-2 text-sm">
               <li>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="text-ink/80 hover:text-ink"
-                >
-                  {siteConfig.email}
+                <a href={`mailto:${footer.email}`} className="text-ink/80 hover:text-ink">
+                  {footer.email}
                 </a>
               </li>
-              <li>
-                <a
-                  href={`https://instagram.com/${siteConfig.instagram}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ink/80 hover:text-ink"
-                >
-                  @{siteConfig.instagram}
-                </a>
-              </li>
+              {footer.socials.map((s) => (
+                <li key={s.url}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink/80 hover:text-ink"
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -53,11 +56,16 @@ export default function Footer() {
 
       <div className="mx-auto mt-14 flex max-w-[1280px] flex-col gap-3 border-t border-ink/15 pt-6 text-sm text-stone sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          © {new Date().getFullYear()} {footer.copyrightName}. All rights reserved.
         </p>
-        <a href="#top" className="hover:text-ink">
-          Back to top ↑
-        </a>
+        <div className="flex items-center gap-6">
+          <Link href="/privacy" className="hover:text-ink">
+            Privacy
+          </Link>
+          <a href="#top" className="hover:text-ink">
+            Back to top ↑
+          </a>
+        </div>
       </div>
     </footer>
   );

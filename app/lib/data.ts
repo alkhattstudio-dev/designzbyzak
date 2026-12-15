@@ -4,13 +4,18 @@
 import { sanityClient, imageUrl } from "./sanity";
 import {
   Project,
-  Service,
+  ServicesContent,
   Artwork,
   Collection,
   ArtPage,
   LiveEvent,
   LivePage,
   Homepage,
+  WorkPage,
+  ContactPage,
+  FooterContent,
+  PrivacyPage,
+  NotFoundPage,
   projects as fallbackProjects,
   fallbackServices,
   fallbackArtworks,
@@ -20,6 +25,11 @@ import {
   fallbackLivePage,
   about as fallbackAbout,
   fallbackHomepage,
+  fallbackWorkPage,
+  fallbackContactPage,
+  fallbackFooter,
+  fallbackPrivacyPage,
+  fallbackNotFoundPage,
 } from "./content";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -96,21 +106,29 @@ export async function getAdjacent(slug: string) {
   };
 }
 
-// The three numbered services (home + Services page). Stored under the
-// "brandSection" type (titled "Services (homepage)" in the Studio).
-export async function getServices(): Promise<Service[]> {
+// The numbered editorial services (home + Services page). Stored as a single
+// "brandSection" document: a section label + an ordered list of services.
+export async function getServices(): Promise<ServicesContent> {
   return safe(async () => {
-    const data: Raw[] = await sanityClient.fetch(
-      `*[_type=="brandSection"]|order(number asc){ number, title, description, link, image }`
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="brandSection"][0]{
+        sectionLabel,
+        services[]{ number, title, audience, description, deliverables, linkText, linkUrl }
+      }`
     );
-    if (!data || !data.length) return fallbackServices;
-    return data.map((d: Raw) => ({
-      number: d.number ?? "",
-      title: d.title,
-      description: d.description ?? "",
-      link: d.link ?? "/work",
-      image: imageUrl(d.image, 1200),
-    }));
+    if (!d || !d.services || !d.services.length) return fallbackServices;
+    return {
+      sectionLabel: d.sectionLabel ?? fallbackServices.sectionLabel,
+      services: d.services.map((s: Raw) => ({
+        number: s.number ?? "",
+        title: s.title ?? "",
+        audience: s.audience ?? "",
+        description: s.description ?? "",
+        deliverables: Array.isArray(s.deliverables) ? s.deliverables : [],
+        linkText: s.linkText ?? "Discuss a project",
+        linkUrl: s.linkUrl ?? "/contact",
+      })),
+    };
   }, fallbackServices);
 }
 
@@ -208,12 +226,35 @@ export async function getCollection(slug: string): Promise<{ collection: Collect
   }, fb);
 }
 
-// The Art page text.
+function mapSeo(d: Raw, fb: { title: string; description: string; shareImage: string }) {
+  const s = d?.seo ?? {};
+  return {
+    title: s.title ?? fb.title,
+    description: s.description ?? fb.description,
+    shareImage: imageUrl(s.shareImage, 1200),
+  };
+}
+
+// The Art page text + commissions block + SEO.
 export async function getArtPage(): Promise<ArtPage> {
   return safe(async () => {
-    const d: Raw = await sanityClient.fetch(`*[_type=="artPage"][0]{ heading, intro }`);
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="artPage"][0]{
+        heading, intro,
+        commissionsTitle, commissionsText, commissionsButtonText, commissionsButtonUrl,
+        seo{title, description, shareImage}
+      }`
+    );
     if (!d) return fallbackArtPage;
-    return { heading: d.heading ?? fallbackArtPage.heading, intro: d.intro ?? fallbackArtPage.intro };
+    return {
+      heading: d.heading ?? fallbackArtPage.heading,
+      intro: d.intro ?? fallbackArtPage.intro,
+      commissionsTitle: d.commissionsTitle ?? fallbackArtPage.commissionsTitle,
+      commissionsText: d.commissionsText ?? fallbackArtPage.commissionsText,
+      commissionsButtonText: d.commissionsButtonText ?? fallbackArtPage.commissionsButtonText,
+      commissionsButtonUrl: d.commissionsButtonUrl ?? fallbackArtPage.commissionsButtonUrl,
+      seo: mapSeo(d, fallbackArtPage.seo),
+    };
   }, fallbackArtPage);
 }
 
@@ -256,15 +297,27 @@ export async function getLiveEvent(slug: string): Promise<LiveEvent | null> {
   }, fb);
 }
 
-// The Live page hero + intro text.
+// The Live page hero, intro, "How it works" trio, button text + SEO.
 export async function getLivePage(): Promise<LivePage> {
   return safe(async () => {
-    const d: Raw = await sanityClient.fetch(`*[_type=="livePage"][0]{ heroImage, heading, intro }`);
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="livePage"][0]{
+        heroImage, heading, intro, ctaText,
+        howItWorks[]{title, text},
+        seo{title, description, shareImage}
+      }`
+    );
     if (!d) return fallbackLivePage;
     return {
       heroImage: imageUrl(d.heroImage, 2000),
       heading: d.heading ?? fallbackLivePage.heading,
       intro: d.intro ?? fallbackLivePage.intro,
+      ctaText: d.ctaText ?? fallbackLivePage.ctaText,
+      howItWorks:
+        Array.isArray(d.howItWorks) && d.howItWorks.length
+          ? d.howItWorks.map((s: Raw) => ({ title: s.title ?? "", text: s.text ?? "" }))
+          : fallbackLivePage.howItWorks,
+      seo: mapSeo(d, fallbackLivePage.seo),
     };
   }, fallbackLivePage);
 }
@@ -273,14 +326,16 @@ export async function getAbout(): Promise<typeof fallbackAbout> {
   return safe(async () => {
     const d: Raw = await sanityClient.fetch(
       `*[_type=="about"][0]{
-        tagline, studioIntro, founderHeading, founderTextBefore,
-        linkLabel, linkUrl, founderTextAfter, workHeading, workText
+        tagline, studioIntro, valuesLine, founderHeading, founderTextBefore,
+        linkLabel, linkUrl, founderTextAfter, workHeading, workText,
+        seo{title, description, shareImage}
       }`
     );
     if (!d) return fallbackAbout;
     return {
       tagline: d.tagline ?? fallbackAbout.tagline,
       studioIntro: d.studioIntro ?? fallbackAbout.studioIntro,
+      valuesLine: d.valuesLine ?? fallbackAbout.valuesLine,
       founderHeading: d.founderHeading ?? fallbackAbout.founderHeading,
       founderTextBefore: d.founderTextBefore ?? fallbackAbout.founderTextBefore,
       linkLabel: d.linkLabel ?? fallbackAbout.linkLabel,
@@ -288,8 +343,124 @@ export async function getAbout(): Promise<typeof fallbackAbout> {
       founderTextAfter: d.founderTextAfter ?? fallbackAbout.founderTextAfter,
       workHeading: d.workHeading ?? fallbackAbout.workHeading,
       workText: d.workText ?? fallbackAbout.workText,
+      seo: mapSeo(d, fallbackAbout.seo),
     };
   }, fallbackAbout);
+}
+
+// The Work listing page — intro + SEO.
+export async function getWorkPage(): Promise<WorkPage> {
+  return safe(async () => {
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="workPage"][0]{ eyebrow, heading, intro, seo{title, description, shareImage} }`
+    );
+    if (!d) return fallbackWorkPage;
+    return {
+      eyebrow: d.eyebrow ?? fallbackWorkPage.eyebrow,
+      heading: d.heading ?? fallbackWorkPage.heading,
+      intro: d.intro ?? fallbackWorkPage.intro,
+      seo: mapSeo(d, fallbackWorkPage.seo),
+    };
+  }, fallbackWorkPage);
+}
+
+// The Contact page — intro, form dropdown options, messages + SEO.
+export async function getContactPage(): Promise<ContactPage> {
+  return safe(async () => {
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="contactPage"][0]{
+        eyebrow, heading, intro, projectTypes, budgetOptions, timelineOptions,
+        privacyLine, successHeading, successMessage, seo{title, description, shareImage}
+      }`
+    );
+    if (!d) return fallbackContactPage;
+    const arr = (v: Raw, fb: string[]) => (Array.isArray(v) && v.length ? v : fb);
+    return {
+      eyebrow: d.eyebrow ?? fallbackContactPage.eyebrow,
+      heading: d.heading ?? fallbackContactPage.heading,
+      intro: d.intro ?? fallbackContactPage.intro,
+      projectTypes: arr(d.projectTypes, fallbackContactPage.projectTypes),
+      budgetOptions: arr(d.budgetOptions, fallbackContactPage.budgetOptions),
+      timelineOptions: Array.isArray(d.timelineOptions) ? d.timelineOptions : [],
+      privacyLine: d.privacyLine ?? fallbackContactPage.privacyLine,
+      successHeading: d.successHeading ?? fallbackContactPage.successHeading,
+      successMessage: d.successMessage ?? fallbackContactPage.successMessage,
+      seo: mapSeo(d, fallbackContactPage.seo),
+    };
+  }, fallbackContactPage);
+}
+
+// The footer — contact details, socials, copyright.
+export async function getFooter(): Promise<FooterContent> {
+  return safe(async () => {
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="footer"][0]{ blurb, email, location, socials[]{label, url}, copyrightName }`
+    );
+    if (!d) return fallbackFooter;
+    return {
+      blurb: d.blurb ?? fallbackFooter.blurb,
+      email: d.email ?? fallbackFooter.email,
+      location: d.location ?? fallbackFooter.location,
+      socials:
+        Array.isArray(d.socials) && d.socials.length
+          ? d.socials.map((s: Raw) => ({ label: s.label ?? "", url: s.url ?? "#" }))
+          : fallbackFooter.socials,
+      copyrightName: d.copyrightName ?? fallbackFooter.copyrightName,
+    };
+  }, fallbackFooter);
+}
+
+// The privacy policy — heading + Portable Text body + SEO.
+export async function getPrivacyPage(): Promise<PrivacyPage> {
+  return safe(async () => {
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="privacyPage"][0]{ heading, body, seo{title, description, shareImage} }`
+    );
+    if (!d) return fallbackPrivacyPage;
+    return {
+      heading: d.heading ?? fallbackPrivacyPage.heading,
+      body: Array.isArray(d.body) ? d.body : fallbackPrivacyPage.body,
+      seo: mapSeo(d, fallbackPrivacyPage.seo),
+    };
+  }, fallbackPrivacyPage);
+}
+
+// Site-wide settings (brand name + default share image).
+export type SiteSettings = { wordmark: string; defaultSeoDescription: string; defaultShareImage: string };
+const fallbackSiteSettings: SiteSettings = {
+  wordmark: "DesignzbyZak",
+  defaultSeoDescription:
+    "Contemporary Islamic art: pattern and Arabic lettering for interiors, hospitality and brands.",
+  defaultShareImage: "",
+};
+export async function getSiteSettings(): Promise<SiteSettings> {
+  return safe(async () => {
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="siteSettings"][0]{ wordmark, defaultSeoDescription, defaultShareImage }`
+    );
+    if (!d) return fallbackSiteSettings;
+    return {
+      wordmark: d.wordmark ?? fallbackSiteSettings.wordmark,
+      defaultSeoDescription: d.defaultSeoDescription ?? fallbackSiteSettings.defaultSeoDescription,
+      defaultShareImage: imageUrl(d.defaultShareImage, 1200),
+    };
+  }, fallbackSiteSettings);
+}
+
+// The 404 page.
+export async function getNotFoundPage(): Promise<NotFoundPage> {
+  return safe(async () => {
+    const d: Raw = await sanityClient.fetch(
+      `*[_type=="notFoundPage"][0]{ heading, text, buttonText, buttonUrl }`
+    );
+    if (!d) return fallbackNotFoundPage;
+    return {
+      heading: d.heading ?? fallbackNotFoundPage.heading,
+      text: d.text ?? fallbackNotFoundPage.text,
+      buttonText: d.buttonText ?? fallbackNotFoundPage.buttonText,
+      buttonUrl: d.buttonUrl ?? fallbackNotFoundPage.buttonUrl,
+    };
+  }, fallbackNotFoundPage);
 }
 
 // The whole homepage, from the single "homepage" document. Each block that's
@@ -303,8 +474,7 @@ export async function getHomepage(): Promise<Homepage> {
         heroImage, "heroAlt": heroImage.alt,
         "heroVideo": heroVideo.asset->url,
         heroPoster,
-        positioningLine,
-        services[]->{ number, title, description, link, image },
+        positioningLine, subLine,
         selectedWork[]->{ ${PROJECT_FIELDS} },
         liveEvent->{ "slug": slug.current, title, description, cover },
         liveHeading, liveText, liveButtonText,
@@ -317,23 +487,10 @@ export async function getHomepage(): Promise<Homepage> {
     if (!d) {
       return {
         ...fb,
-        services: await getServices(),
         selectedWork: (await getFeaturedProjects()).slice(0, 6),
         liveEvent: (await getLiveEvents())[0] ?? null,
       };
     }
-
-    // Services: use the chosen references, else all services.
-    const services: Service[] =
-      d.services && d.services.length
-        ? d.services.map((s: Raw) => ({
-            number: s.number ?? "",
-            title: s.title,
-            description: s.description ?? "",
-            link: s.link ?? "/work",
-            image: imageUrl(s.image, 1200),
-          }))
-        : await getServices();
 
     // Selected work: use the chosen references, else featured projects.
     const selectedWork: Project[] =
@@ -362,7 +519,7 @@ export async function getHomepage(): Promise<Homepage> {
       heroVideo: d.heroVideo ?? "",
       heroPoster: imageUrl(d.heroPoster, 2000),
       positioningLine: d.positioningLine ?? fb.positioningLine,
-      services,
+      subLine: d.subLine ?? fb.subLine,
       selectedWork,
       liveEvent,
       liveHeading: d.liveHeading ?? fb.liveHeading,

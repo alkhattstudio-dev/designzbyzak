@@ -6,11 +6,18 @@ import Reveal from "../components/Reveal";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Live calligraphy",
-  description:
-    "Live Arabic calligraphy and personalisation for brand launches, store events, corporate iftars and weddings.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getLivePage();
+  return {
+    title: seo.title,
+    description: seo.description,
+    openGraph: {
+      title: seo.title,
+      description: seo.description,
+      images: seo.shareImage ? [{ url: seo.shareImage }] : undefined,
+    },
+  };
+}
 
 export default async function LivePage() {
   const page = await getLivePage();
@@ -34,12 +41,34 @@ export default async function LivePage() {
           href="/contact"
           className="mt-8 inline-block bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
         >
-          Enquire for your event
+          {page.ctaText}
         </Link>
       </section>
 
+      {/* How it works — 3 numbered steps */}
+      {page.howItWorks.length > 0 && (
+        <section className="mx-auto max-w-[1280px] px-6 pb-8 md:px-10 md:pb-12">
+          <p className="border-t border-ink/15 pt-6 text-xs uppercase tracking-widest text-stone">
+            How it works
+          </p>
+          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
+            {page.howItWorks.map((step, i) => (
+              <Reveal key={i} delay={i * 80}>
+                <div>
+                  <p className="text-xs tracking-widest text-stone">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-3 font-display text-2xl font-light text-ink">{step.title}</h3>
+                  <p className="mt-3 leading-relaxed text-stone">{step.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Events — as cards, each opening its own page */}
-      <section className="mx-auto max-w-[1280px] px-6 pb-28 md:px-10 md:pb-36">
+      <section className="mx-auto max-w-[1280px] px-6 pb-28 pt-12 md:px-10 md:pb-36">
         <p className="border-t border-ink/15 pt-6 text-xs uppercase tracking-widest text-stone">Events</p>
         <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {events.map((e, i) => (

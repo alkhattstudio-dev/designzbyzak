@@ -7,11 +7,18 @@ import Reveal from "../components/Reveal";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "designzbyzak is a design studio creating luxury surface pattern, typography and Arabic calligraphy for interiors, textiles and brands, rooted in the classical Islamic arts.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getAbout();
+  return {
+    title: seo.title,
+    description: seo.description,
+    openGraph: {
+      title: seo.title,
+      description: seo.description,
+      images: seo.shareImage ? [{ url: seo.shareImage }] : undefined,
+    },
+  };
+}
 
 export default async function AboutPage() {
   const about = await getAbout();
@@ -35,6 +42,11 @@ export default async function AboutPage() {
             Explore our services →
           </Link>
         </div>
+        {about.valuesLine && (
+          <p className="mt-12 max-w-2xl font-display text-2xl font-light italic leading-snug text-ink md:text-3xl">
+            {about.valuesLine}
+          </p>
+        )}
       </section>
 
       {/* The founder */}

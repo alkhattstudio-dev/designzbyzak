@@ -38,6 +38,8 @@ export default async function Home() {
         headline={h.positioningLine}
       />
 
+      {/* Everything below layers over the sticky hero (opaque paper ground). */}
+      <div className="relative z-10 bg-paper">
       {/* 01 — Services */}
       <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-10 md:py-28">
         <p className="text-xs uppercase tracking-widest text-stone">01 — What we do</p>
@@ -139,6 +141,7 @@ export default async function Home() {
           </Link>
         </div>
       </section>
+      </div>
     </>
   );
 }

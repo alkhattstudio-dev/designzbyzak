@@ -1,12 +1,13 @@
 import Image from "next/image";
 
-// The hero image has a BLACK background, so the section + fade are black and the
-// text is white. The image sits bottom-right and dissolves toward the left
-// (desktop) / top (mobile) into HERO_BG via a mask.
-const HERO_BG = "#000000"; // matches the image's own background
+// Light hero: the media sits bottom-right and dissolves toward the left
+// (desktop) / top (mobile) into the site background (paper) via a mask, with
+// dark (ink) text. The section is sticky — it pins to the top of the viewport
+// while the page content below scrolls up and layers over it.
+const HERO_BG = "var(--color-paper)"; // fades into the site background
 
 const MASK_DESKTOP = "linear-gradient(to left, #000 0%, #000 38%, transparent 72%)"; // right→left
-const MASK_MOBILE = "linear-gradient(to bottom, #000 0%, #000 45%, transparent 82%)"; // top→bottom (text sits on black at the bottom)
+const MASK_MOBILE = "linear-gradient(to bottom, #000 0%, #000 45%, transparent 82%)"; // top→bottom
 
 type HeroProps = {
   mediaType?: "image" | "video";
@@ -32,7 +33,7 @@ export default function Hero({
 
   return (
     <section
-      className="relative min-h-[100svh] w-full overflow-hidden"
+      className="sticky top-0 z-0 h-[100svh] w-full overflow-hidden"
       style={{ backgroundColor: HERO_BG }}
     >
       {/* Media anchored bottom-right; fades out toward the left/top via a mask. */}
@@ -67,27 +68,23 @@ export default function Hero({
         }
       `}</style>
 
-      {/* Name + headline — bottom-left, white on the black ground */}
-      <div className="relative z-10 flex min-h-[100svh] items-end px-6 pb-16 md:px-16 md:pb-24 lg:px-20">
+      {/* Name + headline — bottom-left, ink on the light ground */}
+      <div className="relative z-10 flex h-full items-end px-6 pb-16 md:px-16 md:pb-24 lg:px-20">
         <div className="max-w-md">
           <h1
             className="text-5xl leading-[1.0] tracking-wide md:text-6xl lg:text-7xl"
-            style={{ fontFamily: "var(--font-cormorant)", fontWeight: 500, color: "#FFFFFF" }}
+            style={{ fontFamily: "var(--font-cormorant)", fontWeight: 500, color: "var(--color-ink)" }}
           >
             DesignzbyZak
           </h1>
           <p
             className="mt-5 max-w-md text-lg"
-            style={{ fontFamily: "var(--font-montserrat)", fontWeight: 300, color: "rgba(255,255,255,0.75)" }}
+            style={{ fontFamily: "var(--font-montserrat)", fontWeight: 300, color: "rgba(26,26,26,0.72)" }}
           >
             {headline || DEFAULT_HEADLINE}
           </p>
         </div>
       </div>
-
-      {/* Sentinel — the Header watches this to keep the nav light over the dark
-          hero, then flip it to ink once you scroll past. */}
-      <div id="hero-sentinel" aria-hidden="true" className="absolute bottom-0 left-0 h-px w-full" />
     </section>
   );
 }

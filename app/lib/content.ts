@@ -6,13 +6,14 @@
 // A single image in a project story — full-width, or paired side by side.
 export type ProjectImage = { src: string; layout: "full" | "pair"; caption?: string };
 
-// The four work categories (also the Work-page filters).
-export type ProjectCategory = "Pattern" | "Lettering & identity" | "Packaging" | "Art";
+// The Work categories (also the Work-page filters). Lettering and Identity are
+// independent; Art lives on the separate Art page, not in the Work filters.
+export type ProjectCategory = "Pattern" | "Lettering" | "Identity" | "Packaging";
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
   "Pattern",
-  "Lettering & identity",
+  "Lettering",
+  "Identity",
   "Packaging",
-  "Art",
 ];
 
 export type Project = {
@@ -34,7 +35,7 @@ export const projects: Project[] = [
   {
     slug: "nafha",
     title: "NAFḤA",
-    category: "Lettering & identity",
+    category: "Identity",
     services: ["Brand identity", "Collaborations"],
     accent: "#9A6B3F", // smoked amber
     concept: true,
@@ -76,7 +77,7 @@ export const projects: Project[] = [
   {
     slug: "mihrab",
     title: "Mihrab",
-    category: "Lettering & identity",
+    category: "Lettering",
     services: ["Collaborations"],
     accent: "#7A4A3A", // terracotta
     cover: "",

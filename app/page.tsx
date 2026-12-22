@@ -4,7 +4,6 @@ import { getHomepage, getHomeServices } from "./lib/data";
 import Hero from "./components/Hero";
 import ProjectCard from "./components/ProjectCard";
 import ServiceTile from "./components/ServiceTile";
-import ImageSlot from "./components/ImageSlot";
 import Reveal from "./components/Reveal";
 
 export const dynamic = "force-dynamic";
@@ -87,38 +86,6 @@ export default async function Home() {
         >
           Discuss a project →
         </Link>
-      </section>
-
-      {/* Live calligraphy strip (image from the chosen live event) */}
-      <section className="mx-auto max-w-[1280px] px-6 py-10 md:px-10 md:py-14">
-        <p className="mb-6 border-t border-ink/15 pt-6 text-xs uppercase tracking-widest text-stone">
-          Live calligraphy
-        </p>
-        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16">
-          <Reveal>
-            <ImageSlot
-              src={h.liveEvent?.cover ?? ""}
-              alt={h.liveEvent?.title ?? ""}
-              ratio="16/9"
-              label="Live calligraphy"
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-          </Reveal>
-          <Reveal delay={80}>
-            <div>
-              <h2 className="font-display text-3xl font-light leading-tight text-ink md:text-4xl">
-                {h.liveHeading}
-              </h2>
-              <p className="mt-4 max-w-md text-stone">{h.liveText}</p>
-              <Link
-                href="/live"
-                className="mt-6 inline-block bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
-              >
-                {h.liveButtonText}
-              </Link>
-            </div>
-          </Reveal>
-        </div>
       </section>
 
       {/* Short studio paragraph */}

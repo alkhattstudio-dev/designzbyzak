@@ -14,6 +14,16 @@ export default async function Footer() {
           </Link>
           <p className="mt-3 text-sm text-stone">{footer.blurb}</p>
           <p className="mt-2 text-sm text-stone">{footer.location}</p>
+          <p className="mt-4 text-sm">
+            <a
+              href="https://alkhattstudio.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink/80 hover:text-ink"
+            >
+              Live calligraphy and artworks → Al Khatt Studio
+            </a>
+          </p>
         </div>
 
         <div className="flex gap-16">

@@ -18,16 +18,9 @@ const DEFAULT_TYPES = [
   "Space / commission",
   "Licensing",
   "Brand identity",
-  "Live calligraphy",
-  "Artwork",
   "Other",
 ];
 const DEFAULT_BUDGETS = ["Under £1k", "£1k – £2.5k", "£2.5k – £5k", "£5k+", "Not set yet"];
-
-// Which option reveals the "event location" field.
-function isLive(option: string) {
-  return option.toLowerCase().includes("live calligraphy");
-}
 
 export default function ContactForm({
   initialProject = "",
@@ -48,12 +41,9 @@ export default function ContactForm({
   const [typeOfWork, setTypeOfWork] = useState<string[]>([]);
   const [deadline, setDeadline] = useState("");
   const [budget, setBudget] = useState("");
-  const [eventLocation, setEventLocation] = useState("");
 
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
-
-  const showEventLocation = typeOfWork.some(isLive);
 
   function toggleType(option: string) {
     setTypeOfWork((prev) =>
@@ -89,7 +79,6 @@ export default function ContactForm({
           typeOfWork,
           deadline,
           budget,
-          eventLocation: showEventLocation ? eventLocation : "",
         }),
       });
       const data = await res.json();
@@ -170,14 +159,6 @@ export default function ContactForm({
           })}
         </div>
       </div>
-
-      {/* Event location — only for live calligraphy */}
-      {showEventLocation && (
-        <div>
-          <label className={label} htmlFor="eventLocation">Event location (for live calligraphy)</label>
-          <input id="eventLocation" className={field} value={eventLocation} onChange={(e) => setEventLocation(e.target.value)} />
-        </div>
-      )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>

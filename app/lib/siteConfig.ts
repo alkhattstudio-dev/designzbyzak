@@ -18,8 +18,6 @@ export const siteConfig = {
 export const navLinks = [
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
-  { href: "/live", label: "Live calligraphy" },
-  { href: "/artworks", label: "Art" },
   { href: "/about", label: "Studio" },
   { href: "/contact", label: "Contact" },
 ];

@@ -126,7 +126,7 @@ export const fallbackHomepage: Homepage = {
   heroVideo: "",
   heroPoster: "",
   positioningLine:
-    "Contemporary Islamic art: pattern and Arabic lettering for interiors, hospitality and brands.",
+    "Arabic calligraphy and Islamic pattern for luxury houses, hotels and homes.",
   subLine: "",
   selectedWork: [],
   liveEvent: null,
@@ -164,7 +164,6 @@ export const SERVICE_OPTIONS: { slug: string; title: string }[] = [
   { slug: "spaces", title: "Spaces" },
   { slug: "licensing-commissions", title: "Licensing & commissions" },
   { slug: "brand-identity", title: "Brand identity" },
-  { slug: "live-calligraphy", title: "Live calligraphy" },
 ];
 
 export const fallbackServices: Service[] = [
@@ -198,14 +197,6 @@ export const fallbackServices: Service[] = [
     blurb: "Arabic and bilingual logotypes and lettering, drawn by hand.",
     image: "",
     order: 4,
-    priorityOnHome: false,
-  },
-  {
-    slug: "live-calligraphy",
-    title: "Live calligraphy",
-    blurb: "Guests’ names written live in Arabic at launches and events.",
-    image: "",
-    order: 5,
     priorityOnHome: false,
   },
 ];
@@ -249,8 +240,6 @@ export const fallbackContactPage: ContactPage = {
     "Space / commission",
     "Licensing",
     "Brand identity",
-    "Live calligraphy",
-    "Artwork",
     "Other",
   ],
   budgetOptions: ["Under £1k", "£1k – £2.5k", "£2.5k – £5k", "£5k+", "Not set yet"],

@@ -330,7 +330,7 @@ export async function getAbout(): Promise<typeof fallbackAbout> {
     const d: Raw = await sanityClient.fetch(
       `*[_type=="about"][0]{
         tagline, studioIntro, valuesLine, founderHeading, founderTextBefore,
-        linkLabel, linkUrl, founderTextAfter, workHeading, workText,
+        linkLabel, linkUrl, founderTextAfter, founderPortrait, workHeading, workText,
         seo{title, description, shareImage}
       }`
     );
@@ -344,6 +344,7 @@ export async function getAbout(): Promise<typeof fallbackAbout> {
       linkLabel: d.linkLabel ?? fallbackAbout.linkLabel,
       linkUrl: d.linkUrl ?? fallbackAbout.linkUrl,
       founderTextAfter: d.founderTextAfter ?? fallbackAbout.founderTextAfter,
+      founderPortrait: imageUrl(d.founderPortrait, 1200) || fallbackAbout.founderPortrait,
       workHeading: d.workHeading ?? fallbackAbout.workHeading,
       workText: d.workText ?? fallbackAbout.workText,
       seo: mapSeo(d, fallbackAbout.seo),

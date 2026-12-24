@@ -479,6 +479,7 @@ From interiors to packaging and campaigns, the studio offers pattern, lettering 
   linkLabel: "Al Khatt Studio",
   linkUrl: "https://alkhattstudio.com",
   founderTextAfter: ", devoted to teaching and preserving the traditional Islamic arts.",
+  founderPortrait: "",
   valuesLine: "Craft, heritage and lasting design — made by hand, built to last.",
   workHeading: "Craft, heritage and lasting design.",
   workText:

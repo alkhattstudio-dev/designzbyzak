@@ -52,7 +52,7 @@ export default async function AboutPage() {
       {/* The founder */}
       <section className="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[1fr_1.4fr]">
-          <ImageSlot ratio="4/5" label="Portrait" className="md:max-w-sm" />
+          <ImageSlot src={about.founderPortrait} ratio="4/5" label="Portrait" className="md:max-w-sm" />
           <div>
             <SectionHeading eyebrow="The founder" title={about.founderHeading} />
             <p className="mt-6 max-w-xl leading-relaxed text-ink/80">

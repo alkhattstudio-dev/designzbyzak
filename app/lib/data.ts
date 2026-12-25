@@ -44,9 +44,13 @@ async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
 }
 
 const PROJECT_FIELDS = `
-  "slug": slug.current, title, category, services, accent, concept,
-  summary, story, order, featured,
-  cover, images[]{image, layout, caption}
+  "slug": slug.current, title, category, projectType, services, accent, concept,
+  client, year, role, whereUsed,
+  summary, brief, story, order, featured,
+  cover,
+  process[]{image, caption},
+  images[]{image, layout, caption},
+  repeatTile, colourways, spec, availableToLicense, ctaLabel
 `;
 
 function mapProject(d: Raw): Project {
@@ -54,19 +58,34 @@ function mapProject(d: Raw): Project {
     slug: d.slug,
     title: d.title,
     category: d.category,
+    projectType: d.projectType === "Collection" || d.projectType === "Spaces" ? d.projectType : "Identity",
     services: Array.isArray(d.services) ? d.services : [],
     accent: d.accent || "#B0884E",
     concept: !!d.concept,
+    client: d.client ?? "",
+    year: d.year ?? "",
+    role: d.role ?? "",
+    whereUsed: d.whereUsed ?? "",
     summary: d.summary ?? "",
+    brief: d.brief ?? "",
     story: d.story ?? "",
     order: typeof d.order === "number" ? d.order : 999,
     featured: !!d.featured,
-    cover: imageUrl(d.cover, 1400),
-    images: (d.images ?? []).map((b: Raw) => ({
-      src: imageUrl(b.image, b.layout === "full" ? 1800 : 1000),
-      layout: b.layout === "pair" ? "pair" : "full",
+    cover: imageUrl(d.cover, 1600),
+    process: (d.process ?? []).map((b: Raw) => ({
+      src: imageUrl(b.image, 1600),
       caption: b.caption ?? undefined,
     })),
+    images: (d.images ?? []).map((b: Raw) => ({
+      src: imageUrl(b.image, b.layout === "full" ? 2560 : 1400),
+      layout: b.layout === "full" ? "full" : "half",
+      caption: b.caption ?? undefined,
+    })),
+    repeatTile: imageUrl(d.repeatTile, 1600),
+    colourways: (d.colourways ?? []).map((c: Raw) => imageUrl(c, 1200)).filter(Boolean),
+    spec: d.spec ?? "",
+    availableToLicense: !!d.availableToLicense,
+    ctaLabel: d.ctaLabel ?? "",
   };
 }
 

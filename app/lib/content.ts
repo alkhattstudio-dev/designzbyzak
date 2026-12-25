@@ -3,8 +3,14 @@
 // changes. Put real images in /public/images and reference like
 // "/images/yaprak-01.jpg". Leave "" to show a dashed placeholder.
 
-// A single image in a project story — full-width, or paired side by side.
-export type ProjectImage = { src: string; layout: "full" | "pair"; caption?: string };
+// A single image in a project gallery — full-width, or half (two side by side).
+export type ProjectImage = { src: string; layout: "full" | "half"; caption?: string };
+
+// A step in the "making" sequence (sketch → tile → colourways).
+export type ProcessStep = { src: string; caption?: string };
+
+// How a project reads on its page (controls which blocks render).
+export type ProjectType = "Collection" | "Spaces" | "Identity";
 
 // The Work categories (also the Work-page filters). Lettering and Identity are
 // independent; Art lives on the separate Art page, not in the Work filters.
@@ -20,13 +26,26 @@ export type Project = {
   slug: string;
   title: string;
   category: ProjectCategory;
+  projectType: ProjectType; // controls which page blocks render
   services: string[]; // service labels this project belongs to (SERVICE_OPTIONS titles)
   accent: string; // hex accent colour for this project's page
   concept?: boolean; // true → show a "Concept" label
+  client: string; // empty for concept work
+  year: string;
+  role: string; // e.g. "Pattern & surface design"
+  whereUsed: string; // e.g. "Counter, wall panels, menus"
   cover: string;
-  summary: string; // one-line, for the Work grid
-  story: string; // one short paragraph on the project page
-  images: ProjectImage[]; // editorial mix of full + pairs
+  summary: string; // one-line outcome, for the Work grid + under the title
+  brief: string; // 2–3 lines: the problem / the idea
+  story: string; // legacy paragraph (older projects)
+  process: ProcessStep[]; // the making — sketch → tile → colourways
+  images: ProjectImage[]; // where it's used — editorial mix of full + half
+  // Collection-only
+  repeatTile: string; // the flat repeat
+  colourways: string[]; // same pattern in 2–3 palettes
+  spec: string; // e.g. "53 cm half-drop · 2 colourways"
+  availableToLicense?: boolean;
+  ctaLabel: string; // e.g. "Commission this" / "License this collection"
   order: number; // manual order (lower = first)
   featured?: boolean; // show on the home selected-work grid
 };
@@ -41,15 +60,26 @@ export const projects: Project[] = [
     concept: true,
     cover: "",
     summary: "Bilingual identity for a London house of pure perfume oils.",
+    projectType: "Identity",
+    client: "",
+    year: "",
+    role: "Brand identity & bespoke lettering",
+    whereUsed: "",
+    brief: "",
+    process: [],
+    repeatTile: "",
+    colourways: [],
+    spec: "",
+    ctaLabel: "Enquire",
     story:
       "A London house of pure perfume oils, blending oud, amber and musk the old way — in oil and without alcohol — for people who want the depth of Arabian perfumery without the noise. The identity is built on a hand-drawn Arabic نَفْحَة, the ḥā held at its centre like the curve of a breath, with a letter-born pattern that drifts and interlocks like a trail of scent.",
     images: [
       { src: "", layout: "full", caption: "Bilingual wordmark lockup" },
-      { src: "", layout: "pair" },
-      { src: "", layout: "pair" },
+      { src: "", layout: "half" },
+      { src: "", layout: "half" },
       { src: "", layout: "full", caption: "Pattern from the letters" },
-      { src: "", layout: "pair" },
-      { src: "", layout: "pair" },
+      { src: "", layout: "half" },
+      { src: "", layout: "half" },
       { src: "", layout: "full", caption: "Flacon label & gift box" },
     ],
     order: 1,
@@ -63,12 +93,24 @@ export const projects: Project[] = [
     accent: "#6B7A5A", // leaf green
     cover: "",
     summary: "A self-initiated surface-pattern system drawn from Ottoman motif.",
+    projectType: "Collection",
+    client: "",
+    year: "",
+    role: "Pattern & surface design",
+    whereUsed: "",
+    brief: "",
+    process: [],
+    repeatTile: "",
+    colourways: [],
+    spec: "",
+    availableToLicense: true,
+    ctaLabel: "License this collection",
     story:
       "Yaprak (“leaf”) takes the rhythm of classical illumination and rebuilds it as a modern, repeatable system for ceramics, textiles and print — the showcase piece for the studio.",
     images: [
       { src: "", layout: "full", caption: "The core repeat" },
-      { src: "", layout: "pair" },
-      { src: "", layout: "pair" },
+      { src: "", layout: "half" },
+      { src: "", layout: "half" },
       { src: "", layout: "full", caption: "Applied to ceramic" },
     ],
     order: 2,
@@ -82,12 +124,23 @@ export const projects: Project[] = [
     accent: "#7A4A3A", // terracotta
     cover: "",
     summary: "A campaign built around original Arabic lettering.",
+    projectType: "Identity",
+    client: "",
+    year: "",
+    role: "Lettering & art direction",
+    whereUsed: "",
+    brief: "",
+    process: [],
+    repeatTile: "",
+    colourways: [],
+    spec: "",
+    ctaLabel: "Enquire",
     story:
       "A seasonal brand campaign led by hand-drawn Arabic lettering, with a restrained editorial system around it so the letterforms always lead — across poster, social and large-format.",
     images: [
       { src: "", layout: "full", caption: "Key visual" },
-      { src: "", layout: "pair" },
-      { src: "", layout: "pair" },
+      { src: "", layout: "half" },
+      { src: "", layout: "half" },
     ],
     order: 3,
     featured: true,

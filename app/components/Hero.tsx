@@ -78,7 +78,7 @@ export default function Hero({
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
           className="max-w-4xl"
         >
-          <h1 className="font-display text-6xl font-normal leading-[1.03] text-paper md:text-7xl">
+          <h1 className="font-display text-4xl font-normal leading-[1.08] text-paper sm:text-5xl md:text-6xl">
             {headline || DEFAULT_HEADLINE}
           </h1>
           {subLine && (

@@ -5,11 +5,14 @@
 @theme inline {
   --color-ink: #1A1A1A;      /* near-black primary text */
   --color-paper: #F6F3EC;    /* flat ivory ground (tezhip paper), no texture */
+  --color-stone-bg: #ECE7DC; /* warmer ivory — alternate section ground for rhythm */
   --color-stone: #8C8375;    /* secondary text, hairlines, labels */
   --color-gold: #B0884E;     /* tezhip gold — fine accent, rules, hovers */
-  --color-lapis: #1E3A5F;    /* signature jewel accent — CTAs, bands, marks */
+  --color-lapis: #13263B;    /* PRIMARY jewel — footer, enquire band, marks */
+  --color-oxblood: #4A1420;  /* secondary jewel — alt deep band */
+  --color-emerald: #1E3D30;  /* jewel — occasional deep band */
 
-  --font-display: var(--font-gilda);       /* Gilda Display — all headings */
+  --font-display: var(--font-prata);       /* Prata — all headings */
   --font-wordmark: var(--font-jost);       /* Jost — wordmark / logo only */
   --font-sans: var(--font-montserrat);     /* Montserrat — body + labels */
 }

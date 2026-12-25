@@ -6,27 +6,27 @@ export default async function Footer() {
   const footer = await getFooter();
 
   return (
-    <footer className="border-t border-ink/12 bg-paper px-[clamp(24px,4vw,64px)] py-16">
+    <footer className="bg-lapis px-[clamp(24px,4vw,64px)] py-20 text-paper">
       <div className="mx-auto flex max-w-[1600px] flex-col gap-12 md:flex-row md:justify-between">
         <div className="max-w-sm">
           <Link
             href="/"
-            className="text-lg uppercase text-ink"
+            className="text-lg uppercase text-paper"
             style={{ fontFamily: "var(--font-wordmark)", fontWeight: 400, letterSpacing: "0.26em" }}
           >
             {siteConfig.wordmark}
           </Link>
-          <p className="mt-3 text-sm text-stone">{footer.blurb}</p>
-          <p className="mt-2 text-sm text-stone">{footer.location}</p>
+          <p className="mt-3 text-sm text-paper/65">{footer.blurb}</p>
+          <p className="mt-2 text-sm text-paper/65">{footer.location}</p>
         </div>
 
         <div className="flex gap-16">
           <div>
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-stone">Menu</p>
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-gold">Menu</p>
             <ul className="space-y-2 text-sm">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-ink/80 hover:text-ink">
+                  <Link href={link.href} className="text-paper/80 hover:text-paper">
                     {link.label}
                   </Link>
                 </li>
@@ -34,10 +34,10 @@ export default async function Footer() {
             </ul>
           </div>
           <div>
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-stone">Contact</p>
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-gold">Contact</p>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href={`mailto:${footer.email}`} className="text-ink/80 hover:text-ink">
+                <a href={`mailto:${footer.email}`} className="text-paper/80 hover:text-paper">
                   {footer.email}
                 </a>
               </li>
@@ -47,7 +47,7 @@ export default async function Footer() {
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-ink/80 hover:text-ink"
+                    className="text-paper/80 hover:text-paper"
                   >
                     {s.label}
                   </a>
@@ -58,15 +58,15 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-14 flex max-w-[1600px] flex-col gap-3 border-t border-ink/12 pt-6 text-sm text-stone sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto mt-14 flex max-w-[1600px] flex-col gap-3 border-t border-paper/15 pt-6 text-sm text-paper/60 sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {new Date().getFullYear()} {footer.copyrightName}. All rights reserved.
         </p>
         <div className="flex items-center gap-6">
-          <Link href="/privacy" className="hover:text-ink">
+          <Link href="/privacy" className="hover:text-paper">
             Privacy
           </Link>
-          <a href="#top" className="hover:text-ink">
+          <a href="#top" className="hover:text-paper">
             Back to top ↑
           </a>
         </div>

@@ -77,7 +77,7 @@ export default async function AboutPage() {
             <p className="mt-6 max-w-xl leading-relaxed text-ink/80">{about.workText}</p>
             <Link
               href="/contact"
-              className="mt-8 inline-block bg-ink px-8 py-4 text-sm uppercase tracking-[0.14em] text-paper transition hover:bg-gold"
+              className="mt-8 inline-block bg-lapis px-8 py-4 text-sm uppercase tracking-[0.14em] text-paper transition hover:bg-ink"
             >
               Start a project →
             </Link>

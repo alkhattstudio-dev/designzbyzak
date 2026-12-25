@@ -69,10 +69,10 @@ export default function WorkGrid({
           </button>
         </div>
       ) : (
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-2 gap-5 md:grid-cols-4">
           {filtered.map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 3) * 80}>
-              <ProjectCard project={p} index={i} />
+            <Reveal key={p.slug} delay={(i % 4) * 80}>
+              <ProjectCard project={p} />
             </Reveal>
           ))}
         </div>

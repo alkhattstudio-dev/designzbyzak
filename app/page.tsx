@@ -3,10 +3,8 @@ import type { Metadata } from "next";
 import { getHomepage, getHomeServices, getPatternCollections } from "./lib/data";
 import Hero from "./components/Hero";
 import ProjectCard from "./components/ProjectCard";
-import CollectionTile from "./components/CollectionTile";
 import ServiceTile from "./components/ServiceTile";
-import ImageSlot from "./components/ImageSlot";
-import ImageReveal from "./components/ImageReveal";
+import FeatureSplit from "./components/FeatureSplit";
 import Reveal from "./components/Reveal";
 
 export const dynamic = "force-dynamic";
@@ -65,10 +63,10 @@ export default async function Home() {
             View all work →
           </Link>
         </div>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
           {selected.map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 2) * 80}>
-              <ProjectCard project={p} index={i} />
+            <Reveal key={p.slug} delay={(i % 4) * 80}>
+              <ProjectCard project={p} />
             </Reveal>
           ))}
         </div>
@@ -88,44 +86,31 @@ export default async function Home() {
               All collections →
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {collections.slice(0, 4).map((p) => (
-              <CollectionTile key={p.slug} project={p} />
+          <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+            {collections.slice(0, 4).map((p, i) => (
+              <Reveal key={p.slug} delay={(i % 4) * 80}>
+                <ProjectCard project={p} />
+              </Reveal>
             ))}
           </div>
         </section>
       )}
 
-      {/* 5 — Craft / heritage teaser */}
-      <section className="relative">
-        <ImageReveal className="h-[70vh] min-h-[420px] w-full md:h-[80vh]">
-          <ImageSlot
-            src={craftImage}
-            alt="The studio's craft"
-            ratio="16/9"
-            label="The craft"
-            sizes="100vw"
-            className="h-full"
-          />
-        </ImageReveal>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/10 to-transparent" />
-        <div className="absolute inset-0 flex items-end">
-          <div className="mx-auto w-full max-w-[1600px] px-[clamp(24px,4vw,64px)] pb-16 md:pb-24">
-            <Reveal>
-              <p className="max-w-2xl font-display text-3xl font-light leading-[1.15] text-paper md:text-4xl">
-                A single dot — the nuqta — sets the proportion of every letter. The hand keeps the
-                tradition; the eye makes it contemporary.
-              </p>
-              <Link
-                href="/about"
-                className="link-underline mt-6 inline-block text-xs uppercase tracking-[0.14em] text-paper"
-              >
-                The studio →
-              </Link>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      {/* 5 — Craft / heritage teaser (50/50 feature block) */}
+      <FeatureSplit
+        eyebrow="The craft"
+        title="Tradition, made contemporary"
+        linkHref="/about"
+        linkLabel="The studio"
+        image={craftImage}
+        imageAlt="The studio's craft"
+        flip
+      >
+        <p>
+          A single dot — the nuqta — sets the proportion of every letter. The hand keeps the
+          tradition; the eye makes it contemporary.
+        </p>
+      </FeatureSplit>
 
       {/* 6 — Services (slim) */}
       <section className="mx-auto max-w-[1600px] px-[clamp(24px,4vw,64px)] py-32 md:py-48">

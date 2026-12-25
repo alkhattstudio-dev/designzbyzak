@@ -17,6 +17,7 @@ export const siteConfig = {
 // Primary navigation — used by Header and Footer.
 export const navLinks = [
   { href: "/work", label: "Work" },
+  { href: "/collections", label: "Collections" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "Studio" },
   { href: "/contact", label: "Contact" },

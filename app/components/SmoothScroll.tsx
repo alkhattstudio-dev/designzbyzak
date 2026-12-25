@@ -9,7 +9,8 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const lenis = new Lenis({ lerp: 0.1 });
+    // lerp 0.08 → long, momentum glide (the single biggest "premium" cue).
+    const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
     let raf = 0;
     const loop = (time: number) => {
       lenis.raf(time);

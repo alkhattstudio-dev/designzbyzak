@@ -105,6 +105,14 @@ export async function getFeaturedProjects(): Promise<Project[]> {
   return all.filter((p) => p.featured);
 }
 
+// Pattern collections — projects set to the Collection type, falling back to
+// Pattern-category work until projectType is filled in Sanity.
+export async function getPatternCollections(): Promise<Project[]> {
+  const all = await getAllProjects();
+  const byType = all.filter((p) => p.projectType === "Collection");
+  return byType.length ? byType : all.filter((p) => p.category === "Pattern");
+}
+
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
   const fb = fallbackProjects.find((p) => p.slug === slug) ?? null;
   return safe(async () => {

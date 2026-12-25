@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getServices } from "../lib/data";
 import ServiceTile from "../components/ServiceTile";
 import Reveal from "../components/Reveal";
+import PageHeader from "../components/PageHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -15,17 +16,13 @@ export const metadata: Metadata = {
 export default async function ServicesPage() {
   const services = await getServices();
   return (
-    <section className="mx-auto max-w-[1280px] px-6 pb-28 pt-36 md:px-10 md:pb-36 md:pt-48">
-      <p className="text-xs uppercase tracking-widest text-stone">Services</p>
-      <h1 className="mt-3 max-w-3xl font-display text-5xl font-light leading-[1.05] text-ink md:text-6xl">
-        Ways to work with the studio
-      </h1>
-      <p className="mt-4 max-w-xl text-stone">
-        From a single installation to a full identity — hand-led work for brands and spaces that
-        value craft. Choose a service to see the work behind it.
-      </p>
-
-      <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+    <section className="pb-28 md:pb-36">
+      <PageHeader
+        eyebrow="Services"
+        title="Ways to work with the studio"
+        intro="From a single installation to a full identity — hand-led work for brands and spaces that value craft. Choose a service to see the work behind it."
+      />
+      <div className="mx-auto mt-14 grid max-w-[1280px] grid-cols-1 gap-x-8 gap-y-14 px-6 sm:grid-cols-2 md:px-10 lg:grid-cols-3">
         {services.map((s, i) => (
           <Reveal key={s.slug} delay={(i % 3) * 80}>
             <ServiceTile
@@ -40,13 +37,13 @@ export default async function ServicesPage() {
       </div>
 
       {/* One CTA at the end */}
-      <div className="mt-20 flex flex-col items-start gap-6 border-t border-ink/15 pt-12 md:flex-row md:items-end md:justify-between">
-        <p className="max-w-xl font-display text-2xl font-light leading-snug text-ink md:text-3xl">
+      <div className="mx-auto mt-20 flex max-w-[1280px] flex-col items-start gap-6 border-t border-ink/15 px-6 pt-12 md:flex-row md:items-end md:justify-between md:px-10">
+        <p className="max-w-xl font-display text-2xl font-normal leading-snug text-ink md:text-3xl">
           Have something in mind for your brand?
         </p>
         <Link
           href="/contact"
-          className="shrink-0 bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
+          className="shrink-0 bg-lapis px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-ink"
         >
           Discuss a project →
         </Link>

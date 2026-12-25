@@ -1,13 +1,20 @@
-// Editorial pairing: Cormorant Garamond (Light) for headlines, Montserrat for
-// body + labels. Loaded from Google Fonts (visually identical to the Typekit
-// kit, with no external kit dependency).
-import { Cormorant_Garamond, Montserrat } from "next/font/google";
+// Type system:
+//   Gilda Display (400) → headings & titles only (display face, never body)
+//   Jost (400, 500)     → the wordmark / logo only
+//   Montserrat (300–500)→ body, nav, labels, captions, buttons
+import { Gilda_Display, Jost, Montserrat } from "next/font/google";
 
-export const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+export const gilda = Gilda_Display({
+  variable: "--font-gilda",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
+  weight: ["400"],
+  display: "swap",
+});
+
+export const jost = Jost({
+  variable: "--font-jost",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 

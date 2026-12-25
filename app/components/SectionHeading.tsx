@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 
 // Single source of truth for section headings so type sizes never drift.
-// eyebrow = small gold label; title = H2 (Cormorant 500, text-3xl md:text-4xl).
+// eyebrow = small gold label; title = H2 (Gilda Display 400, text-3xl md:text-4xl).
 // (`light` is accepted for backward compatibility but no longer needed — the
 // whole site is light.)
 export default function SectionHeading({
@@ -23,7 +23,7 @@ export default function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2 className="font-display text-3xl font-medium leading-[1.1] text-ink md:text-4xl">
+      <h2 className="font-display text-3xl font-normal leading-[1.1] text-ink md:text-4xl">
         {title}
       </h2>
       {children && <div className="mt-4 max-w-xl text-lg text-stone">{children}</div>}

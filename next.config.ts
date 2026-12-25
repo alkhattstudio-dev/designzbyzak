@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // Modern formats first — smaller files, one consistent grade.
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       // Sanity's image CDN — where uploaded images are served from.
       { protocol: "https", hostname: "cdn.sanity.io" },

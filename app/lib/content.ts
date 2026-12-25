@@ -178,9 +178,8 @@ export const fallbackHomepage: Homepage = {
   heroAlt: "Typography piece by DesignzbyZak",
   heroVideo: "",
   heroPoster: "",
-  positioningLine:
-    "Arabic calligraphy and Islamic pattern for luxury houses, hotels and homes.",
-  subLine: "",
+  positioningLine: "Contemporary Islamic art.",
+  subLine: "Arabic typography and surface pattern for luxury brands and interiors.",
   selectedWork: [],
   liveEvent: null,
   liveHeading: "A hand at the table, in the moment.",

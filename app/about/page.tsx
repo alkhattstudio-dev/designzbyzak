@@ -4,6 +4,7 @@ import { getAbout } from "../lib/data";
 import SectionHeading from "../components/SectionHeading";
 import ImageSlot from "../components/ImageSlot";
 import Reveal from "../components/Reveal";
+import PageHeader from "../components/PageHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -27,23 +28,20 @@ export default async function AboutPage() {
   return (
     <>
       {/* Studio intro */}
-      <section className="mx-auto max-w-[1280px] px-6 pb-16 pt-36 md:px-10 md:pb-24 md:pt-48">
-        <SectionHeading eyebrow="designzbyzak" title={about.tagline} />
-        <div className="mt-8 max-w-2xl space-y-5">
+      <PageHeader eyebrow="The studio" title={about.tagline} />
+      <section className="mx-auto max-w-[1280px] px-6 pb-16 pt-12 md:px-10 md:pb-24">
+        <div className="max-w-2xl space-y-5">
           {paragraphs.map((p, i) => (
             <p key={i} className={`leading-relaxed text-ink/80 ${i === 0 ? "text-lg" : ""}`}>
               {p}
             </p>
           ))}
-          <Link
-            href="/services"
-            className="inline-block text-sm text-ink underline decoration-gold decoration-2 underline-offset-4"
-          >
+          <Link href="/services" className="link-underline inline-block text-sm uppercase tracking-widest text-ink">
             Explore our services →
           </Link>
         </div>
         {about.valuesLine && (
-          <p className="mt-12 max-w-2xl font-display text-2xl font-light italic leading-snug text-ink md:text-3xl">
+          <p className="mt-12 max-w-2xl font-display text-2xl font-normal leading-snug text-ink md:text-3xl">
             {about.valuesLine}
           </p>
         )}

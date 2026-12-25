@@ -38,7 +38,11 @@ export default function Header() {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${bg} ${hairline} ${textColor}`}>
       <nav className="mx-auto flex max-w-[1280px] items-center justify-between px-6 py-5 md:px-10">
-        <Link href="/" className="font-display text-xl tracking-wide">
+        <Link
+          href="/"
+          className="text-base uppercase"
+          style={{ fontFamily: "var(--font-wordmark)", fontWeight: 400, letterSpacing: "0.26em" }}
+        >
           {siteConfig.wordmark}
         </Link>
 

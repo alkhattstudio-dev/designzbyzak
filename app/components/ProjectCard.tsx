@@ -8,13 +8,13 @@ export default function ProjectCard({ project, index }: { project: Project; inde
   return (
     <Link href={`/work/${project.slug}`} className="group block">
       <div className="overflow-hidden">
-        <div className="transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+        <div className="transition-transform duration-[600ms] ease-out group-hover:scale-[1.04]">
           <ImageSlot
             src={project.cover}
             alt={project.title}
             ratio="4/5"
             label={project.title}
-            sizes="(max-width: 768px) 100vw, 33vw"
+            sizes="(max-width: 768px) 100vw, 44vw"
           />
         </div>
       </div>
@@ -26,7 +26,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           <span style={{ color: project.accent }}>Concept</span>
         )}
       </div>
-      <h3 className="mt-2 font-display text-2xl font-light text-ink transition-colors group-hover:text-gold">
+      <h3 className="mt-2 font-display text-2xl font-light text-ink transition-transform duration-[600ms] ease-out group-hover:translate-x-1 group-hover:text-lapis">
         {project.title}
       </h3>
       <p className="mt-1 text-sm text-stone">{project.summary}</p>

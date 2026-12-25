@@ -12,7 +12,7 @@
   --color-oxblood: #4A1420;  /* secondary jewel — alt deep band */
   --color-emerald: #1E3D30;  /* jewel — occasional deep band */
 
-  --font-display: var(--font-prata);       /* Prata — all headings */
+  --font-display: var(--font-gilda);       /* Gilda Display — all headings */
   --font-wordmark: var(--font-jost);       /* Jost — wordmark / logo only */
   --font-sans: var(--font-montserrat);     /* Montserrat — body + labels */
 }

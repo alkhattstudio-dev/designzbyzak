@@ -1,12 +1,11 @@
 // Type system:
-//   Prata (400)        → headings & titles only (high-contrast display serif,
-//                        closest free match to House of Hackney's "Winsel")
+//   Gilda Display (400) → headings & titles only (elegant display serif)
 //   Jost (400, 500)    → the wordmark / logo only
 //   Montserrat (300–500)→ body, nav, labels, captions, buttons
-import { Prata, Jost, Montserrat } from "next/font/google";
+import { Gilda_Display, Jost, Montserrat } from "next/font/google";
 
-export const prata = Prata({
-  variable: "--font-prata",
+export const gilda = Gilda_Display({
+  variable: "--font-gilda",
   subsets: ["latin"],
   weight: ["400"],
   display: "swap",

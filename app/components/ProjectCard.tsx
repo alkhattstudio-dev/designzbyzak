@@ -4,7 +4,7 @@ import ImageSlot from "./ImageSlot";
 
 // The one card used everywhere work/collections appear (home, Work, Collections).
 // House of Hackney style: a portrait 3:4 image, then a small centred label —
-// tiny category above, the name in Prata beneath. Minimal; no index, summary or
+// tiny category above, the name in Gilda beneath. Minimal; no index, summary or
 // buttons. Hover gently zooms the image. The grid reads as one calm gallery —
 // per-project accent only comes alive inside the project page, not here.
 export default function ProjectCard({ project }: { project: Project; index?: number }) {

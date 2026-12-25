@@ -22,7 +22,7 @@ export default async function ServicesPage() {
         title="Ways to work with the studio"
         intro="From a single installation to a full identity — hand-led work for brands and spaces that value craft. Choose a service to see the work behind it."
       />
-      <div className="mx-auto mt-14 grid max-w-[1280px] grid-cols-1 gap-x-8 gap-y-14 px-6 sm:grid-cols-2 md:px-10 lg:grid-cols-3">
+      <div className="mx-auto mt-14 grid max-w-[1600px] grid-cols-1 gap-x-8 gap-y-12 px-[clamp(24px,4vw,64px)] sm:grid-cols-2 lg:grid-cols-3">
         {services.map((s, i) => (
           <Reveal key={s.slug} delay={(i % 3) * 80}>
             <ServiceTile
@@ -37,13 +37,13 @@ export default async function ServicesPage() {
       </div>
 
       {/* One CTA at the end */}
-      <div className="mx-auto mt-20 flex max-w-[1280px] flex-col items-start gap-6 border-t border-ink/15 px-6 pt-12 md:flex-row md:items-end md:justify-between md:px-10">
+      <div className="mx-auto mt-20 flex max-w-[1600px] flex-col items-start gap-6 border-t border-ink/12 px-[clamp(24px,4vw,64px)] pt-12 md:flex-row md:items-end md:justify-between">
         <p className="max-w-xl font-display text-2xl font-normal leading-snug text-ink md:text-3xl">
           Have something in mind for your brand?
         </p>
         <Link
           href="/contact"
-          className="shrink-0 bg-lapis px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-ink"
+          className="shrink-0 bg-lapis px-8 py-4 text-sm uppercase tracking-[0.14em] text-paper transition hover:bg-ink"
         >
           Discuss a project →
         </Link>

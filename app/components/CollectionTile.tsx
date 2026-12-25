@@ -13,16 +13,16 @@ export default function CollectionTile({ project }: { project: Project }) {
           <ImageSlot
             src={project.cover}
             alt={project.title}
-            ratio="3/2"
+            ratio="4/5"
             label={project.title}
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes="(max-width: 768px) 100vw, 44vw"
           />
         </div>
       </ImageReveal>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
-        <h3 className="font-display text-3xl font-light text-paper md:text-4xl">{project.title}</h3>
-        <span className="text-xs uppercase tracking-widest text-paper/80">View →</span>
+        <h3 className="font-display text-2xl font-normal text-paper md:text-3xl">{project.title}</h3>
+        <span className="text-xs uppercase tracking-[0.14em] text-paper/80">View →</span>
       </div>
     </Link>
   );

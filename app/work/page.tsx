@@ -35,7 +35,7 @@ export default async function WorkPage({
   return (
     <>
       <PageHeader eyebrow={page.eyebrow} title={page.heading} intro={page.intro} />
-      <div className="mx-auto max-w-[1280px] px-6 pb-28 pt-12 md:px-10 md:pb-36">
+      <div className="mx-auto max-w-[1600px] px-[clamp(24px,4vw,64px)] pb-28 pt-12 md:pb-36">
         <WorkGrid key={serviceLabel || "all"} projects={projects} serviceLabel={serviceLabel} />
       </div>
     </>

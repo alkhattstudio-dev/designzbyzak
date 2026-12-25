@@ -24,7 +24,7 @@ export default async function CollectionsPage() {
         intro="Surface-pattern collections built on the classical Islamic arts — available to license or to commission, each shown across its applications and colourways."
       />
 
-      <div className="mx-auto max-w-[1280px] px-6 md:px-10">
+      <div className="mx-auto max-w-[1600px] px-[clamp(24px,4vw,64px)]">
         {collections.length === 0 ? (
           <p className="mt-16 text-stone">Collections are on their way.</p>
         ) : (
@@ -37,8 +37,8 @@ export default async function CollectionsPage() {
           </div>
         )}
 
-        <div className="mt-24 border-t border-ink/15 pt-10">
-          <Link href="/contact?type=license" className="link-underline text-sm uppercase tracking-widest text-ink">
+        <div className="mt-24 border-t border-ink/12 pt-10">
+          <Link href="/contact?type=license" className="link-underline text-sm uppercase tracking-[0.14em] text-ink">
             Enquire about licensing →
           </Link>
         </div>

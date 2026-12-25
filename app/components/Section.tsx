@@ -17,7 +17,7 @@ export default function Section({
   as?: "section" | "div";
 }) {
   const bg = tone === "lapis" ? "bg-lapis text-paper" : tone === "paper" ? "bg-paper" : "";
-  const inner = container ? "mx-auto max-w-[1280px] px-6 md:px-10" : "";
+  const inner = container ? "mx-auto max-w-[1600px] px-[clamp(24px,4vw,64px)]" : "";
   return (
     <Tag className={`py-28 md:py-40 ${bg} ${className}`}>
       <div className={inner}>{children}</div>

@@ -28,12 +28,12 @@ export default function ArtTabs({
 
   return (
     <div>
-      <div className="flex flex-wrap gap-x-8 gap-y-2 border-y border-ink/15 py-4">
+      <div className="flex flex-wrap gap-x-8 gap-y-2 border-y border-ink/12 py-4">
         {TABS.map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`text-xs uppercase tracking-widest transition ${
+            className={`text-xs uppercase tracking-[0.14em] transition ${
               tab === t ? "text-ink" : "text-stone hover:text-ink"
             }`}
           >
@@ -56,7 +56,7 @@ export default function ArtTabs({
                   {c.title}
                   {c.arabicTitle ? <span className="ml-2 text-stone">{c.arabicTitle}</span> : null}
                 </h3>
-                <p className="mt-1 text-xs uppercase tracking-widest text-stone">Collection</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.14em] text-stone">Collection</p>
               </Link>
             </Reveal>
           ))}

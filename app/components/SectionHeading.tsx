@@ -19,11 +19,11 @@ export default function SectionHeading({
   return (
     <div className={className}>
       {eyebrow && (
-        <p className="mb-3 font-sans text-xs font-medium uppercase tracking-widest text-gold">
+        <p className="mb-3 font-sans text-xs font-medium uppercase tracking-[0.14em] text-gold">
           {eyebrow}
         </p>
       )}
-      <h2 className="font-display text-3xl font-normal leading-[1.1] text-ink md:text-4xl">
+      <h2 className="font-display text-4xl font-normal leading-[1.05] text-ink">
         {title}
       </h2>
       {children && <div className="mt-4 max-w-xl text-lg text-stone">{children}</div>}

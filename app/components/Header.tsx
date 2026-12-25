@@ -37,7 +37,7 @@ export default function Header() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${bg} ${hairline} ${textColor}`}>
-      <nav className="mx-auto flex max-w-[1280px] items-center justify-between px-6 py-5 md:px-10">
+      <nav className="mx-auto flex max-w-[1600px] items-center justify-between px-[clamp(24px,4vw,64px)] py-5">
         <Link
           href="/"
           className="text-base uppercase"
@@ -68,7 +68,7 @@ export default function Header() {
 
       {/* Mobile menu — always ink-on-paper (the site is light) */}
       {open && (
-        <div className="flex flex-col gap-5 bg-paper px-6 pb-8 pt-4 text-ink md:hidden">
+        <div className="flex flex-col gap-5 bg-paper px-[clamp(24px,4vw,64px)] pb-8 pt-4 text-ink md:hidden">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="text-lg">
               {link.label}

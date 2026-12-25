@@ -41,7 +41,7 @@ export default function FeatureProject({
       {/* Text */}
       <div className={`md:col-span-4 ${flip ? "md:order-1 md:col-start-1 md:row-start-1" : "md:order-2"}`}>
         <Reveal>
-          <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-stone">
+          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.14em] text-stone">
             <span>{n}</span>
             <span className="h-px w-6 bg-stone/50" />
             <span>{project.category}</span>
@@ -58,7 +58,7 @@ export default function FeatureProject({
           )}
           <Link
             href={`/work/${project.slug}`}
-            className="link-underline mt-6 inline-block text-xs uppercase tracking-widest text-ink"
+            className="link-underline mt-6 inline-block text-xs uppercase tracking-[0.14em] text-ink"
           >
             View project →
           </Link>

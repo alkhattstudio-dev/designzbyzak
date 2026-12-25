@@ -6,8 +6,8 @@ export default async function Footer() {
   const footer = await getFooter();
 
   return (
-    <footer className="border-t border-ink/15 bg-paper px-6 py-16 md:px-10">
-      <div className="mx-auto flex max-w-[1280px] flex-col gap-12 md:flex-row md:justify-between">
+    <footer className="border-t border-ink/12 bg-paper px-[clamp(24px,4vw,64px)] py-16">
+      <div className="mx-auto flex max-w-[1600px] flex-col gap-12 md:flex-row md:justify-between">
         <div className="max-w-sm">
           <Link
             href="/"
@@ -32,7 +32,7 @@ export default async function Footer() {
 
         <div className="flex gap-16">
           <div>
-            <p className="mb-3 text-xs font-medium uppercase tracking-widest text-stone">Menu</p>
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-stone">Menu</p>
             <ul className="space-y-2 text-sm">
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -44,7 +44,7 @@ export default async function Footer() {
             </ul>
           </div>
           <div>
-            <p className="mb-3 text-xs font-medium uppercase tracking-widest text-stone">Contact</p>
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-stone">Contact</p>
             <ul className="space-y-2 text-sm">
               <li>
                 <a href={`mailto:${footer.email}`} className="text-ink/80 hover:text-ink">
@@ -68,7 +68,7 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-14 flex max-w-[1280px] flex-col gap-3 border-t border-ink/15 pt-6 text-sm text-stone sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto mt-14 flex max-w-[1600px] flex-col gap-3 border-t border-ink/12 pt-6 text-sm text-stone sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {new Date().getFullYear()} {footer.copyrightName}. All rights reserved.
         </p>

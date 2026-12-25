@@ -30,7 +30,7 @@ export default function ServiceTile({
         </div>
       </div>
       {number && (
-        <div className="mt-4 flex items-center gap-x-3 text-xs uppercase tracking-widest text-stone">
+        <div className="mt-4 flex items-center gap-x-3 text-xs uppercase tracking-[0.14em] text-stone">
           <span>{number}</span>
           <span className="h-px w-4 bg-stone/50" />
         </div>

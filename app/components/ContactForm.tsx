@@ -94,11 +94,11 @@ export default function ContactForm({
 
   const field =
     "w-full border border-ink/20 bg-transparent px-4 py-3 text-ink placeholder:text-stone focus:border-ink focus:outline-none";
-  const label = "mb-2 block text-xs font-medium uppercase tracking-widest text-stone";
+  const label = "mb-2 block text-xs font-medium uppercase tracking-[0.14em] text-stone";
 
   if (status === "success") {
     return (
-      <div className="border border-ink/15 p-10 text-center">
+      <div className="border border-ink/12 p-10 text-center">
         <p className="font-display text-3xl text-ink">{successHeading}</p>
         <p className="mt-3 text-stone">{successMessage}</p>
       </div>
@@ -181,7 +181,7 @@ export default function ContactForm({
       <button
         type="submit"
         disabled={status === "sending"}
-        className="bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold disabled:opacity-50"
+        className="bg-ink px-8 py-4 text-sm uppercase tracking-[0.14em] text-paper transition hover:bg-gold disabled:opacity-50"
       >
         {status === "sending" ? "Sending…" : "Send enquiry"}
       </button>

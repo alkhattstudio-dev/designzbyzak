@@ -38,7 +38,7 @@ export default function ImageSlot({
       ) : (
         <div className="flex h-full w-full items-center justify-center gap-2 border border-dashed border-ink/20 text-stone">
           <span className="h-2 w-2 rotate-45 bg-gold" />
-          <span className="text-[11px] uppercase tracking-widest">{label}</span>
+          <span className="text-[11px] uppercase tracking-[0.14em]">{label}</span>
         </div>
       )}
     </div>

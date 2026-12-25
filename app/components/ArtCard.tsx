@@ -21,7 +21,7 @@ export default function ArtCard({ artwork }: { artwork: Artwork }) {
         {artwork.title}
       </h3>
       {artwork.availability && (
-        <p className="mt-1 text-xs uppercase tracking-widest text-stone">{artwork.availability}</p>
+        <p className="mt-1 text-xs uppercase tracking-[0.14em] text-stone">{artwork.availability}</p>
       )}
     </Link>
   );

@@ -29,7 +29,7 @@ export default async function ContactPage({
   const instagram = footer.socials.find((s) => s.label.toLowerCase().includes("instagram"));
 
   return (
-    <section className="mx-auto max-w-[1280px] px-6 pb-24 pt-36 md:px-10 md:pb-32 md:pt-48">
+    <section className="mx-auto max-w-[1600px] px-[clamp(24px,4vw,64px)] pb-24 pt-36 md:pb-32 md:pt-48">
       <div className="grid grid-cols-1 gap-12 md:grid-cols-[1fr_1.3fr]">
         <div>
           <SectionHeading eyebrow={page.eyebrow} title={page.heading} className="mb-6" />
@@ -37,7 +37,7 @@ export default async function ContactPage({
 
           <div className="mt-8 space-y-4 text-sm">
             <div>
-              <p className="text-xs font-medium uppercase tracking-widest text-stone">Email</p>
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-stone">Email</p>
               <a
                 href={`mailto:${footer.email}`}
                 className="mt-1 inline-block text-ink underline decoration-gold decoration-2 underline-offset-4"
@@ -47,7 +47,7 @@ export default async function ContactPage({
             </div>
             {instagram && (
               <div>
-                <p className="text-xs font-medium uppercase tracking-widest text-stone">Instagram</p>
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-stone">Instagram</p>
                 <a
                   href={instagram.url}
                   target="_blank"
@@ -59,7 +59,7 @@ export default async function ContactPage({
               </div>
             )}
             <div>
-              <p className="text-xs font-medium uppercase tracking-widest text-stone">Based in</p>
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-stone">Based in</p>
               <p className="mt-1 text-ink">{footer.location}</p>
             </div>
           </div>

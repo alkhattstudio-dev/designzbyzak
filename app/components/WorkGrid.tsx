@@ -34,7 +34,7 @@ export default function WorkGrid({
     <div>
       {/* Active service filter (from /services) */}
       {service && (
-        <div className="mb-4 flex flex-wrap items-center gap-3 text-xs uppercase tracking-widest">
+        <div className="mb-4 flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.14em]">
           <span className="text-stone">Service:</span>
           <span className="text-ink">{service}</span>
           <button onClick={resetAll} className="text-stone underline underline-offset-4 hover:text-ink">
@@ -44,12 +44,12 @@ export default function WorkGrid({
       )}
 
       {/* Discipline chips */}
-      <div className="flex flex-wrap gap-x-8 gap-y-2 border-y border-ink/15 py-4">
+      <div className="flex flex-wrap gap-x-8 gap-y-2 border-y border-ink/12 py-4">
         {options.map((c) => (
           <button
             key={c}
             onClick={() => setActive(c)}
-            className={`text-xs uppercase tracking-widest transition ${
+            className={`text-xs uppercase tracking-[0.14em] transition ${
               active === c ? "text-ink" : "text-stone hover:text-ink"
             }`}
           >
@@ -63,13 +63,13 @@ export default function WorkGrid({
           <p className="text-stone">Nothing here yet.</p>
           <button
             onClick={resetAll}
-            className="mt-3 text-xs uppercase tracking-widest text-ink underline underline-offset-4"
+            className="mt-3 text-xs uppercase tracking-[0.14em] text-ink underline underline-offset-4"
           >
             Show all work
           </button>
         </div>
       ) : (
-        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
           {filtered.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 3) * 80}>
               <ProjectCard project={p} index={i} />

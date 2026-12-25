@@ -29,14 +29,14 @@ export default async function AboutPage() {
     <>
       {/* Studio intro */}
       <PageHeader eyebrow="The studio" title={about.tagline} />
-      <section className="mx-auto max-w-[1280px] px-6 pb-16 pt-12 md:px-10 md:pb-24">
+      <section className="mx-auto max-w-[1600px] px-[clamp(24px,4vw,64px)] pb-16 pt-12 md:pb-24">
         <div className="max-w-2xl space-y-5">
           {paragraphs.map((p, i) => (
             <p key={i} className={`leading-relaxed text-ink/80 ${i === 0 ? "text-lg" : ""}`}>
               {p}
             </p>
           ))}
-          <Link href="/services" className="link-underline inline-block text-sm uppercase tracking-widest text-ink">
+          <Link href="/services" className="link-underline inline-block text-sm uppercase tracking-[0.14em] text-ink">
             Explore our services →
           </Link>
         </div>
@@ -48,7 +48,7 @@ export default async function AboutPage() {
       </section>
 
       {/* The founder */}
-      <section className="mx-auto max-w-[1280px] px-6 py-16 md:px-10 md:py-24">
+      <section className="mx-auto max-w-[1600px] px-[clamp(24px,4vw,64px)] py-16 md:py-24">
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[1fr_1.4fr]">
           <ImageSlot src={about.founderPortrait} ratio="4/5" label="Portrait" className="md:max-w-sm" />
           <div>
@@ -70,14 +70,14 @@ export default async function AboutPage() {
       </section>
 
       {/* Work with the studio */}
-      <section className="mx-auto max-w-[1280px] px-6 pb-24 md:px-10 md:pb-32">
+      <section className="mx-auto max-w-[1600px] px-[clamp(24px,4vw,64px)] pb-24 md:pb-32">
         <Reveal>
-          <div className="border-t border-ink/15 pt-10">
+          <div className="border-t border-ink/12 pt-10">
             <SectionHeading eyebrow="Work with the studio" title={about.workHeading} />
             <p className="mt-6 max-w-xl leading-relaxed text-ink/80">{about.workText}</p>
             <Link
               href="/contact"
-              className="mt-8 inline-block bg-ink px-8 py-4 text-sm uppercase tracking-widest text-paper transition hover:bg-gold"
+              className="mt-8 inline-block bg-ink px-8 py-4 text-sm uppercase tracking-[0.14em] text-paper transition hover:bg-gold"
             >
               Start a project →
             </Link>

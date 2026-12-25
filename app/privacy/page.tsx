@@ -21,7 +21,7 @@ export default async function PrivacyPage() {
   const blocks = page.body as Block[];
 
   return (
-    <section className="mx-auto max-w-[760px] px-6 pb-28 pt-36 md:px-10 md:pb-36 md:pt-48">
+    <section className="mx-auto max-w-[760px] px-[clamp(24px,4vw,64px)] pb-28 pt-36 md:pb-36 md:pt-48">
       <h1 className="font-display text-5xl font-light leading-[1.05] text-ink md:text-6xl">
         {page.heading}
       </h1>

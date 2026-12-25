@@ -26,11 +26,11 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
   return (
     <article>
       {/* 1 — Short header (no tall hero; visible immediately) */}
-      <header className="mx-auto max-w-[1280px] px-6 pb-10 pt-32 md:px-10 md:pb-12 md:pt-40">
-        <Link href="/work" className="text-xs uppercase tracking-widest text-stone hover:text-ink">
+      <header className="mx-auto max-w-[1600px] px-[clamp(24px,4vw,64px)] pb-10 pt-32 md:pb-12 md:pt-40">
+        <Link href="/work" className="text-xs uppercase tracking-[0.14em] text-stone hover:text-ink">
           ← Work
         </Link>
-        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-widest text-stone">
+        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-[0.14em] text-stone">
           {meta.map((m, i) => (
             <span key={i} className="flex items-center gap-3">
               {i > 0 && <span className="h-px w-4 bg-stone/40" />}
@@ -60,10 +60,10 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
 
       {/* 3 — The brief: narrow measure, generous margin */}
       {(project.brief || project.story) && (
-        <section className="mx-auto max-w-[1280px] px-6 py-20 md:px-10 md:py-28">
+        <section className="mx-auto max-w-[1600px] px-[clamp(24px,4vw,64px)] py-20 md:py-28">
           <Reveal>
             <div className="max-w-[46ch]">
-              <p className="text-xs uppercase tracking-widest text-stone">The brief</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-stone">The brief</p>
               <p className="mt-5 whitespace-pre-line text-xl font-light leading-relaxed text-ink md:text-2xl">
                 {project.brief || project.story}
               </p>
@@ -90,9 +90,9 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
 
       {/* 4 — Process: the making, sketch → tile → colourways */}
       {project.process.length > 0 && (
-        <section className="mx-auto max-w-[1280px] px-6 pb-20 md:px-10 md:pb-28">
+        <section className="mx-auto max-w-[1600px] px-[clamp(24px,4vw,64px)] pb-20 md:pb-28">
           <Reveal>
-            <p className="text-xs uppercase tracking-widest text-stone">Process</p>
+            <p className="text-xs uppercase tracking-[0.14em] text-stone">Process</p>
           </Reveal>
           <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {project.process.map((step, i) => (
@@ -118,9 +118,9 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
 
       {/* 5 — Where it's used: application gallery, full + half mix */}
       {project.images.length > 0 && (
-        <section className="mx-auto max-w-[1280px] px-6 pb-24 md:px-10 md:pb-32">
+        <section className="mx-auto max-w-[1600px] px-[clamp(24px,4vw,64px)] pb-24 md:pb-32">
           <Reveal>
-            <p className="text-xs uppercase tracking-widest text-stone">Where it’s used</p>
+            <p className="text-xs uppercase tracking-[0.14em] text-stone">Where it’s used</p>
           </Reveal>
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             {project.images.map((img, i) => (
@@ -153,10 +153,10 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
 
       {/* 6 — Collection block (pattern projects only) */}
       {isCollection && (project.repeatTile || colourways.length > 0 || project.spec || project.availableToLicense) && (
-        <section className="mx-auto max-w-[1280px] border-t border-ink/15 px-6 py-20 md:px-10 md:py-28">
+        <section className="mx-auto max-w-[1600px] border-t border-ink/12 px-[clamp(24px,4vw,64px)] py-20 md:py-28">
           <Reveal>
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="text-xs uppercase tracking-widest text-stone">The collection</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-stone">The collection</p>
               {project.availableToLicense && (
                 <span
                   className="border px-3 py-1 text-[10px] uppercase tracking-[0.18em]"
@@ -206,7 +206,7 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
       )}
 
       {/* 7 — Close / CTA */}
-      <section className="mx-auto max-w-[1280px] border-t border-ink/15 px-6 py-20 text-center md:px-10 md:py-28">
+      <section className="mx-auto max-w-[1600px] border-t border-ink/12 px-[clamp(24px,4vw,64px)] py-20 text-center md:py-28">
         <Reveal>
           <Link
             href="/contact"
@@ -220,9 +220,9 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
 
       {/* Next project */}
       {next && (
-        <section className="mx-auto max-w-[1280px] border-t border-ink/15 px-6 py-12 md:px-10">
+        <section className="mx-auto max-w-[1600px] border-t border-ink/12 px-[clamp(24px,4vw,64px)] py-12">
           <Link href={`/work/${next.slug}`} className="group block text-right">
-            <p className="text-xs uppercase tracking-widest text-stone">Next project</p>
+            <p className="text-xs uppercase tracking-[0.14em] text-stone">Next project</p>
             <p className="mt-1 font-display text-2xl font-light text-ink group-hover:text-gold">
               {next.title}
             </p>

@@ -203,7 +203,10 @@ export const fallbackHomepage: Homepage = {
 export type Service = {
   slug: string;
   title: string;
-  blurb: string;
+  blurb: string; // short line on the tile
+  intro: string; // paragraph at the top of the service's own page
+  ctaLabel: string; // button label ("" → no button)
+  ctaLink: string; // where the button goes
   image: string; // "" → placeholder
   order: number;
   priorityOnHome: boolean;
@@ -223,6 +226,10 @@ export const fallbackServices: Service[] = [
     slug: "collaborations",
     title: "Collaborations",
     blurb: "Named, limited and seasonal editions for luxury houses.",
+    intro:
+      "Limited editions and seasonal collections with luxury houses: Arabic lettering and pattern made for your brand, from product and packaging to the campaign.",
+    ctaLabel: "Now booking Ramadan & Eid 2027",
+    ctaLink: "/contact?type=Collaboration",
     image: "",
     order: 1,
     priorityOnHome: true,
@@ -231,6 +238,10 @@ export const fallbackServices: Service[] = [
     slug: "spaces",
     title: "Spaces",
     blurb: "Commissioned artworks, murals and bespoke pattern for interiors.",
+    intro:
+      "Commissioned artworks, murals and bespoke surface pattern for interiors — lettering and pattern made for the room and the brand it belongs to.",
+    ctaLabel: "Discuss a space",
+    ctaLink: "/contact?type=Space / commission",
     image: "",
     order: 2,
     priorityOnHome: true,
@@ -239,6 +250,10 @@ export const fallbackServices: Service[] = [
     slug: "licensing-commissions",
     title: "Licensing & commissions",
     blurb: "Pattern and lettering licensed from collections or drawn to brief.",
+    intro:
+      "Pattern and lettering licensed from the studio’s collections, or drawn to brief for your product, packaging and print.",
+    ctaLabel: "Enquire about licensing",
+    ctaLink: "/contact?type=Licensing",
     image: "",
     order: 3,
     priorityOnHome: true,
@@ -247,6 +262,10 @@ export const fallbackServices: Service[] = [
     slug: "brand-identity",
     title: "Brand identity",
     blurb: "Arabic and bilingual logotypes and lettering, drawn by hand.",
+    intro:
+      "Arabic and bilingual logotypes, wordmarks and bespoke lettering, drawn by hand — a brand identity rooted in the classical arts.",
+    ctaLabel: "Start an identity",
+    ctaLink: "/contact?type=Brand identity",
     image: "",
     order: 4,
     priorityOnHome: false,

@@ -6,6 +6,7 @@ type Status = "idle" | "sending" | "success" | "error";
 
 type ContactFormProps = {
   initialProject?: string;
+  initialTypes?: string[];
   projectTypes?: string[];
   budgetOptions?: string[];
   successHeading?: string;
@@ -24,6 +25,7 @@ const DEFAULT_BUDGETS = ["Under £1k", "£1k – £2.5k", "£2.5k – £5k", "£
 
 export default function ContactForm({
   initialProject = "",
+  initialTypes = [],
   projectTypes,
   budgetOptions,
   successHeading = "Thank you.",
@@ -38,7 +40,10 @@ export default function ContactForm({
   const [website, setWebsite] = useState("");
   const [brand, setBrand] = useState("");
   const [project, setProject] = useState(initialProject);
-  const [typeOfWork, setTypeOfWork] = useState<string[]>([]);
+  // Preselect any valid incoming types (e.g. from /contact?type=Collaboration).
+  const [typeOfWork, setTypeOfWork] = useState<string[]>(
+    initialTypes.filter((t) => TYPE_OPTIONS.includes(t))
+  );
   const [deadline, setDeadline] = useState("");
   const [budget, setBudget] = useState("");
 

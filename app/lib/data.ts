@@ -140,19 +140,38 @@ export async function getServices(): Promise<Service[]> {
   return safe(async () => {
     const data: Raw[] = await sanityClient.fetch(
       `*[_type=="service"]|order(order asc){
-        "slug": slug.current, title, blurb, image, order, priorityOnHome
+        "slug": slug.current, title, blurb, intro, ctaLabel, ctaLink, image, order, priorityOnHome
       }`
     );
     if (!data || !data.length) return fallbackServices;
-    return data.map((d: Raw) => ({
-      slug: d.slug ?? "",
-      title: d.title ?? "",
-      blurb: d.blurb ?? "",
-      image: imageUrl(d.image, 900),
-      order: typeof d.order === "number" ? d.order : 999,
-      priorityOnHome: !!d.priorityOnHome,
-    }));
+    return data.map((d: Raw) => {
+      // Fall back to the seeded copy (by slug) for any field left empty in Sanity,
+      // so a service page is never blank before it's filled in.
+      const fb = fallbackServices.find((s) => s.slug === d.slug);
+      return {
+        slug: d.slug ?? "",
+        title: d.title ?? fb?.title ?? "",
+        blurb: d.blurb ?? fb?.blurb ?? "",
+        intro: d.intro ?? fb?.intro ?? "",
+        ctaLabel: d.ctaLabel ?? fb?.ctaLabel ?? "",
+        ctaLink: d.ctaLink ?? fb?.ctaLink ?? "",
+        image: imageUrl(d.image, 900),
+        order: typeof d.order === "number" ? d.order : 999,
+        priorityOnHome: !!d.priorityOnHome,
+      };
+    });
   }, fallbackServices);
+}
+
+// A single service by slug, plus the projects tagged with it (for its page).
+export async function getService(
+  slug: string
+): Promise<{ service: Service; projects: Project[] } | null> {
+  const [services, projects] = await Promise.all([getServices(), getAllProjects()]);
+  const service = services.find((s) => s.slug === slug);
+  if (!service) return null;
+  const tagged = projects.filter((p) => (p.services ?? []).includes(service.title));
+  return { service, projects: tagged };
 }
 
 // The priority services shown on the home page (about three).

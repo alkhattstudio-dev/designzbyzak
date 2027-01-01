@@ -21,10 +21,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ piece?: string }>;
+  searchParams: Promise<{ piece?: string; type?: string }>;
 }) {
-  const { piece } = await searchParams;
+  const { piece, type } = await searchParams;
   const initialProject = piece ? `Enquiry about this piece: ${piece}` : "";
+  const initialTypes = type ? [type] : [];
   const [page, footer] = await Promise.all([getContactPage(), getFooter()]);
   const instagram = footer.socials.find((s) => s.label.toLowerCase().includes("instagram"));
 
@@ -67,6 +68,7 @@ export default async function ContactPage({
 
         <ContactForm
           initialProject={initialProject}
+          initialTypes={initialTypes}
           projectTypes={page.projectTypes}
           budgetOptions={page.budgetOptions}
           successHeading={page.successHeading}

@@ -26,7 +26,7 @@ export default async function ServicesPage() {
         {services.map((s, i) => (
           <Reveal key={s.slug} delay={(i % 3) * 80}>
             <ServiceTile
-              href={`/work?service=${s.slug}`}
+              href={`/services/${s.slug}`}
               image={s.image}
               number={String(i + 1).padStart(2, "0")}
               title={s.title}
